@@ -14,7 +14,7 @@ function problem(i){
  <pre class="out" id="out" aria-live="polite">${state[key]?'已通过 · 可以再写一次':'共 '+item.tests.length+' 组数据。只输出题目要求的内容。'}</pre>
  <p>本站在浏览器内运行 Python，每组限时 8 秒，仅核对所列题意的测试输出，不限制解法。按行比较输出，忽略行尾空白和末尾空行。首次加载需联网。</p>
  <details><summary>查看参考解法</summary><pre class="out">${escapeText(item.solution)}</pre></details>
- <div class="actions"><a href="#bank">返回题库</a><a href="#day-${item.day}">复习第 ${item.day} 天</a>${i+1<problems.length?`<a href="#problem-${i+2}">下一题 →</a>`:''}</div>`
+ <div class="actions"><a href="#bank">返回题库</a><a href="#day-${item.v2?item.day:sourceDay(item.day)}">复习第 ${item.v2?item.day:sourceDay(item.day)} 天</a>${i+1<problems.length?`<a href="#problem-${i+2}">下一题 →</a>`:''}</div>`
  const editor=$('#source'),stdin=$('#stdin'),out=$('#out'),submit=$('#judge'),run=$('#try')
  editor.value=draft.source;stdin.value=draft.input
  editor.oninput=stdin.oninput=()=>drafts.set(key,{source:editor.value,input:stdin.value})

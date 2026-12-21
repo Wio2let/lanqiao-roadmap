@@ -1,0 +1,64 @@
+body{font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+header .wrap{width:min(1320px,94%)}
+.bar{gap:clamp(22px,4vw,65px)}
+nav{gap:clamp(14px,2.3vw,40px)}
+.logo{white-space:nowrap;font-size:18px;letter-spacing:0}
+.logo small{font-size:12px;color:var(--blue)}
+main.wrap{width:min(1260px,93%)}
+main h1{letter-spacing:-.6px;font-size:clamp(25px,3vw,36px);line-height:1.38}
+main h2{font-size:21px}
+main h3{font-size:17px}
+.study{display:grid;grid-template-columns:minmax(160px,215px) minmax(0,1fr) minmax(165px,225px);gap:22px;align-items:start}
+.v-reading{min-width:0}
+.v-reading h1{margin-top:5px}
+.v-side{position:sticky;top:16px;max-height:94vh;overflow:auto;scrollbar-width:thin}
+.v-side a,.v-side button{display:block;font-size:14px;padding:8px 14px;width:100%}
+.v-side a[aria-current],.v-side a:hover,.v-side button:hover{background:var(--pale);color:var(--blue)}
+.v-side p{margin:8px 0;font-size:14px;line-height:1.75}
+.v-side section a{padding:7px 0;color:var(--blue)}
+.v-side summary{font-size:14px;padding:14px}
+.state-text{color:var(--sub);font-size:14px}
+.v-reading a:not(.primary),.study-part a:not(.primary),.v-link{color:var(--blue)}
+.study-part{margin:18px 0;padding:clamp(18px,2.3vw,32px);line-height:1.9;scroll-margin:16px;overflow-wrap:anywhere}
+.study-part h2 small{font:600 15px Consolas,monospace;color:var(--blue);margin-right:7px}
+.study-part p,.study-part li{color:var(--ink);font-size:16px;margin:10px 0;white-space:pre-line}
+.study-part h3{margin-top:18px}
+.py,.sample pre,.study-part pre{font:15px/1.75 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.py{color:#ecf6ff;background:#132842;border-radius:12px;margin-bottom:10px}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sample>div{min-width:0}
+.sample pre{margin-top:4px}
+.study-part .steps>div>div{min-width:0}
+.study-part .steps code{white-space:pre-wrap;overflow-wrap:anywhere}
+.study-part .steps p{margin:3px 0}
+.v-table{overflow:auto}
+.v-table table{width:100%;text-align:left}
+.v-table td{min-width:114px;white-space:pre-wrap;overflow-wrap:anywhere}
+.choice,.ladder a{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--panel);white-space:pre-wrap}
+.choice:hover{border-color:var(--blue)}
+.choice.good{border-color:#22936d}
+.choice.retry{border-color:#db8143}
+a.primary{display:inline-flex}
+.v-reading .actions{flex-wrap:wrap;gap:10px}
+footer a{margin:0 8px}
+@media(max-width:1050px){
+ .bar{flex-wrap:wrap;gap:0;height:auto;padding-top:12px}
+ nav{width:100%;order:3;justify-content:space-between;height:46px;gap:18px;overflow-x:auto;scrollbar-width:thin}
+ nav a{white-space:nowrap;font-size:14px}
+ .study{grid-template-columns:minmax(0,1fr) 190px}
+ .study>.v-side:first-child{grid-column:1/-1;position:static;max-height:35vh}
+}
+@media(max-width:760px){
+ .study{display:block}
+ .v-side{position:static;max-height:none}
+ .sample{grid-template-columns:1fr}
+ .study-part p{font-size:15px}
+ .study-part{padding:16px}
+ .v-reading .primary{padding:10px 12px}
+ .v-reading .actions{font-size:14px}
+ .v-reading .quiz{padding:12px}
+ .v-reading .choice{padding:10px}
+ nav{display:grid;grid-template-columns:repeat(4,auto);height:auto;gap:0}
+ nav a{height:36px;text-align:center;justify-items:center}
+ .bar{padding-bottom:4px}
+}

@@ -31,7 +31,7 @@ function manual(day, section) {
       </div></details>
     </aside>
     <article>
-      <div class="ref-top"><small>Python 入门　/　第 ${num(chapter.day)} 章</small><a href="#day-${chapter.day}">动手练习 ↗</a></div>
+      <div class="ref-top"><small>Python 入门　/　第 ${num(chapter.day)} 章</small><a href="#day-${sourceDay(chapter.day)}">动手练习 ↗</a></div>
       <h1>${esc(chapter.title)}</h1>
       <p>${prose(chapter.intro)}</p>
       <div class="ref-outline">${chapter.sections.map((s,i)=>`<button data-jump="${i}">${esc(s.title)}</button>`).join('')}</div>
@@ -41,7 +41,7 @@ function manual(day, section) {
         ${s.code ? example(s,i) : ''}
         ${s.tip ? '<p class="ref-tip">'+prose(s.tip)+'</p>' : ''}
       </div>`).join('')}
-      <a class="ref-go" href="#day-${chapter.day}">打开第 ${chapter.day} 天的代码编辑器与练习 →</a>
+      <a class="ref-go" href="#day-${sourceDay(chapter.day)}">打开第 ${sourceDay(chapter.day)} 天的代码编辑器与练习 →</a>
       <div class="ref-top">${adjacent(-1,'上一章')}${adjacent(1,'下一章')}</div>
       <p class="ref-credit">编排参考 <a href="https://github.com/jackfrued/Python-100-Days/blob/master/Day01-20/03.Python语言中的变量.md" target="_blank" rel="noopener">Python-100-Days · Python 语言中的变量 ↗</a></p>
     </article>

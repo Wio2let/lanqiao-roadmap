@@ -49,7 +49,7 @@ function fill(i){
  <button class="primary" type="submit">检查答案</button></form>
  <p id="feedback" class="guide" aria-live="polite">${state[item.key]?'之前已答对，再来一次？':'先自己算一遍，准备好后再提交。'}</p>
  <details><summary>看解题过程</summary><article>${item.tip} 答案为 ${item.answer}。</article></details>
- <div class="actions"><a href="#bank">返回题库</a><a href="#day-${item.day}">复习第 ${item.day} 天</a>${i+1<fills.length?`<a href="#fill-${i+2}">下一题 →</a>`:''}</div>`
+ <div class="actions"><a href="#bank">返回题库</a><a href="#day-${sourceDay(item.day)}">复习第 ${sourceDay(item.day)} 天</a>${i+1<fills.length?`<a href="#fill-${i+2}">下一题 →</a>`:''}</div>`
  $('#fillForm').onsubmit=e=>{
    e.preventDefault()
    const correct=$('#response').value.trim()===item.answer

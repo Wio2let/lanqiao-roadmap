@@ -9,7 +9,7 @@ function stopPython(message){
   if(activeRun) activeRun(message)
 }
 function navigateDay(day){
-  history.replaceState(null,'','#day-'+day)
+  history.replaceState(null,'','#legacy-'+day)
   lesson(day)
 }
 function lesson(day){
@@ -107,8 +107,3 @@ function lesson(day){
   if(!modal.open) modal.showModal()
   modal.scrollTop=0
 }
-document.querySelector('dialog').addEventListener('close',()=>{
-  if(activeRun)stopPython('已停止')
-  if(location.hash.startsWith('#day-'))history.replaceState(null,'','#road')
-  if(/^#(quiz|problem|fill)-/.test(location.hash))history.replaceState(null,'','#bank')
-})

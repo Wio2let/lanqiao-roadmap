@@ -1,9 +1,9 @@
 const levels=['','入门','基础','进阶','困难','挑战']
 const pid=i=>'L'+String(i+1).padStart(3,'0')
 const bankRows=[
- ...problems.map((p,i)=>({...p,type:'编程评测',i,key:pid(i),url:'#problem-'+(i+1)})),
- ...fills.map(p=>({...p,kind:problems[p.day-1].kind})),
- ...lessons.flatMap((l,i)=>l.quiz.map(([name],j)=>({type:'课堂自测',day:l.day,i:j,key:'Q'+l.day+'-'+(j+1),name,level:Math.min(5,problems[i].level+j),kind:problems[i].kind,url:'#quiz-'+l.day+'-'+j}))),
+ ...problems.map((p,i)=>({...p,day:p.v2?p.day:sourceDay(p.day),type:'编程评测',i,key:pid(i),url:'#problem-'+(i+1)})),
+ ...fills.map(p=>({...p,day:sourceDay(p.day),kind:problems[p.day-1].kind})),
+ ...lessons.flatMap((l,i)=>l.quiz.map(([name],j)=>({type:'课堂自测',day:sourceDay(l.day),i:j,key:'Q'+l.day+'-'+(j+1),name,level:Math.min(5,problems[i].level+j),kind:problems[i].kind,url:'#quiz-'+l.day+'-'+j}))),
  ...qs.map(([id,name],i)=>({type:'洛谷拓展',key:'p'+id,name,i,kind:['输入输出','条件判断','循环','列表'][Math.floor(i/7)],level:[0,2,3,4,7,8,9,10,14,15,16,21,25].includes(i)?1:2,url:'https://www.luogu.com.cn/problem/P'+id}))
 ]
 const topics=[...new Set(bankRows.map(r=>r.kind))]
@@ -30,7 +30,7 @@ function bank(){
 }
 function matches(){
  const {type,level,topic,status,order,search}=filters
- const list=bankRows.filter(r=>(type==='全部'||r.type===type)&&(!level||levels[r.level]===level)&&(!topic||topic===r.kind)&&(!status||!!state[r.key]===(status==='已完成'))&&[r.key,r.name,r.kind,r.text,r.kind.includes('DP')?'动态规划':'',r.kind==='深度优先'?'DFS':'',r.kind==='广度优先'?'BFS':'',r.day?titles[r.day-1]:''].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+ const list=bankRows.filter(r=>(type==='全部'||r.type===type)&&(!level||levels[r.level]===level)&&(!topic||topic===r.kind)&&(!status||!!state[r.key]===(status==='已完成'))&&[r.key,r.name,r.kind,r.text,r.kind.includes('DP')?'动态规划':'',r.kind==='深度优先'?'DFS':'',r.kind==='广度优先'?'BFS':'',r.day?course[r.day-1].title:''].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
  list.sort((a,b)=>order==='课程顺序'?(a.day||121)-(b.day||121):(a.level-b.level)*(order==='从易到难'?1:-1))
  const pages=Math.max(1,Math.ceil(list.length/20)),page=filters.page=Math.min(pages-1,filters.page)
  $('#matches').innerHTML=`<div class="resultHead"><small>匹配 ${list.length} 题</small><button id="clear">清除筛选</button></div>
@@ -43,6 +43,6 @@ function matches(){
  for(const [k,v] of [['prev',-1],['next',1]])$('#'+k).onclick=()=>{filters.page+=v;matches();scrollTo(0,0)}
 }
 function exerciseLinks(day){
- return fills.filter(f=>f.day===day).map(f=>`<a class="toTest" href="${f.url}">${levelTag(f.level)}${f.name}<small>${state[f.key]?'✓ 已答对':'填空 →'}</small></a>`).join('')+problems.map((p,i)=>p.day!==day?'':`<a class="toTest" href="#problem-${i+1}">${levelTag(p.level)}${p.name}<small>${state[pid(i)]?'✓ 已通过':'去评测 →'}</small></a>`).join('')
+ return fills.filter(f=>f.day===day).map(f=>`<a class="toTest" href="${f.url}">${levelTag(f.level)}${f.name}<small>${state[f.key]?'✓ 已答对':'填空 →'}</small></a>`).join('')+problems.map((p,i)=>p.v2||p.day!==day?'':`<a class="toTest" href="#problem-${i+1}">${levelTag(p.level)}${p.name}<small>${state[pid(i)]?'✓ 已通过':'去评测 →'}</small></a>`).join('')
 }
 
