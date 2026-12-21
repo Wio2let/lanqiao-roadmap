@@ -21,11 +21,13 @@ const done=d=>!!state['d'+d],next=()=>titles.findIndex((_,i)=>!done(i+1))+1
 let openStage=stage(next()||120)
 const num=n=>String(n).padStart(2,'0')
 function render(){
-const tab=/^#(problem|quiz|fill)-/.test(location.hash)?'bank':['road','bank','book'].includes(location.hash.slice(1))?location.hash.slice(1):'road'
+const syntax=location.hash.match(/^#syntax(?:-(\d+)(?:-(\d+))?)?$/)
+const tab=syntax?'syntax':/^#(problem|quiz|fill)-/.test(location.hash)?'bank':['road','bank','book'].includes(location.hash.slice(1))?location.hash.slice(1):'road'
 document.body.classList.toggle('dark',!!state.dark)
 $('#theme').innerHTML=icon(state.dark?'sun':'moon',21)
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab))
 if(tab==='bank')return bank()
+if(syntax)return manual(Number(syntax[1])||1,Number(syntax[2]))
 if(tab==='book')return book()
 const total=titles.filter((_,i)=>done(i+1)).length,pct=Math.round(total/1.2),d=next()
 main.innerHTML=`<div class="hero">${landscape()}<div class="copy">
@@ -40,6 +42,7 @@ return `<section class="stage"><button class="head" data-stage="${i}" aria-expan
 <b class="tile t${i}">${icon(['code','layers','target','tree','flag'][i],23)}</b>
 <div><small>阶段 ${num(i+1)}　·　第 ${a+1}–${b} 天</small><strong>${s}</strong></div>
 <small>${n} / ${b-a} 天</small>${icon('down')}</button>
+${i===0?'<a class="syntax-entry" href="#syntax">查阅 Python 语法手册 <small>变量、输入输出、循环等 20 章 →</small></a>':''}
 ${openStage!==i?'':days.map((t,j)=>{let k=a+j+1;return `<div class="line ${k===d?'current':''}"><input aria-label="第 ${k} 天完成" type="checkbox" data-mark="d${k}" ${done(k)?'checked':''}><button data-day="${k}"><small>Day ${num(k)}</small>${t}${k===d?'<em>当前</em>':''}${icon('down',16)}</button></div>`}).join('')}</section>`
 }).join('')}</div>
 <aside><section><h3>学习进度</h3><div class="progress"><div class="ring" style="--p:${total/1.2}%"><b>${pct}%</b></div><div>已完成 <strong>${total}</strong> / 120 天<p>剩余 ${120-total} 天</p></div></div>
@@ -57,7 +60,13 @@ document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return
 const a=b.dataset
 if(b.id==='close')return modal.close()
-if(b.id==='theme')state.dark=!state.dark
+if(b.id==='theme'){
+ state.dark=!state.dark
+ document.body.classList.toggle('dark',state.dark)
+ b.innerHTML=icon(state.dark?'sun':'moon',21)
+ save()
+ return
+}
 else if(!b.dataset.stage&&!b.dataset.day&&!b.dataset.finish)return
 if(a.stage)openStage=openStage===+a.stage?-1:+a.stage
 

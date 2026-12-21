@@ -25,6 +25,7 @@ function lesson(day){
   mainBody.innerHTML = `
     <small>第 ${index+1} 阶段 · ${stages[index]}　/　Day ${num(day)}</small>
     <h2 id="lessonTitle">${titles[day-1]}</h2>
+    ${day<=20?`<a class="syntax-entry" href="#syntax-${day}">查语法 · ${syntaxChapters[day-1].title} →</a>`:''}
     ${day===1?'<div class="guide">第一次写代码？点一下「运行代码」就可以开工啦！改错了也别慌，旁边有「还原示例」帮你回到起点。</div>':''}
     ${paper?`<div class="guide">这轮咱们练什么？第 ${range} 天，${topic}。做完别急着翻篇，记得${task}。<a href="https://www.lanqiao.cn/paper/" target="_blank" rel="noopener">打开真题卷 ↗</a></div>`:''}
     <h3>${mock?'交卷后再看 · 原创复盘题':'先猜一猜'}</h3>
@@ -33,7 +34,8 @@ function lesson(day){
     ${tip?`<p class="focus">给自己出个小考题，${tip}？</p>`:''}
     <div class="editorHead"><h3>轮到你写 Python 了</h3><button id="restore">还原示例</button></div>
     <textarea id="source" aria-label="Python 代码" autocapitalize="off" spellcheck="false" wrap="off" rows="${Math.min(data.lines.length+1,17)}"></textarea>
-    <details class="stdin" ${draft.input?'open':''}><summary>标准输入 · 供 input() 读取</summary>
+    <p id="inputHint">这段示例无需输入，直接点击「运行代码」。</p>
+    <details class="stdin" hidden><summary>标准输入 · 每次 input() 读一行</summary>
     <textarea id="stdin" aria-label="标准输入" rows="${Math.max(2,draft.input.split('\n').length)}" placeholder="按题意输入数据，每次 input() 读取一行"></textarea></details>
     <div class="runRow"><button class="primary" id="run">▷　运行代码</button><small>首次运行需联网加载 Python，代码在浏览器执行</small></div>
     <pre class="out" id="out" aria-live="polite">运行结果将显示在这里</pre>
@@ -49,7 +51,15 @@ function lesson(day){
   const editor=$('#source'), stdin=$('#stdin'), out=$('#out'), run=$('#run')
   editor.value=draft.source
   stdin.value=draft.input
-  function remember(){drafts.set(day,{source:editor.value,input:stdin.value})}
+  function showInput(){
+    const box=stdin.closest('details')
+    const needsInput=/\binput\s*\(|\bstdin\b/.test(editor.value)
+    if(needsInput && box.hidden)box.open=true
+    box.hidden=!needsInput
+    $('#inputHint').hidden=needsInput
+  }
+  showInput()
+  function remember(){drafts.set(day,{source:editor.value,input:stdin.value});showInput()}
   editor.oninput=stdin.oninput=remember
   editor.onkeydown=e=>{
     if(e.key==='Tab'&&!e.shiftKey){

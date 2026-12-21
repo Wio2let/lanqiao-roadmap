@@ -1,0 +1,5 @@
+const fs=require('fs')
+const read=require('./read-data.cjs')(['data/intro','data/extension','data/core','data/advanced','data/curriculum'])
+const {course,titles,notes}=read('({course,titles,notes})')
+const data=course.map(c=>[c.day,c.title,c.oldIds.map(n=>n+' '+titles[n-1]).join('、')||'新增',c.pre.join('、')||'无',c.goal].join(' | '))
+fs.writeFileSync('docs/新旧课程映射.md','# 新旧课程对应与先修关系\n\n原日号均保留在原版课程入口。一行列出多节原课时，首节为主课，其余作为同主题拓展。\n\n新版日号 | 章节 | 原日号与主题 | 先修日号 | 学习目标\n---|---|---|---|---\n'+data.join('\n')+'\n')

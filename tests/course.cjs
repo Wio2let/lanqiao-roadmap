@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict')
+const read=require('./read-data.cjs')(['data/core','data/advanced','data/intro','data/extension','data/curriculum'])
+const {course,syntaxChapters,oldToNew,phases,syllabus,lessons,notes,expected,problems}=read('({course,syntaxChapters,oldToNew,phases,syllabus,lessons,notes,expected,problems})')
+assert.equal(course.length,120)
+assert.equal(Object.keys(oldToNew).length,120)
+assert.equal(course.flatMap(x=>x.oldIds).length,120)
+assert.equal(syllabus.length,12)
+for(const x of course){
+ assert(x.pre.every(p=>p>0&&p<x.day),x.day+'先修')
+ for(const key of ['title','goal','rule','code','mini','plus','bad','fix','experiment','reason','walk','body'])assert(typeof x[key]==='string'&&x[key].length,x.day+key)
+ assert(x.check.length===4&&x.check[1]!==x.check[2],x.day+'理解题')
+ assert(x.lines.every(([c,t])=>c&&t))
+}
+if(process.argv.includes('--json'))process.stdout.write(JSON.stringify({course,syntaxChapters,lessons,notes,expected,problems}))
+else console.log('V2 课程、前置关系和新旧映射验证通过')
