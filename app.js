@@ -55,17 +55,7 @@ main.innerHTML=`<h2>练习题库</h2><p>洛谷入门题 · 已完成 ${qs.filter
 function book(){
 main.innerHTML='<h2>备赛手册</h2><p>按章节查阅示例、训练方法与参考资料</p>'+chapters.map(([title,html],i)=>`<details id="ch${i}"><summary>${title}</summary><article>${html}</article></details>`).join('')
 }
-function lesson(d){
-const r=rows.find(([days])=>d<=Number(days.split('～').pop())),i=stage(d)
-const tasks=d===1?['运行下方代码，确认输出 50 和 30','把长和宽改成 7 和 3，先预测再运行','关闭示例，独立重写面积与周长的计算过程']:d>=96?[titles[d-1],r[1],r[2]]:['用自己的话解释「'+titles[d-1]+'」','围绕今天的主题练习，参考本节任务：'+r[2],r[3]||'补一个边界样例，关闭题解后独立重写']
 const linked=[[],[],[2,4],[0,5],[9,10,11],[14,15,18],[16,20],[17],[21,23],[13],[25,26],[22],[12],[24],[6],[27],[7,8],[19],[1],[3]]
-$('dialog section').innerHTML=`<small>阶段 ${num(i+1)}　/　Day ${num(d)}</small><h2>${titles[d-1]}</h2><h3>今日任务</h3><ol>${tasks.map(x=>'<li>'+x+'</li>').join('')}</ol>
-${d===1?'<pre>length = 10\nwidth = 5\nprint(length * width)\nprint(2 * (length + width))</pre>':''}
-${linked[d]?.map(j=>question(qs[j])).join('')||`<a class="resource" href="https://www.lanqiao.cn/${d>=96?'paper':'problems'}/" target="_blank" rel="noopener">打开蓝桥杯${d>=96?'真题卷':'题库'} ↗</a>`}
-<details><summary>查看本阶段讲解与示例</summary><article>${chapters[i+2][1]}</article></details>
-<div class="actions"><button data-day="${d-1}" ${d===1?'disabled':''}>上一天</button><button class="primary" data-finish="${d}">${done(d)?'撤销完成':'标记完成'}</button><button data-day="${d+1}" ${d===120?'disabled':''}>下一天</button></div>`
-modal.showModal();modal.scrollTop=0
-}
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return
 const a=b.dataset
@@ -73,7 +63,7 @@ if(b.id==='close')return modal.close()
 if(b.id==='theme')state.dark=!state.dark
 if(a.stage)openStage=openStage===+a.stage?-1:+a.stage
 if(a.filter)filter=+a.filter
-if(a.day)return lesson(+a.day)
+if(a.day)return navigateDay(+a.day)
 if(a.finish){state['d'+a.finish]=!done(+a.finish);modal.close();openStage=stage(next()||120)}
 save();render()
 })
@@ -82,6 +72,8 @@ const key=e.target.dataset.mark;if(!key)return
 state[key]=e.target.checked;save();render()
 })
 function route(){
+const match = location.hash.match(/^#day-(\d+)$/)
+if(match && lessons[Number(match[1])-1]){render();lesson(+match[1]);return}
 if(modal.open)modal.close()
 const shortcut=location.hash==='#book-9'
 if(shortcut)history.replaceState(null,'','#book')

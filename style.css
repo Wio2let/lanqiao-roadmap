@@ -121,4 +121,48 @@ summary{padding:15px}
 article{padding:0 12px 12px}
 .actions button{font-size:14px}
 }
+/* 阅读区和在线练习 */
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(824px,96vw);max-height:92dvh;overscroll-behavior:contain}
+dialog section{padding:34px clamp(18px,4vw,48px);overflow:visible}
+#close{border-radius:50%;width:34px;height:34px;justify-content:center;background:var(--pale);line-height:1}
+dialog h3{margin:24px 0 9px}
+.guide,.focus{background:var(--pale);padding:14px 18px;border-radius:12px;margin:12px 0;line-height:1.85}
+.prose,.quiz details p{font-size:16px;color:var(--ink);line-height:1.95;overflow-wrap:anywhere}
+.guide a,.backCode,#restore{color:var(--blue)}
+.editorHead,.runRow{display:flex;align-items:center;gap:14px}
+.editorHead{justify-content:space-between;margin:24px 0 10px}
+.editorHead h3{margin:0}
+textarea,.out,.steps code{font:15px/1.7 Consolas,"Microsoft YaHei",monospace}
+textarea{display:block;width:100%;resize:vertical;color:#e0efff;background:#12253f;border:1px solid var(--line);border-radius:12px;padding:15px;tab-size:4}
+textarea:focus{outline:2px solid var(--blue)}
+.stdin textarea{background:var(--bg);color:var(--ink);border:none;border-radius:0}
+dialog details{margin:12px 0}
+dialog summary{padding:12px 16px;font-size:14px}
+.runRow .primary{flex:none;padding:10px 20px}
+.runRow small{font-size:13px}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:14px;border-radius:10px;max-height:320px}
+details .out{margin:0}
+.steps>div{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--sub);font:14px/1.9 Consolas,monospace;min-width:22px;text-align:right}
+.steps code{color:var(--blue);overflow-wrap:anywhere}
+.steps p{margin-top:6px;color:var(--ink);font-size:15px;line-height:1.8}
+.quiz{padding:18px;background:var(--bg);border-radius:12px;margin-bottom:14px}
+.quiz b{color:var(--blue);font-size:14px}
+.quiz details{margin:10px 0 0}
+.quiz details p{padding:0 16px 14px;font-size:15px}
+.backCode{font-size:14px;margin-top:6px}
+dialog .actions{padding:17px 0;background:var(--panel);border-top:1px solid var(--line)}
+@media(max-width:600px){
+ dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:none;border-radius:0}
+ dialog section{padding:24px 16px}
+ dialog h2{font-size:22px;margin:8px 30px 14px 0}
+ dialog textarea{font-size:16px;padding:12px}
+ .runRow .primary{padding:10px 12px}
+ .steps>div{gap:8px}
+ .steps>div>div{min-width:0}
+ .steps code{font-size:14px}
+ .quiz{padding:13px}
+ #close{position:fixed;right:12px;top:12px;z-index:1}
+}
 
