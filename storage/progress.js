@@ -22,7 +22,11 @@ function save(){
  catch{$('#status').textContent='无法保存本次进度，请先导出记录。'}
 }
 function progressFor(day){
- const d=state.days[day]||{}
+ // 旧版可能只保存了题号通过标记。按课程当前关联的题号补齐显示，保留原来的推演记录。
+ const lesson=course[day-1]
+ const d={...state.days[day]}
+ if(lesson.primary && state[pid(lesson.primary-1)])d.primary=true
+ if(lesson.alt && state[pid(lesson.alt-1)])d.alt=true
  const mastered=!!(d.example&&d.primary&&d.alt&&d.q0&&d.q1&&d.q2&&d.q3)
  const review=Object.values(state.errors).some(item=>item.day===day&&!item.resolved&&item.due<=Date.now())
  const status=review?'需要复习':mastered?'真正掌握':d.primary?'练习通过':d.read?'已学习':d.last?'学习中':'未学习'

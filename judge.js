@@ -28,8 +28,6 @@ function problem(i,requestedDay){
  ${hasFollowing?`<a class="primary" href="${lessonProblemUrl(sequence.next,courseDay)}">本课下一题 →</a>`:`<a class="primary" href="${destination}">${footerLabel} →</a>`}</div></div>`
  const editor=$('#source'),stdin=$('#stdin'),out=$('#out'),submit=$('#judge'),run=$('#try')
  editor.value=draft.source;stdin.value=draft.input
- const solution=$('#solution')
- if(solution)solution.ontoggle=()=>{if(solution.open){state['hint'+(i+1)]=true;save()}}
  editor.oninput=stdin.oninput=()=>drafts.set(key,{source:editor.value,input:stdin.value})
  editor.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();editor.setRangeText('    ',editor.selectionStart,editor.selectionEnd,'end');editor.oninput()}}
  $('#restore').onclick=()=>{editor.value=item.starter+'\n';stdin.value=sample;editor.oninput();out.textContent='已恢复输入模板'}
@@ -47,13 +45,11 @@ function problem(i,requestedDay){
      button.textContent=label;other.disabled=editor.disabled=stdin.disabled=$('#restore').disabled=false
      out.textContent=msg
      if(ok){
-      state[key]=true
-      if(!state['hint'+(i+1)]&&!solution?.open){
-       for(const lesson of course){
-        if(lesson.primary===i+1)record(lesson.day,'primary',true,'独立编程')
-        if(lesson.alt===i+1)record(lesson.day,'alt',true,'编程变式')
-       }
+      for(const lesson of course){
+       if(lesson.primary===i+1)record(lesson.day,'primary',true,'独立编程')
+       if(lesson.alt===i+1)record(lesson.day,'alt',true,'编程变式')
       }
+      state[key]=true
       record(day,'problem'+(i+1),true,'编程练习')
       if(examIncludes(i+1)&&!state.activeExam.passed.includes(i+1))state.activeExam.passed.push(i+1)
       save()
