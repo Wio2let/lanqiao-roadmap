@@ -26,10 +26,11 @@ function progressFor(day){
  const mastered=!!(d.example&&d.primary&&d.alt&&d.q0&&d.q1&&d.q2&&d.q3)
  const review=Object.values(state.errors).some(item=>item.day===day&&!item.resolved&&item.due<=Date.now())
  const status=review?'需要复习':mastered?'真正掌握':d.primary?'练习通过':d.read?'已学习':d.last?'学习中':'未学习'
- return {...d,mastered,status,review}
+ return {...d,mastered,completed:!!(d.read&&mastered),status,review}
 }
-function nextDay(){return course.find(c=>!progressFor(c.day).mastered)?.day||120}
+function nextDay(){return course.find(c=>!progressFor(c.day).completed)?.day||120}
 function record(day,key,pass,detail){
+ const before=progressFor(day)
  const d=state.days[day]??={}
  d.last=Date.now()
  if(pass||key==='read')d[key]=pass
@@ -47,6 +48,7 @@ function record(day,key,pass,detail){
  state.history.push({day,key,pass,at:Date.now()})
  state.history=state.history.slice(-1000)
  save()
+ document.dispatchEvent(new CustomEvent('lq-progress',{detail:{day,before,after:progressFor(day)}}))
 }
 function validateProgress(data){
  const object=value=>value&&typeof value==='object'&&!Array.isArray(value)

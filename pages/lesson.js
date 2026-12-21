@@ -13,10 +13,10 @@ function study(day){
  <div class="v-reading"><small>DAY ${num(day)} / 120　·　${phases[c.phase][0]}</small>
  <h1>${title}</h1>${summary}${warning}
  ${gate?`<section class="study-part"><h2>这节课需要哪些准备？</h2><p>${escapeText(c.goal)}</p><p>先看懂前置知识，再尝试独立求解。可以先预览，预览不会获得掌握记录。</p><div class="actions"><a href="#day-${pending[0]}">先补第 ${pending[0]} 天</a><button id="preview" class="primary">继续预览</button></div></section>`:
- lessonSections(c,editor,practiceLinks(c),assessmentLinks(c))}
+ `<section class="study-part task-card" data-task-day="${day}">${taskChecklist(c)}</section>${lessonSections(c,editor,practiceLinks(c),assessmentLinks(c))}`}
  <div class="actions">${day>1?`<a href="#day-${day-1}">上一课</a>`:''}
  ${gate?'':`<button class="primary" id="readLesson">${progressFor(day).read?'已阅读 · 撤销':'标记已阅读'}</button>`}
- ${day<120?`<a href="#day-${day+1}">下一课</a>`:'<a href="#report">学习报告</a>'}</div>
+ <div id="lessonNext">${progressFor(day).completed?nextDayAction(day):''}</div></div>
  </div>
  <aside class="v-side"><section><b>本节目标</b><p>${escapeText(c.goal)}</p><a href="#lab-${day}">打开实验室 ↗</a>
  ${c.src>0&&c.src<=20?`<a href="#syntax-${c.src}">查看对应语法</a>`:'<a href="#syntax">语法手册</a>'}
@@ -33,5 +33,5 @@ function study(day){
  }
 }
 function assessmentLinks(c){
- return `<p>看完课程只记录阅读。请独立通过编程题和变式题，并完成本课实验与四项测验。</p><a class="primary" href="#problem-${c.primary}">独立编程 · ${escapeText(problems[c.primary-1].name)}</a>`
+ return `<p>完成情况查看课首的任务清单。</p><a class="primary" href="#problem-${c.primary}">独立编程 · ${escapeText(problems[c.primary-1].name)}</a>`
 }

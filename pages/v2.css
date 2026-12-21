@@ -43,6 +43,21 @@ a.primary{display:inline-flex}
 footer a{margin:0 8px}
 #importProgress{width:auto;height:auto;max-width:100%;margin-left:6px}
 .study-part .actions{flex-wrap:wrap;gap:12px}
+.task-card{border:2px solid var(--blue)}
+.task-heading strong{color:var(--blue);white-space:nowrap}
+.day-tasks li{margin:0;padding:14px 10px;list-style:none;border-top:1px solid var(--line)}
+.day-tasks .task-next{background:var(--pale);border-radius:10px}
+.task-step{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.day-tasks li p{margin:5px 0 8px}
+.day-tasks li>a{padding:6px 0;display:inline-flex}
+.day-tasks li>a.primary{padding:8px 13px}
+.task-celebration{position:fixed;z-index:100;right:18px;bottom:18px;width:min(350px,calc(100vw - 36px));padding:15px 38px 15px 15px;border:2px solid var(--blue);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 12px 30px #15273a30;animation:task-arrive .28s ease-out}
+.task-celebration .primary{margin-top:9px;padding:8px 14px}
+.dismiss-celebration{position:absolute;top:8px;right:10px;font-size:24px}
+.confetti{position:absolute;left:50%;top:2px;width:7px;height:7px;background:#d79b32;border-radius:2px;box-shadow:-36px 0 #cb4758,32px -12px #3a9b79,-76px 13px #d79b32,75px 5px #cb4758;pointer-events:none;animation:task-confetti .65s ease-out both}
+@keyframes task-arrive{from{opacity:0;transform:translateY(12px)}}
+@keyframes task-confetti{from{transform:scale(.3);opacity:1}to{transform:translateY(-42px) scale(1.6) rotate(15deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.task-celebration,.confetti{animation:none}.confetti{display:none}}
 .oj-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
 .oj-links a{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:var(--blue)}
 @media(max-width:600px){.oj-links{grid-template-columns:1fr}}

@@ -4,6 +4,7 @@ const routePositions=new Map()
 let currentEntry
 let currentHash
 let restoring=false
+const exerciseRoute=/^#(?:problem|fill|quiz)-/
 function rememberRoute(){
  if(!currentEntry||restoring||currentHash!==location.hash)return
  routePositions.set(currentEntry,{
@@ -43,8 +44,14 @@ function route(){
  const previousEntry=currentEntry
  const entry=history.state?.lanqiaoEntry||crypto.randomUUID()
  if(!history.state?.lanqiaoEntry){
-  history.replaceState({...history.state,lanqiaoEntry:entry,lanqiaoParent:previousEntry},'')
+  let exerciseDepth=0
+  if(previousEntry&&exerciseRoute.test(location.hash)){
+   if(!exerciseRoute.test(currentHash))exerciseDepth=1
+   else if(currentExerciseDepth)exerciseDepth=currentExerciseDepth+1
+  }
+  history.replaceState({...history.state,lanqiaoEntry:entry,lanqiaoParent:previousEntry,exerciseDepth},'')
  }
+ currentExerciseDepth=history.state.exerciseDepth||0
  currentEntry=entry
  currentHash=location.hash
  const position=routePositions.get(entry)
@@ -54,6 +61,7 @@ function route(){
  clearInterval(examTicker)
  if(state.activeExam?.until<=Date.now())finishExam()
  if(activeRun)stopPython('已停止')
+ document.querySelector('.task-celebration')?.remove()
  if(modal.open)modal.close()
  const [page,n,k]=location.hash.slice(1).split('-')
  render();scrollTo(0,0)
@@ -75,7 +83,7 @@ function route(){
   if(position){
    scrollTo(0,position.top)
    modal.scrollTop=position.dialogTop
-  }
+  }else if(page==='day'&&Number(k)>0)document.getElementById('part-'+Number(k))?.scrollIntoView()
   restoring=false
   rememberRoute()
  })
@@ -85,10 +93,14 @@ modal.addEventListener('close',()=>{
  if(activeRun)stopPython('已停止')
  if(currentHash!==location.hash)return
  if(!/^#(legacy|quiz|problem|fill)-/.test(location.hash))return
- if(history.state?.lanqiaoParent)return history.back()
+ if(exerciseRoute.test(location.hash)){
+  modal.querySelector('.task-celebration')?.remove()
+  if(currentExerciseDepth)return history.go(-currentExerciseDepth)
+ }else if(history.state?.lanqiaoParent)return history.back()
  const fallback=location.hash.startsWith('#legacy-')?'#road':state.activeExam?'#exam-'+state.activeExam.index:'#bank'
  history.replaceState(null,'',fallback)
  route()
 })
+let currentExerciseDepth=0
 window.onhashchange=route
 route()

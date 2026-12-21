@@ -12,7 +12,7 @@ function learningSnapshot(){
 function home(){
   const {items,current,read,mastered,weak}=learningSnapshot()
   const {day,title,goal,phase,progress}=current
-  const completed=mastered===items.length && !weak.length
+  const completed=items.every(item=>item.progress.completed) && !weak.length
   const action=completed?'开始竞赛训练':progress.review?'回到这节课':progress.read||progress.example?'继续练习':'开始学习'
   const group=items.filter(c=>c.phase===phase)
   const meter=(label,value)=>`<div class="hp-stat"><div class="hp-spread"><b>${label}</b>
@@ -31,16 +31,7 @@ function home(){
     </div>
     <div class="hp-grid">
       <div>
-        <section>
-          <div class="hp-spread"><h2>今天的任务</h2><small>第 ${day} 天</small></div>
-          <ol class="hp-tasks">
-            ${[
-              ['读懂问题和示例',progress.read,day===1?'找到代码编辑器，了解程序怎样显示文字。':'先想一想程序要解决什么，再逐行阅读代码。'],
-              ['运行代码，观察变化',progress.example,day===1?'把双引号里的内容换成自己的名字，重新运行。':'改动一个值，核对实际结果和你的预测。'],
-              ['独立完成练习',progress.mastered,'完成随堂测验、独立编程与变式练习。']
-            ].map(([label,ok,hint],i)=>`<li><a href="#day-${day}" class="hp-row"><b class="hp-step ${ok?'hp-done':''}">${ok?icon('check',16):i+1}</b><div><strong>${label}</strong><p>${ok?'已完成':hint}</p></div>${icon('arrow',16)}</a></li>`).join('')}
-          </ol>
-        </section>
+        <section class="task-card" data-task-day="${day}">${taskChecklist(current)}</section>
         <section>
           <div class="hp-spread"><h2>本阶段课程</h2><a class="hp-link" href="#road">全部阶段 →</a></div>
           ${group.slice(Math.max(0,Math.min(group.indexOf(current),group.length-4))).slice(0,4).map(c=>`<a class="hp-row hp-topic" href="#day-${c.day}"><small>Day ${num(c.day)}</small><b>${escapeText(c.title)}</b><small>${c.day===day?'当前课':escapeText(c.progress.status)}</small></a>`).join('')}
@@ -88,7 +79,7 @@ function roadmap(){
           ${index<=1?'<a class="hp-link" href="#syntax">查阅 Python 语法手册 →</a>':''}</div>
         </div>
         ${group.map(c=>`<div class="hp-unit ${c.day===current.day?'hp-current':''}">
-          <a href="#day-${c.day}" class="hp-row"><small>Day ${num(c.day)}</small><strong>${escapeText(c.title)}</strong><small>${escapeText(c.progress.status)}</small>${icon('arrow',16)}</a>
+          <a href="#day-${c.day}" class="hp-row"><small>Day ${num(c.day)}</small><strong>${escapeText(c.title)}</strong><small>${c.progress.completed?'当天已完成':escapeText(c.progress.status)}</small>${icon('arrow',16)}</a>
           <div class="hp-related">
             <a href="#concept-${c.day}">知识档案</a>
             ${c.pre.length?`<div>先修 ${c.pre.map(n=>`<a href="#day-${n}" title="${escapeText(course[n-1].title)}">第 ${n} 天</a>`).join('、')}</div>`:''}

@@ -95,7 +95,7 @@ function labPage(day){
    hint.textContent=data.failed?explainFailure(data.result):'执行完成，共触发 '+data.lineCount+' 次行事件。'
    if(!data.failed&&code.trim()===c.code.trim()&&input.trim()===c.input.trim()&&data.result===c.output.trimEnd()){
     record(day,'example',true);hint.textContent+=' 已完成本课示例。'
-   }
+   }else if(!data.failed&&!progressFor(day).example)hint.textContent+=' 要完成任务，请先点「还原示例」，再运行原始代码。'
    if(!frames.length)$('#where').textContent='没有可回放的记录，请先检查语法。'
    show(0)
   })
