@@ -41,6 +41,8 @@ pre.py{color:#ecf6ff;background:#132842;border-radius:12px;margin-bottom:10px}
 a.primary{display:inline-flex}
 .v-reading .actions{flex-wrap:wrap;gap:10px}
 footer a{margin:0 8px}
+#importProgress{width:auto;height:auto;max-width:100%;margin-left:6px}
+.study-part .actions{flex-wrap:wrap;gap:12px}
 @media(max-width:1050px){
  .bar{flex-wrap:wrap;gap:0;height:auto;padding-top:12px}
  nav{width:100%;order:3;justify-content:space-between;height:46px;gap:18px;overflow-x:auto;scrollbar-width:thin}

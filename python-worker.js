@@ -45,6 +45,11 @@ onmessage=async({data})=>{
     postMessage({ready:true})
     python.globals.set('source',data.code)
     python.globals.set('data',data.input)
+    if(data.trace){
+      if(typeof traceSource==='undefined')importScripts('engines/trace.js')
+      postMessage(JSON.parse(python.runPython(traceSource)))
+      return
+    }
     const output=python.runPython(wrapper)
     const failed=output.startsWith('\0')
     postMessage({failed,result:failed?output.slice(1):output})

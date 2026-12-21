@@ -1,0 +1,16 @@
+.labgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.labgrid section{padding:20px;min-width:0}
+.labgrid p,.lab article p{line-height:1.8;margin:12px 0;color:var(--ink)}
+.labgrid textarea{margin:14px 0;line-height:1.6}
+.labgrid h3{margin-top:18px}
+.lab .filters a,.labcontrols button{background:var(--pale);color:var(--blue);padding:7px 12px;border-radius:9px}
+.labcontrols{display:flex;flex-wrap:wrap;gap:8px}
+#codeTrace{position:relative;max-height:270px;overflow:auto;padding:10px 0;border:1px solid var(--line);border-radius:10px}
+#codeTrace button{font:14px/1.9 Consolas,monospace;white-space:pre;min-width:100%;gap:0}
+#codeTrace code{background:none;font:inherit;padding:0}
+#codeTrace b{width:42px;text-align:center;color:var(--sub)}
+#codeTrace [aria-pressed=true] b{color:#fa6b40}
+#codeTrace [aria-pressed=true] b:before{content:'● '}
+#codeTrace .current{box-shadow:inset 3px 0 var(--blue);color:var(--blue)}
+#frame{overflow-wrap:anywhere}
+@media(max-width:820px){.labgrid{grid-template-columns:minmax(0,1fr);gap:0}.labgrid section{padding:14px}.lab .actions{flex-wrap:wrap}}
