@@ -5,8 +5,8 @@ function dayTasks(courseDay, progress = progressFor(courseDay.day)) {
   {key:'read',done:progress.read,title:'阅读课程',hint:'读完后点击「标记已阅读」。',label:'阅读本课',url:'#day-'+day},
   {key:'example',done:progress.example,title:'运行本课原始示例',hint:'在实验室点「还原示例」，再点「运行代码」。看到「已完成本课示例」后，可以修改代码试一试。',label:'打开实验室',url:'#lab-'+day},
   {key:'quiz',done:quizCount===4,title:'答对随堂测验 '+quizCount+' / 4 题',hint:'概念理解、代码阅读、预测输出和错误识别，各答对一次。',label:'前往随堂测验',url:'#day-'+day+'-9'},
-  {key:'primary',done:progress.primary,title:'通过独立编程题',hint:'自己写代码并点「提交评测」。全部测试通过才计入，提前展开参考解法的提交只记题目通过。',label:'做「'+problems[primary-1].name+'」',url:'#problem-'+primary},
-  {key:'alt',done:progress.alt,title:'完成变式练习',hint:alt?'先独立作答，再提交评测。全部测试通过后记为完成。':'填写完整输出，再点「核对输出」。',label:alt?'做「'+problems[alt-1].name+'」':'去核对输出',url:alt?'#problem-'+alt:'#variation-'+day}
+  {key:'primary',done:progress.primary,title:'通过独立编程题',hint:'自己写代码并点「提交评测」。全部测试通过才计入，提前展开参考解法的提交只记题目通过。',label:'做「'+problems[primary-1].name+'」',url:lessonProblemUrl(primary,day)},
+  {key:'alt',done:progress.alt,title:'完成变式练习',hint:alt?'先独立作答，再提交评测。全部测试通过后记为完成。':'填写完整输出，再点「核对输出」。',label:alt?'做「'+problems[alt-1].name+'」':'去核对输出',url:alt?lessonProblemUrl(alt,day):'#variation-'+day}
  ]
 }
 function nextDayAction(day) {

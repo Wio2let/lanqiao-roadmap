@@ -43,13 +43,15 @@ const fills = [
 function fill(i){
  if(activeRun)stopPython('已停止')
  const item=fills[i]
+ const day=sourceDay(item.day)
+ const next=fills.slice(i+1).find(question=>sourceDay(question.day)===day)
  $('dialog section').innerHTML=`<small>${item.key} · 结果填空　${levelTag(item.level)}</small>
  <h2 id="lessonTitle">${item.name}</h2><p class="prose">${item.text}</p>
  <form id="fillForm"><label>填写答案<input id="response" type="text" inputmode="numeric" autocomplete="off" required placeholder="只填写结果"></label>
  <button class="primary" type="submit">检查答案</button></form>
  <p id="feedback" class="guide" aria-live="polite">${state[item.key]?'之前已答对，再来一次？':'先自己算一遍，准备好后再提交。'}</p>
  <details><summary>看解题过程</summary><article>${item.tip} 答案为 ${item.answer}。</article></details>
- <div class="actions"><a href="#bank">返回题库</a><a href="#day-${sourceDay(item.day)}">复习第 ${sourceDay(item.day)} 天</a>${i+1<fills.length?`<a href="#fill-${i+2}">下一题 →</a>`:''}</div>`
+ <div class="actions problem-footer"><a href="#day-${day}">返回第 ${day} 天课程</a>${next?`<a class="primary" href="${next.url}">本课下一题 →</a>`:`<a class="primary" href="#practice-${day}">查看本课练习 →</a>`}</div>`
  $('#fillForm').onsubmit=e=>{
    e.preventDefault()
    const correct=$('#response').value.trim()===item.answer

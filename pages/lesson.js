@@ -33,5 +33,5 @@ function study(day){
  }
 }
 function assessmentLinks(c){
- return `<p>完成情况查看课首的任务清单。</p><a class="primary" href="#problem-${c.primary}">独立编程 · ${escapeText(problems[c.primary-1].name)}</a>`
+ return `<p>完成情况查看课首的任务清单。</p><a class="primary" href="${lessonProblemUrl(c.primary,c.day)}">独立编程 · ${escapeText(problems[c.primary-1].name)}</a>`
 }

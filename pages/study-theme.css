@@ -1,0 +1,132 @@
+body {
+  --bg:#f5f5f7;
+  --panel:#fff;
+  --ink:#1d1d1f;
+  --sub:#626268;
+  --line:#dedee3;
+  --blue:#0071e3;
+  --link:#0065ca;
+  --pale:#f2f2f5;
+  --sky:var(--panel);
+  --motion:500ms cubic-bezier(.25,.1,.25,1);
+  font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI",sans-serif;
+}
+body.dark {
+  --bg:#151516;
+  --panel:#202022;
+  --ink:#f5f5f7;
+  --sub:#b4b4ba;
+  --line:#39393e;
+  --blue:#78baff;
+  --link:#86c0ff;
+  --pale:#2b2b2f;
+  --sky:var(--panel);
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:3;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(140%) blur(20px);
+}
+header .wrap, main.wrap, footer.wrap {width:min(1080px,calc(100% - 48px))}
+.bar {height:58px;gap:clamp(16px,3vw,46px)}
+.logo {letter-spacing:-.035em;font-size:18px;font-weight:650}
+nav {gap:clamp(12px,1.7vw,26px);font-size:13px;font-weight:500}
+nav .active {color:var(--link)}
+.active:after {height:2px;border-radius:9px;background:var(--blue)}
+#theme,#close,.dismiss-celebration {background:var(--pale);border:0;border-radius:50%;color:var(--ink)}
+main.wrap {padding-top:44px;padding-bottom:48px;min-height:76vh}
+main h1,dialog h2 {font-size:clamp(31px,5vw,52px);line-height:1.12;font-weight:620;letter-spacing:-.045em}
+main h2,dialog h3 {font-size:23px;font-weight:630;letter-spacing:-.025em}
+main h3 {font-size:18px}
+p,.study-part p,.prose {font-size:16px;line-height:1.65}
+small {color:var(--sub)}
+a,button,.primary,section,.ref article {transition:color var(--motion),background var(--motion),transform var(--motion),box-shadow var(--motion)}
+.primary,#try,.labcontrols button,.lab .filters a,.filters button {
+  border-radius:999px;
+  padding:10px 21px;
+  font-weight:550;
+}
+.primary {
+  color:#fff;
+  background:#0071e3;
+  border:0;
+  box-shadow:none;
+}
+.primary:hover {color:#fff;background:#0066cc;transform:translateY(-2px);box-shadow:0 8px 18px #0071e327}
+.primary:active {transform:scale(.97)}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline:2px solid var(--blue);outline-offset:4px}
+.v-link,.hp-link,.resource,.ref a,.study-part a:not(.primary),.v-reading a:not(.primary) {color:var(--link)}
+.hp {--accent:var(--blue);--pad:clamp(22px,3vw,32px)}
+.hp .home-intro {
+  background:var(--panel);
+  text-align:center;
+  border-radius:24px;
+}
+.hp .home-intro .copy {max-width:740px;margin:auto;padding:clamp(46px,8vw,104px) 22px}
+.hp .home-intro h1 {font-size:clamp(38px,7vw,72px);line-height:1.08;letter-spacing:-.055em;text-wrap:balance;margin:16px 0}
+.home-intro .tag,.home-intro .hp-row {justify-content:center;flex-wrap:wrap}
+.home-intro .tag {color:var(--sub);letter-spacing:.02em}
+.hp .home-intro p {max-width:530px;margin-inline:auto;color:var(--sub);font-size:17px}
+.hp-grid,.labgrid {gap:24px;margin-top:24px}
+section,details,.ref article,.hero,dialog {border-radius:24px}
+section,details,.ref article,dialog {border-color:var(--line)}
+.hp-grid section,.study-part,.ref article,.labgrid section {
+  box-shadow:0 4px 14px #00000007;
+}
+.study {grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,170px);gap:19px}
+.study-part {padding:clamp(18px,3vw,32px);scroll-margin-top:82px}
+.task-card {border:1px solid var(--line)}
+.day-tasks .task-next {background:var(--pale);padding-inline:14px}
+.day-tasks li>a.primary {padding:8px 15px}
+.line,.problemRow,.hp-unit,.day-tasks li {border-color:var(--line)}
+.task-heading strong,.state-text,.hp-step.hp-done {color:var(--link)}
+.ref-part {scroll-margin-top:78px}
+.ref aside,.v-side {top:74px;max-height:calc(100vh - 86px)}
+textarea,.tools input,.tools select,.ref input,#fillForm input {
+  border-radius:12px;
+  background:var(--pale);
+  color:var(--ink);
+}
+textarea:focus,.tools input:focus,.tools select:focus,.ref input:focus {outline:2px solid var(--blue);outline-offset:1px}
+.out,pre,code,#try {background:var(--pale);color:var(--ink)}
+.py,.ref-example>pre,.ref-example>div:first-child {background:#242426;color:#f5f5f7}
+.ref-example>div:first-child b {color:#dedee3}
+.tile,.t1,.t2,.t3,.t4,.difficulty,.difficulty.lvl1,.difficulty.lvl3 {background:var(--pale);color:var(--ink)}
+.difficulty {border-radius:999px}
+dialog {width:min(760px,calc(100vw - 32px));box-shadow:0 24px 80px #00000024}
+dialog::backdrop {background:#14141b55}
+dialog section {padding:clamp(22px,5vw,48px)}
+dialog .problem-meta {display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:30px}
+dialog .problem-surface h2 {margin:13px 32px 18px 0}
+dialog .problem-surface .pair {margin:24px 0}
+dialog .problem-surface textarea {border:1px solid var(--line)}
+.problem-footer {gap:14px;flex-wrap:wrap}
+.problem-footer small {display:block;margin-top:6px}
+.problem-footer a:not(.primary) {color:var(--link)}
+@media(max-width:940px){
+  .bar {height:auto;min-height:54px;gap:0}
+  nav {align-content:start}
+  .study {grid-template-columns:minmax(0,1fr) 175px}
+}
+@media(max-width:760px){
+  header .wrap,main.wrap,footer.wrap {width:calc(100% - 32px)}
+  header {position:static}
+  .bar {padding-top:12px}
+  nav a {height:40px}
+  main.wrap {padding-top:24px}
+  .study {display:block}
+  .ref aside,.v-side {max-height:none}
+  .study-part,.ref-part {scroll-margin-top:16px}
+  .hp .home-intro .copy {padding:44px 18px}
+  .hp .home-intro p {font-size:16px}
+}
+@media(max-width:600px){
+  dialog {width:100vw;border-radius:0}
+  dialog section {padding:24px 16px}
+  .problem-footer {align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  a,button,.primary,section,.ref article {transition:none}
+}

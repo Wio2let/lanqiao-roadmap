@@ -1,14 +1,21 @@
-function problem(i){
+function problem(i,requestedDay){
  if(activeRun)stopPython('已停止')
  const item=problems[i],key=pid(i),root=$('dialog section')
  const day=item.v2?item.day:sourceDay(item.day)
  const exam=examIncludes(i+1)
+ const courseDay=course[requestedDay-1]&&exerciseSequence(i+1,requestedDay).index>=0?requestedDay:day
+ const sequence=exerciseSequence(i+1,courseDay)
+ const lesson=course[courseDay-1]
+ const hasFollowing=!exam&&sequence.next
+ const needsVariation=!exam&&!hasFollowing&&sequence.index>=0&&!lesson.alt
+ const destination=exam?'#exam-'+state.activeExam.index:needsVariation?'#variation-'+courseDay:'#practice-'+courseDay
+ const footerLabel=exam?'返回阶段考核':needsVariation?'继续输出核对':'查看本课练习'
  const [sample,answer]=item.tests[0]
  let draft=drafts.get(key)||{source:item.starter+'\n',input:sample}
- root.innerHTML=`<small>${key}　/　${item.kind}　${levelTag(item.level)}</small>
+ root.innerHTML=`<div class="problem-surface"><div class="problem-meta"><small>${key} · ${item.kind}</small>${levelTag(item.level)}${sequence.index>=0&&!exam?`<small>第 ${courseDay} 天 · 编程 ${sequence.index+1} / ${sequence.total}</small>`:''}</div>
  <h2 id="lessonTitle">${item.name}</h2>
  <p class="prose">${item.text}</p><h3>输入说明</h3><p class="prose">${item.desc}</p>
- <div class="pair"><div>样例输入<pre class="out">${escapeText(sample)}</pre></div><div>样例输出<pre class="out">${escapeText(answer)}</pre></div></div>
+ <div class="pair"><div>样例输入<pre class="out">${sample===''?'无需输入':escapeText(sample)}</pre></div><div>样例输出<pre class="out">${escapeText(answer)}</pre></div></div>
  <div class="editorHead"><h3>接着模板写解法</h3><button id="restore">恢复输入模板</button></div>
  <textarea id="source" aria-label="解题代码" spellcheck="false" autocapitalize="off" rows="8" wrap="off"></textarea>
  <details class="stdin"><summary>自测输入 · 只影响试运行</summary><textarea id="stdin" rows="3" aria-label="自测输入"></textarea></details>
@@ -17,7 +24,8 @@ function problem(i){
  <p>本站在浏览器内运行 Python，每组限时 8 秒，仅核对所列题意的测试输出，不限制解法。按行比较输出，忽略行尾空白和末尾空行。首次加载需联网。</p>
  <p>输出格式请按题意及样例填写。系统会补测当前题目提供的其他用例。</p>
  ${exam?'<p>本次限时训练结束后可查看参考解法。</p>':`<details id="solution"><summary>查看参考解法</summary><p>先写清读入、处理和输出，再逐行对照。</p><pre class="out">${escapeText(item.solution)}</pre></details>`}
- <div class="actions"><a href="#bank">返回题库</a><a href="#day-${item.v2?item.day:sourceDay(item.day)}">复习第 ${item.v2?item.day:sourceDay(item.day)} 天</a>${i+1<problems.length?`<a href="#problem-${i+2}">下一题 →</a>`:''}</div>`
+ <div class="actions problem-footer"><div><a href="#day-${courseDay}">返回第 ${courseDay} 天课程</a>${sequence.index>=0&&!hasFollowing&&!exam&&!needsVariation?'<small>已到本课最后一道练习。提交后可查看完成情况。</small>':''}</div>
+ ${hasFollowing?`<a class="primary" href="${lessonProblemUrl(sequence.next,courseDay)}">本课下一题 →</a>`:`<a class="primary" href="${destination}">${footerLabel} →</a>`}</div></div>`
  const editor=$('#source'),stdin=$('#stdin'),out=$('#out'),submit=$('#judge'),run=$('#try')
  editor.value=draft.source;stdin.value=draft.input
  const solution=$('#solution')

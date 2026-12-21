@@ -19,11 +19,10 @@ function home(){
       <small>${value} / ${items.length}</small></div>
     <progress aria-label="${label}" value="${value}" max="${items.length}"></progress></div>`
   main.innerHTML=`<div class="hp">
-    <div class="hero">
-      ${landscape()}
+    <div class="hero home-intro">
       <div class="copy">
-        <div class="tag">${icon('flag',16)} 蓝桥杯 Python 研究生组　/　阶段 ${phase} · ${phases[phase][0]}</div>
-        <h1>${completed?'完成全部学习目标':`<span>Day ${num(day)}</span>${escapeText(title)}`}</h1>
+        <div class="tag">${completed?'120 天学习路线':'第 '+num(day)+' 天 · '+phases[phase][0]}</div>
+        <h1>${completed?'完成全部学习目标':escapeText(title)}</h1>
         <p>${completed?'用限时训练检验审题、编码和调试能力。':escapeText(goal)}</p>
         <div class="hp-row"><a class="primary" href="${completed?'#contest':'#day-'+day}">${action} ${icon('arrow')}</a>
         <a class="hp-link" href="#road">查看学习路线</a></div>

@@ -32,6 +32,7 @@ function render(){
  if(page==='day'&&course[day-1])return study(day)
  if(page==='practice'&&course[day-1])return practice(day)
  if(page==='variation'&&course[day-1])return variation(day)
+ if(page==='problem'&&course[sub-1]&&exerciseSequence(day,sub).index>=0)return practice(sub)
  if(['bank','problem','fill','quiz'].includes(page))return bank()
  if(page==='lab')return labPage(course[day-1]?day:1)
  if(page==='review')return reviewPage()
@@ -72,7 +73,7 @@ function route(){
  }
  if(page==='book'&&$('#ch'+Number(n))){const el=$('#ch'+Number(n));el.open=true;el.scrollIntoView()}
  if(page==='legacy'&&lessons[n-1])lesson(+n)
- if(page==='problem'&&problems[n-1])problem(n-1)
+ if(page==='problem'&&problems[n-1])problem(n-1,Number(k))
  if(page==='fill'&&fills[n-1])fill(n-1)
  if(page==='quiz'&&lessons[n-1]&&[0,1].includes(+k)){
   lesson(+n)
