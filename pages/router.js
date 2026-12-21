@@ -1,4 +1,23 @@
 const navTarget={syntax:'knowledge',concept:'knowledge',day:'road',legacy:'road',book:'road',practice:'bank',quiz:'bank',problem:'bank',fill:'bank',exam:'contest',report:'review'}
+history.scrollRestoration='manual'
+const routePositions=new Map()
+let currentEntry
+let currentHash
+let restoring=false
+function rememberRoute(){
+ if(!currentEntry||restoring||currentHash!==location.hash)return
+ routePositions.set(currentEntry,{
+  top:scrollY,
+  dialogTop:modal.scrollTop,
+  details:Array.from(main.querySelectorAll('details'),element=>element.open)
+ })
+}
+window.addEventListener('scroll',rememberRoute,{passive:true})
+document.addEventListener('toggle',event=>{
+ if(event.target instanceof HTMLDetailsElement)rememberRoute()
+},true)
+modal.addEventListener('scroll',rememberRoute,{passive:true})
+document.addEventListener('click',rememberRoute,true)
 function render(){
  const match=location.hash.match(/^#([a-z]+)(?:-(\d+))?(?:-(\d+))?$/)
  const page=match?.[1]||'home',day=Number(match?.[2]),sub=Number(match?.[3])
@@ -21,6 +40,15 @@ function render(){
  home()
 }
 function route(){
+ const previousEntry=currentEntry
+ const entry=history.state?.lanqiaoEntry||crypto.randomUUID()
+ if(!history.state?.lanqiaoEntry){
+  history.replaceState({...history.state,lanqiaoEntry:entry,lanqiaoParent:previousEntry},'')
+ }
+ currentEntry=entry
+ currentHash=location.hash
+ const position=routePositions.get(entry)
+ restoring=true
  clearInterval(playback)
  playback=null
  clearInterval(examTicker)
@@ -29,6 +57,11 @@ function route(){
  if(modal.open)modal.close()
  const [page,n,k]=location.hash.slice(1).split('-')
  render();scrollTo(0,0)
+ if(position){
+  main.querySelectorAll('details').forEach((element,index)=>{
+   if(index<position.details.length)element.open=position.details[index]
+  })
+ }
  if(page==='book'&&$('#ch'+Number(n))){const el=$('#ch'+Number(n));el.open=true;el.scrollIntoView()}
  if(page==='legacy'&&lessons[n-1])lesson(+n)
  if(page==='problem'&&problems[n-1])problem(n-1)
@@ -37,15 +70,25 @@ function route(){
   lesson(+n)
   document.querySelectorAll('dialog .quiz')[+k].scrollIntoView()
  }
+ requestAnimationFrame(()=>{
+  if(currentEntry!==entry)return
+  if(position){
+   scrollTo(0,position.top)
+   modal.scrollTop=position.dialogTop
+  }
+  restoring=false
+  rememberRoute()
+ })
 }
 modal.addEventListener('close',()=>{
  if(modal.open)return
  if(activeRun)stopPython('已停止')
- if(location.hash.startsWith('#legacy-'))history.replaceState(null,'','#road')
- if(/^#(quiz|problem|fill)-/.test(location.hash)){
-  history.replaceState(null,'',state.activeExam?'#exam-'+state.activeExam.index:'#bank')
-  render()
- }
+ if(currentHash!==location.hash)return
+ if(!/^#(legacy|quiz|problem|fill)-/.test(location.hash))return
+ if(history.state?.lanqiaoParent)return history.back()
+ const fallback=location.hash.startsWith('#legacy-')?'#road':state.activeExam?'#exam-'+state.activeExam.index:'#bank'
+ history.replaceState(null,'',fallback)
+ route()
 })
 window.onhashchange=route
 route()

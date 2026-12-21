@@ -31,7 +31,8 @@ def execute(source, data):
 execute(source, data)
 `
 async function init(){
-  for(const indexURL of ['https://cdn.jsdelivr.net/pyodide/v0.27.7/full/','https://unpkg.com/pyodide@0.27.7/']){
+  const localURL=new URL('runtime/pyodide/',self.location.href).href
+  for(const indexURL of [localURL,'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/','https://unpkg.com/pyodide@0.27.7/']){
     try{
       importScripts(indexURL+'pyodide.js')
       return await loadPyodide({indexURL})

@@ -189,8 +189,8 @@ const syntaxChapters = [
       },
       {
         "title": "一行输入两个数",
-        "text": "题目写“一行两个整数”时，输入区写 3 5，中间留空格。split() 按空白分开文本，map 让 int 逐项转换，a 和 b 分别接收两个结果。",
-        "code": "a, b = map(int, input().split())\nprint(a + b)",
+        "text": "题目写“一行两个整数”时，输入区写 3 5，中间留空格。split() 把文字拆成列表。parts[0] 是第一段，parts[1] 是第二段。分别用 int() 转成整数。",
+        "code": "parts = input().split()\na = int(parts[0])\nb = int(parts[1])\nprint(a + b)",
         "output": "8",
         "tip": "写成 3,5 时，默认的 split() 不会按逗号切开。若题目指定逗号分隔，使用 split(\",\")。",
         "keys": "map() split() 多个整数 一行两个数 A+B ValueError",
