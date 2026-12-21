@@ -18,10 +18,10 @@ try{state=JSON.parse(localStorage.getItem('lq-plan-v1'))||{}}catch{}
 function save(){try{localStorage.setItem('lq-plan-v1',JSON.stringify(state))}catch{$('#status').textContent='浏览器存储不可用，刷新后进度将丢失'}}
 const stages=['Python 语法基础','算法入门','核心算法','搜索与动态规划','真题与模拟冲刺'],ends=[20,40,65,95,120],stage=d=>ends.findIndex(n=>n>=d)
 const done=d=>!!state['d'+d],next=()=>titles.findIndex((_,i)=>!done(i+1))+1
-let openStage=stage(next()||120),filter=0
+let openStage=stage(next()||120)
 const num=n=>String(n).padStart(2,'0')
 function render(){
-const tab=['road','bank','book'].includes(location.hash.slice(1))?location.hash.slice(1):'road'
+const tab=/^#(problem|quiz|fill)-/.test(location.hash)?'bank':['road','bank','book'].includes(location.hash.slice(1))?location.hash.slice(1):'road'
 document.body.classList.toggle('dark',!!state.dark)
 $('#theme').innerHTML=icon(state.dark?'sun':'moon',21)
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+tab))
@@ -31,7 +31,7 @@ const total=titles.filter((_,i)=>done(i+1)).length,pct=Math.round(total/1.2),d=n
 main.innerHTML=`<div class="hero">${landscape()}<div class="copy">
 <div class="tag">${icon('flag',16)} 研究生组　·　冲刺省一</div>
 <h1>蓝桥杯 <span>Python</span> 学习路线</h1>
-<div class="meta">${icon('calendar')}120 天 <i></i>${icon('clock')}每天 2 小时 <i></i>${icon('target')}约 230 道题</div>
+<div class="meta">${icon('calendar')}120 天 <i></i>${icon('clock')}每天 2 小时 <i></i>${icon('target')}${bankRows.length} 道练习</div>
 <button class="primary" data-day="${d||120}">${!d?'回顾学习':total?'继续学习':'开始学习'} ${icon('arrow')}</button></div></div>
 <div class="layout"><div><div class="heading"><h2>阶段计划</h2><small>共 5 个阶段</small></div>
 ${stages.map((s,i)=>{
@@ -44,13 +44,10 @@ ${openStage!==i?'':days.map((t,j)=>{let k=a+j+1;return `<div class="line ${k===d
 }).join('')}</div>
 <aside><section><h3>学习进度</h3><div class="progress"><div class="ring" style="--p:${total/1.2}%"><b>${pct}%</b></div><div>已完成 <strong>${total}</strong> / 120 天<p>剩余 ${120-total} 天</p></div></div>
 <div class="today"><small>${d?'下一课 · Day '+num(d):'全部完成'}</small><button data-day="${d||120}">${titles[(d||120)-1]} ${icon('arrow')}</button></div></section>
-<section><h3>常用资源</h3>${[['洛谷入门题单','#bank'],['蓝桥杯历年真题','https://www.lanqiao.cn/paper/'],['Hello 算法','https://www.hello-algo.com/'],['Python 竞赛速查','#book-9']].map(([t,h])=>`<a class="resource" href="${h}" ${h.startsWith('https')?'target="_blank" rel="noopener"':''}>${t}<span>↗</span></a>`).join('')}</section></aside></div>`
+<section><h3>常用资源</h3>${[['练习题库与自动评测','#bank'],['蓝桥杯历年真题','https://www.lanqiao.cn/paper/'],['Hello 算法 · 中文正文','https://github.com/krahets/hello-algo/blob/main/docs/chapter_introduction/what_is_dsa.md'],['Hello 算法 · 全书目录','https://github.com/krahets/hello-algo/tree/main/docs'],['Python 竞赛速查','#book-9']].map(([t,h])=>`<a class="resource" href="${h}" ${h.startsWith('https')?'target="_blank" rel="noopener"':''}>${t}<span>↗</span></a>`).join('')}</section></aside></div>`
 }
 function question([id,name]){
 return `<div class="line"><input aria-label="已完成 P${id}" data-mark="p${id}" type="checkbox" ${state['p'+id]?'checked':''}><a href="https://www.luogu.com.cn/problem/P${id}" target="_blank" rel="noopener"><small>P${id}</small>${name}<span>↗</span></a></div>`
-}
-function bank(){
-main.innerHTML=`<h2>练习题库</h2><p>洛谷入门题 · 已完成 ${qs.filter(([id])=>state['p'+id]).length} / 28 道</p><div class="filters">${['全部','输入输出','条件判断','循环','列表与字符串','未完成'].map((t,i)=>`<button class="${filter===i?'chosen':''}" data-filter="${i}">${t}</button>`).join('')}</div><section>${qs.filter(([id],i)=>filter===5?!state['p'+id]:!filter||Math.floor(i/7)===filter-1).map(question).join('')||'<p>入门题全部完成！</p>'}</section><a class="resource" target="_blank" rel="noopener" href="https://www.lanqiao.cn/problems/">继续练习蓝桥云课题库 ↗</a>`
 }
 function book(){
 main.innerHTML='<h2>备赛手册</h2><p>按章节查阅示例、训练方法与参考资料</p>'+chapters.map(([title,html],i)=>`<details id="ch${i}"><summary>${title}</summary><article>${html}</article></details>`).join('')
@@ -61,8 +58,9 @@ const b=e.target.closest('button');if(!b)return
 const a=b.dataset
 if(b.id==='close')return modal.close()
 if(b.id==='theme')state.dark=!state.dark
+else if(!b.dataset.stage&&!b.dataset.day&&!b.dataset.finish)return
 if(a.stage)openStage=openStage===+a.stage?-1:+a.stage
-if(a.filter)filter=+a.filter
+
 if(a.day)return navigateDay(+a.day)
 if(a.finish){state['d'+a.finish]=!done(+a.finish);modal.close();openStage=stage(next()||120)}
 save();render()
@@ -72,6 +70,16 @@ const key=e.target.dataset.mark;if(!key)return
 state[key]=e.target.checked;save();render()
 })
 function route(){
+const f=location.hash.match(/^#fill-(\d+)$/)
+if(f&&fills[+f[1]-1]){render();fill(+f[1]-1);return}
+const prob=location.hash.match(/^#problem-(\d+)$/)
+if(prob&&problems[+prob[1]-1]){render();problem(+prob[1]-1);return}
+const quiz=location.hash.match(/^#quiz-(\d+)-([01])$/)
+if(quiz&&lessons[+quiz[1]-1]){
+  render();lesson(+quiz[1])
+  document.querySelectorAll('dialog .quiz')[+quiz[2]].scrollIntoView({block:'start'})
+  return
+}
 const match = location.hash.match(/^#day-(\d+)$/)
 if(match && lessons[Number(match[1])-1]){render();lesson(+match[1]);return}
 if(modal.open)modal.close()

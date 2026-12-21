@@ -166,3 +166,39 @@ dialog .actions{padding:17px 0;background:var(--panel);border-top:1px solid var(
  #close{position:fixed;right:12px;top:12px;z-index:1}
 }
 
+
+/* 题库与本地评测 */
+.tools,.pair{display:grid;gap:12px;grid-template-columns:1.6fr 1.2fr 1fr 1fr 1fr}
+.tools label{color:var(--sub);font-size:14px;min-width:0}
+.tools input,.tools select{width:100%;height:44px;background:var(--panel);color:var(--ink);border-radius:10px;border:1px solid var(--line);display:block;padding:0 10px;margin-top:5px;font:inherit}
+.problemRow,.problemRow a,.resultHead,.pager,.toTest,.quiz label{display:flex;align-items:center;gap:14px}
+.problemRow{padding:0 18px;border-bottom:1px solid var(--line)}
+.problemRow:hover{background:var(--pale)}
+.problemRow a{flex:1;padding:15px 0}
+.problemRow div{overflow-wrap:anywhere}
+.problemRow small{display:block;font-size:13px}
+.problemRow a>small,.toTest small{margin-left:auto;white-space:nowrap}
+.empty,.pager{justify-content:center;padding:16px;text-align:center}
+.resultHead{justify-content:space-between;padding:15px 0}
+.resultHead button,.pager button{color:var(--blue)}
+.difficulty{display:inline-block;padding:3px 10px;border-radius:6px;white-space:nowrap;font-size:13px;background:var(--pale)}
+.lvl1{background:#dcf7ef;color:#12745e}
+.lvl3{background:#fff1d9;color:#985705}
+.lvl4{background:#efe9ff;color:#6b43bb}
+.lvl5{background:#ffe6dd;color:#ab4324}
+.toTest{padding:14px 0;border-bottom:1px solid var(--line)}
+.pair{grid-template-columns:1fr 1fr;margin:18px 0 4px}
+.pair>div{min-width:0}
+#try{padding:8px 18px;color:var(--blue);background:var(--pale);border-radius:8px}
+@media(max-width:760px){
+ .tools{grid-template-columns:1fr 1fr}
+ .tools label:first-child{grid-column:span 2}
+ .problemRow,.problemRow a,.toTest{gap:8px;font-size:14px}
+ .problemRow{padding:0 10px}
+ .difficulty{padding:3px 6px}
+ .filters button{font-size:14px;padding:6px 10px}
+ .problemRow small{font-size:12px}
+}
+#fillForm{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:24px}
+#fillForm input{display:block;width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:11px;border-radius:10px;margin-top:6px}
+#fillForm label{flex:1;min-width:160px}
