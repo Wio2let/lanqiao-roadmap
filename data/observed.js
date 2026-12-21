@@ -842,13 +842,23 @@ const observations = [
     {
      "line": "'3 5'",
      "parts": "['3', '5']",
+     "a": "3"
+    },
+    ""
+   ],
+   [
+    5,
+    "line",
+    {
+     "line": "'3 5'",
+     "parts": "['3', '5']",
      "a": "3",
      "b": "5"
     },
     ""
    ],
    [
-    4,
+    5,
     "return",
     {
      "line": "'3 5'",
@@ -868,6 +878,7 @@ const observations = [
    "跳过此行后，示例报告 NameError: name 'line' is not defined",
    "跳过此行后，示例报告 NameError: name 'parts' is not defined",
    "跳过此行后，示例报告 NameError: name 'a' is not defined",
+   "跳过此行后，示例报告 NameError: name 'b' is not defined",
    "跳过这行后，程序没有输出。"
   ]
  },

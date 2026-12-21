@@ -9,8 +9,7 @@ function stopPython(message){
   if(activeRun) activeRun(message)
 }
 function navigateDay(day){
-  history.replaceState(null,'','#legacy-'+day)
-  lesson(day)
+  location.hash='#legacy-'+day
 }
 function lesson(day){
   if(activeRun) stopPython('已停止')
