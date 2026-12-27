@@ -71,7 +71,7 @@ body.dark {
 
 .horizon {
   z-index: -1;
-  background: var(--bg) url("../assets/alpine-new.webp") center center/cover no-repeat;
+  background: var(--bg) url("../assets/alpine-new.webp?v=2") center center/cover no-repeat;
 }
 
 .horizon::after {
