@@ -1,63 +1,15 @@
-.pet-front,.pet-back,.pet-turn i{position:absolute;inset:0;backface-visibility:hidden}
-.pet-back{transform:rotateY(180deg)}
-.pet-turn i{background:url("../assets/winter-turtle.webp") left center/200% 100% no-repeat}
-.pet-back i{background-position:right center}
-.pet-turn .head{clip-path:polygon(0 0,100% 0,100% 47%,73% 47%,71% 61%,30% 61%,30% 47%,0 47%);transform-origin:51% 52%}
-.pet-turn .torso{clip-path:polygon(32% 44%,70% 44%,73% 65%,79% 65%,79% 77%,70% 85%,31% 85%,29% 77%,29% 64%,32% 63%)}
-.pet-turn .left.arm{clip-path:polygon(0 47%,33% 47%,34% 64%,0 64%);transform-origin:32% 55%}
-.pet-turn .right.arm{clip-path:polygon(71% 47%,100% 47%,100% 64%,71% 64%);transform-origin:72% 55%}
-.pet-back .left.arm{clip-path:polygon(0 47%,29% 47%,30% 65%,0 65%);transform-origin:28% 55%}
-.pet-back .right.arm{clip-path:polygon(67% 47%,100% 47%,100% 65%,67% 65%);transform-origin:68% 55%}
-.pet-back .torso{clip-path:polygon(27% 44%,69% 44%,69% 64%,74% 64%,74% 85%,26% 85%)}
-.pet-back .head{clip-path:inset(0 0 53% 0)}
-.pet-turn .foot{transform-origin:50% 81%}
-.pet-front .left.foot{clip-path:inset(77% 48% 0 0)}
-.pet-front .right.foot{clip-path:inset(77% 0 0 51.9%)}
-.pet-back .left.foot{clip-path:inset(77% 52% 0 0)}
-.pet-back .right.foot{clip-path:inset(77% 0 0 47.9%)}
-/* 眼睑沿原图的两粒珠眼落下。 */
-.pet-front .head b{position:absolute;left:42%;top:34.5%;width:6%;height:5.5%;border-radius:50%;background:#c1d98c;box-shadow:0 0 2px #bfd592;transform:scaleY(0)}
-.pet-front .head b+b{left:56.6%}
-.pet-front .head b::after{content:"";display:block;width:80%;height:55%;margin:auto;border-bottom:1.3px solid #395441;border-radius:50%}
-.pet-cheer{display:block;float:right;width:68px;margin:8px 3px 4px 10px;pointer-events:none}
-.pet-cheer .pet-turn{animation:cheer .55s ease-in-out 3}
-.pet-cheer .right.arm{animation:wave-other .45s ease-in-out 3}
-@keyframes wave-other{50%{rotate:-42deg}}
-@keyframes cheer{0%,100%{translate:0 0}45%{translate:0 -14%;rotate:5deg}85%{scale:1.04 .97}}
+.pet-sprite{display:block;width:100%;aspect-ratio:1;pointer-events:none;background:url("../assets/turtle-steps.webp") no-repeat 0 100% / 400% 400%}
+.pet-sprite[data-action=left]{transform:scaleX(-1)}
+.pet-cheer{float:right;width:72px;margin:6px 2px 2px 10px}
 #out:has(.pet-cheer),#feedback:has(.pet-cheer){display:flow-root;overflow-wrap:anywhere}
-@media(prefers-reduced-motion:reduce){.pet-turn i,.pet-turn b,.pet-cheer .pet-turn{animation:none!important}}
-html.still .pet-turn *,html.still .pet-turn{animation:none!important}
-
 /* 宠物位置相对视口，只有玩偶本身接受拖动。 */
 #companion{position:fixed;left:0;top:0;z-index:7;pointer-events:none;will-change:transform}
 #companion .pet-body{display:block;pointer-events:auto;width:clamp(76px,7.8vw,112px);user-select:none;transition:opacity .22s}
 #companion.over-content:not(.held) .pet-body{opacity:.38}
 #companion.pass-through:not(.held) .pet-body{pointer-events:none}
-#companion.held .pet-turn{rotate:-9deg;scale:1.07}
+#companion.held .pet-sprite{rotate:-9deg;scale:1.07}
 .pet-speech{position:absolute;white-space:nowrap;background:var(--open-bg);color:var(--ink);box-shadow:var(--glass-shadow);border-radius:18px;padding:9px 14px;font-size:14px;pointer-events:none}
 .pet-speech:not([hidden]){animation:bubble-in .35s var(--spring)}
 @keyframes bubble-in{from{opacity:0;transform:translateY(6px) scale(.82)}}
 @media(max-width:760px){#companion .pet-body{width:62px}}
 body:has(dialog[open]) #companion{visibility:hidden}
-@media(prefers-reduced-motion:no-preference){
- .walking .pet-turn .foot{animation:steps-out .58s linear infinite}
- .walking .pet-turn .right.foot{animation-delay:-.29s}
- .going-left .pet-turn .foot{animation-direction:reverse}
- .walking .pet-body{animation:side-step .58s ease-in-out infinite}
- .walking .pet-turn .arm{animation:pump .58s ease-in-out infinite}
- .walking .pet-turn .right.arm{animation-delay:-.29s}
- .waving .pet-front .left.arm,.pet-cheer .pet-front .left.arm{animation:hello-wave 1.6s ease-in-out}
- .pet-turn .head b{animation:eyelids 3.5s linear infinite}
- .pet-turn .head{animation:tilt 3.6s ease-in-out infinite}
-}
-@keyframes steps-out{
- 0%,100%{translate:-5% 0;rotate:4deg}
- 25%{translate:0 -8%;rotate:-8deg}
- 50%{translate:5% 0;rotate:0deg}
- 75%{translate:0 0}
-}
-@keyframes side-step{0%,100%{rotate:-6deg}25%,75%{translate:0 -6%}50%{rotate:6deg}}
-@keyframes pump{0%,100%{rotate:-18deg}50%{rotate:18deg}}
-@keyframes hello-wave{0%,100%{rotate:0deg}18%,45%,72%{rotate:53deg}32%,58%,87%{rotate:12deg}}
-@keyframes eyelids{0%,33%,42%,100%{transform:scaleY(0)}36%,39%{transform:scaleY(1)}}
-@keyframes tilt{0%,100%{rotate:-3deg}50%{rotate:3deg}}

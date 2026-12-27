@@ -1,133 +1,133 @@
-// 用原始双面玩偶的局部裁片做关节动作，正反面共用步态。
-function turtleFigure(){
- const feet='<i class="foot left"></i><i class="foot right"></i>'
- return `<span class="pet-turn" aria-hidden="true">
- <span class="pet-front">${feet}<i class="arm left"></i><i class="arm right"></i><i class="torso"></i><i class="head"><b></b><b></b></i></span>
- <span class="pet-back">${feet}<i class="arm left"></i><i class="arm right"></i><i class="torso"></i><i class="head"></i></span>
- </span>`
+// 每行四格。右行帧水平翻转用于左行，上行展示龟壳，下行展示正脸。
+const petFrames={
+ right:[0,1,2,3],left:[0,1,2,3],down:[4,5,6,7],up:[8,9,10,11],
+ idle:[12],blink:[12,13,12],wave:[12,14,14,12,14,14,12],cheer:[12,14,15,15,14,12,15,15,12]
 }
-
+function pose(sprite,action,index=0){
+ const frames=petFrames[action]
+ const frame=frames[index%frames.length]
+ if(sprite.dataset.action===action&&sprite.dataset.frame===String(frame))return
+ sprite.dataset.frame=frame
+ sprite.dataset.action=action
+ sprite.style.backgroundPosition=(frame%4)*100/3+'% '+Math.floor(frame/4)*100/3+'%'
+}
 function setupCompanion(){
- const toggle=$('#showPet')
- const companion=document.createElement('div')
- companion.id='companion'
- companion.innerHTML=`<button type="button" class="pet-body" aria-label="奥乐米拉，点击听一句鼓励，拖动调整位置">${turtleFigure()}</button><span class="pet-speech" hidden></span>`
- document.body.append(companion)
- const pet=companion.querySelector('button')
- const bubble=companion.querySelector('.pet-speech')
- const phrases=['你已经比昨天多懂了一点！','写一行，跑一次，慢慢来。','这一步想通了就很棒！','试试最小的例子吧。','休息一下，看看远处。','别着急，我陪你一起想。','报错也能帮你找到答案。','今天的坚持值得鼓掌！']
+ const toggle=$('#showPet'),motion=$('#petMotion')
+ const box=document.createElement('div')
+ box.id='companion'
+ box.innerHTML='<button type="button" class="pet-body" aria-label="奥乐米拉，点击听一句鼓励，拖动调整位置"><span class="pet-sprite"></span></button><span class="pet-speech" hidden></span>'
+ document.body.append(box)
+ const pet=box.querySelector('button'),sprite=box.querySelector('.pet-sprite'),bubble=box.querySelector('.pet-speech')
+ const phrases=['你已经比昨天多懂了一点！','写一行，跑一次，慢慢来。','这一步想通了就很棒！','试试最小的例子吧。','休息一下，看看远处。','别着急，我陪你一起想。','今天的坚持值得鼓掌！']
  const clamp=(v,max)=>Math.max(0,Math.min(max,v))
- let x=0,y=0,width,height,size,drag,walk,rest,speechTimer,waveTimer,hideTimer
+ let x=0,y=0,width,height,drag,animation,leg,rest,previousTime
  let direction=Math.random()<.5?1:-1
- let lastPhrase=-1
- let busy=false
+ let lastPhrase=-1,speakAt=performance.now()+8500,busy=false
  toggle.checked=preference('pet')!==false
- function running(){
-  return toggle.checked&&!quietGlass()&&!modal.open&&!document.hidden&&!drag
- }
+ motion.checked=preference('roaming')??!quietGlass()
+ const enabled=()=>toggle.checked&&motion.checked&&!document.hidden&&!modal.open
  function place(left,top){
   x=clamp(left,width)
   y=clamp(top,height)
-  companion.style.transform='translate3d('+x+'px,'+y+'px,0)'
+  box.style.transform='translate3d('+x+'px,'+y+'px,0)'
  }
- function stop(){
-  clearTimeout(rest)
-  if(walk){
-   const rect=companion.getBoundingClientRect()
-   walk.cancel()
-   walk=null
-   place(rect.left,rect.top)
-  }
-  companion.classList.remove('walking')
- }
- function wave(){
-  clearTimeout(waveTimer)
-  companion.classList.add('waving')
-  waveTimer=setTimeout(()=>companion.classList.remove('waving'),1700)
+ function measure(){
+  const prev=preference('pet-position')
+  const rx=width?x/width:prev?.x??.78
+  const ry=height?y/height:prev?.y??1
+  width=Math.max(0,document.documentElement.clientWidth-pet.offsetWidth)
+  height=Math.max(0,innerHeight-pet.offsetHeight)
+  place(rx*width,ry*height)
  }
  function speak(){
-  if(!toggle.checked||modal.open||drag||document.hidden)return
   lastPhrase=(lastPhrase+1+Math.floor(Math.random()*(phrases.length-1)))%phrases.length
   bubble.textContent=phrases[lastPhrase]
   bubble.hidden=false
-  bubble.style.left=clamp(x+(size-bubble.offsetWidth)/2,innerWidth-bubble.offsetWidth-8)-x+'px'
-  bubble.style.top=(y>bubble.offsetHeight+12?-bubble.offsetHeight-5:size+4)+'px'
-  wave()
-  clearTimeout(hideTimer)
-  hideTimer=setTimeout(()=>{bubble.hidden=true},3000)
+  bubble.style.left=clamp(x+(pet.offsetWidth-bubble.offsetWidth)/2,innerWidth-bubble.offsetWidth-8)-x+'px'
+  bubble.style.top=(y>bubble.offsetHeight+12?-bubble.offsetHeight-5:pet.offsetHeight+4)+'px'
+  speakAt=performance.now()+26000+Math.random()*25000
+  clearTimeout(speak.timeout)
+  speak.timeout=setTimeout(()=>{bubble.hidden=true},3000)
  }
- function scheduleSpeech(){
-  clearTimeout(speechTimer)
-  if(!running())return
-  speechTimer=setTimeout(()=>{
-   if(running()&&!busy&&!document.activeElement.matches('textarea,input')){
-    stop()
-    speak()
-    schedule(3300)
-   }
-   scheduleSpeech()
-  },lastPhrase<0?7500:24000+Math.random()*28000)
+ function stop(){
+  cancelAnimationFrame(animation)
+  leg=null
+  box.classList.remove('walking','waving')
+  pose(sprite,'idle')
  }
- function schedule(delay){
-  clearTimeout(rest)
-  if(running())rest=setTimeout(step,delay)
+ function pause(now,action,duration){
+  leg=null
+  rest={action,start:now,end:now+duration}
+  box.classList.remove('walking')
+  box.classList.toggle('waving',action==='wave')
+  pose(sprite,action)
  }
- // 周长坐标按上、右、下、左顺序递增。每一段最多走到拐角。
- function step(){
-  if(!running()||walk||!width||!height)return
-  const points=[[x,0],[width,y],[x,height],[0,y]]
-  const distances=[y,width-x,height-y,x]
-  const closest=distances.indexOf(Math.min(...distances))
-  let [tx,ty]=points[closest]
-  if(distances[closest]<1){
+ function startWalk(now){
+  const edges=[[x,0],[width,y],[x,height],[0,y]]
+  const gaps=[y,width-x,height-y,x]
+  const closest=gaps.indexOf(Math.min(...gaps))
+  let [tx,ty]=edges[closest]
+  if(gaps[closest]<1){
    const corners=[[0,0],[width,0],[width,height],[0,height]]
    const corner=corners.findIndex(([a,b])=>Math.hypot(x-a,y-b)<1)
    const edge=corner<0?closest:(corner+(direction>0?0:3))%4
    const target=corners[(edge+(direction>0?1:0))%4]
    const length=Math.hypot(target[0]-x,target[1]-y)
-   const ratio=Math.min(1,(175+Math.random()*210)/length)
+   const ratio=Math.min(1,(190+Math.random()*205)/Math.max(1,length))
    tx=x+(target[0]-x)*ratio
    ty=y+(target[1]-y)*ratio
   }
-  const distance=Math.hypot(tx-x,ty-y)
-  companion.classList.toggle('going-left',tx<x)
-  companion.classList.add('walking')
-  walk=companion.animate([
-   {transform:'translate3d('+x+'px,'+y+'px,0)'},
-   {transform:'translate3d('+tx+'px,'+ty+'px,0)'}
-  ],{duration:Math.max(450,distance*13),easing:'cubic-bezier(.24,.14,.68,.93)'})
-  walk.onfinish=()=>{
-   walk=null
-   place(tx,ty)
-   companion.classList.remove('walking')
-   if(Math.random()<.12)direction*=-1
-   if(!busy)wave()
-   schedule(1700+Math.random()*1600)
+  const dx=tx-x,dy=ty-y
+  const facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')
+  leg={start:now,x,y,dx,dy,facing,duration:Math.max(300,Math.hypot(dx,dy)*12)}
+  box.classList.remove('waving')
+  box.classList.add('walking')
+ }
+ function tick(now){
+  if(!enabled()||drag)return
+  animation=requestAnimationFrame(tick)
+  if(now-previousTime<16)return
+  previousTime=now
+  if(!leg&&now>=rest.end&&width&&height)startWalk(now)
+  if(!leg){
+   const index=Math.floor((now-rest.start)/145)
+   pose(sprite,rest.action,Math.min(index,petFrames[rest.action].length-1))
+   return
+  }
+  const t=Math.min(1,(now-leg.start)/leg.duration)
+  const progress=t-Math.sin(2*Math.PI*t)*.04
+  place(leg.x+leg.dx*progress,leg.y+leg.dy*progress)
+  const distance=Math.hypot(x-leg.x,y-leg.y)
+  pose(sprite,leg.facing,Math.floor(distance/(pet.offsetWidth*.145)))
+  if(t>=1){
+   if(Math.random()<.15)direction*=-1
+   const talk=now>=speakAt&&!busy&&!document.activeElement.matches('textarea,input')
+   if(talk)speak()
+   pause(now,talk||Math.random()<.52?'wave':'blink',talk?3100:1150+Math.random()*1200)
   }
  }
- function reset(){
+ function resume(delay=280,action='idle'){
   stop()
+  if(!enabled()||drag)return
+  const now=performance.now()
+  previousTime=now-20
+  pause(now,action,delay)
+  animation=requestAnimationFrame(tick)
+ }
+ function reset(){
   drag=null
-  companion.classList.remove("held")
+  box.classList.remove('held')
   bubble.hidden=true
-  companion.hidden=!toggle.checked
-  if(!toggle.checked){clearTimeout(speechTimer);return}
-  const oldW=width,oldH=height
-  size=pet.offsetWidth
-  width=Math.max(0,document.documentElement.clientWidth-size)
-  height=Math.max(0,innerHeight-size)
-  const pos=preference('pet-position')
-  if(oldW&&oldH)place(x/oldW*width,y/oldH*height)
-  else place((pos?.x??.82)*width,(pos?.y??1)*height)
-  schedule(600)
-  scheduleSpeech()
+  box.hidden=!toggle.checked
+  if(toggle.checked)measure()
+  resume()
  }
  pet.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return
   stop()
   bubble.hidden=true
   drag={dx:e.clientX-x,dy:e.clientY-y,startX:x,startY:y}
-  companion.classList.add('held')
+  box.classList.add('held')
   pet.setPointerCapture(e.pointerId)
  }
  pet.onpointermove=e=>{
@@ -137,47 +137,55 @@ function setupCompanion(){
  }
  function release(e){
   if(!drag)return
-  companion.classList.remove('held')
+  box.classList.remove('held')
   const moved=drag.moved
   drag=null
   if(moved)preference('pet-position',{x:x/(width||1),y:y/(height||1)})
   else if(e.type==='pointerup')speak()
-  schedule(moved?1800:3200)
-  scheduleSpeech()
+  resume(moved?1400:3100,moved?'blink':'wave')
  }
  pet.onpointerup=pet.onpointercancel=pet.onlostpointercapture=release
- pet.onclick=e=>{if(!e.detail){stop();speak();schedule(3200)}}
- // 在交互目标上让出点击区域，滚动到正文时降低遮盖。
- function avoidContent(){
-  if(drag||!toggle.checked||document.hidden||modal.open)return
-  const r=companion.getBoundingClientRect()
-  const under=document.elementsFromPoint(r.left+size/2,r.top+size/2).find(el=>!companion.contains(el))
+ pet.onclick=e=>{if(!e.detail){speak();resume(3100,'wave')}}
+ setInterval(()=>{
+  if(drag||box.hidden||document.hidden||modal.open)return
+  const under=document.elementsFromPoint(x+pet.offsetWidth/2,y+pet.offsetHeight/2).find(el=>!box.contains(el))
   busy=!!under?.closest('p,pre,code,textarea,button,input,select,a,label,summary,h1,h2,h3,li,td,.steps,.problemRow')
-  companion.classList.toggle('over-content',busy)
-  companion.classList.toggle('pass-through',!!under?.closest('textarea,button,input,select,a,label,summary'))
- }
- setInterval(avoidContent,160)
+  box.classList.toggle('over-content',busy)
+  box.classList.toggle('pass-through',!!under?.closest('textarea,button,input,select,a,label,summary'))
+ },180)
  toggle.onchange=()=>{preference('pet',toggle.checked);reset()}
+ motion.onchange=()=>{preference('roaming',motion.checked);reset()}
+ function followMotion(){
+  motion.checked=!quietGlass()
+  preference('roaming',motion.checked)
+  reset()
+ }
+ $('#still').addEventListener('change',followMotion)
+ quietSystem.addEventListener('change',followMotion)
  window.addEventListener('resize',reset)
  document.addEventListener('visibilitychange',reset)
- quietSystem.addEventListener('change',reset)
- $('#still').addEventListener('change',reset)
- window.addEventListener('hashchange',()=>{bubble.hidden=true;stop();schedule(300)})
- modal.addEventListener('close',()=>schedule(300))
+ window.addEventListener('hashchange',()=>{bubble.hidden=true;resume()})
+ new MutationObserver(()=>resume()).observe(modal,{attributes:true,attributeFilter:['open']})
  document.addEventListener('lq-progress',({detail})=>{
   const {key,pass}=detail
-  if(!toggle.checked||!pass||!modal.open||!/^(problem|fill)\d+$/.test(key))return
+  if(box.hidden||!pass||!modal.open||!/^(problem|fill)\d+$/.test(key))return
   const output=modal.querySelector('#out,#feedback')
   if(!output)return
   const cheer=document.createElement('span')
-  cheer.className='pet-cheer'
+  cheer.className='pet-sprite pet-cheer'
   cheer.setAttribute('aria-hidden','true')
-  cheer.innerHTML=turtleFigure()
   output.prepend(cheer)
+  let frame=0
+  function celebrate(){
+   if(!cheer.isConnected)return
+   if(!motion.checked){pose(cheer,'cheer',2);return}
+   pose(cheer,'cheer',frame++)
+   if(frame<petFrames.cheer.length)setTimeout(celebrate,150)
+  }
+  celebrate()
   output.scrollTop=0
-  const box=output.getBoundingClientRect()
-  const viewport=modal.getBoundingClientRect()
-  if(box.bottom>viewport.bottom-20||box.top<viewport.top)output.scrollIntoView({block:'center'})
+  const bounds=output.getBoundingClientRect(),viewport=modal.getBoundingClientRect()
+  if(bounds.bottom>viewport.bottom-20||bounds.top<viewport.top)output.scrollIntoView({block:'center'})
  })
  reset()
 }

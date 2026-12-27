@@ -54,9 +54,7 @@
 .pet-body{width:clamp(70px,7vw,108px);touch-action:none;cursor:grab;filter:drop-shadow(0 6px 6px #17345024)}
 .pet-body:active{cursor:grabbing}
 .pet-body{perspective:440px}
-.pet-turn{display:block;position:relative;width:100%;aspect-ratio:1;pointer-events:none;transform-style:preserve-3d;transition:transform .6s var(--spring)}
 
-@media(prefers-reduced-motion:reduce){.pet-turn{transition:none}}
 
 @media(max-width:760px){
  .medals{grid-template-columns:1fr 1fr;gap:8px}
@@ -68,3 +66,9 @@
 }
 html.still .weather-layer i{display:none}
 @media(prefers-reduced-motion:reduce){.weather-layer i{display:none}}
+#feedList a{display:grid;gap:4px;padding:18px 0;border-top:1px solid var(--line);line-height:1.55}
+#feedList a:hover strong{text-decoration:underline}
+#feedList strong{color:var(--ink);font-weight:600}
+#feedStatus{display:block;margin-bottom:14px}
+#feedRefresh{min-height:48px;justify-self:start}
+@media(min-width:941px) and (max-width:1230px){.bar nav a{padding-inline:6px;font-size:13px}}

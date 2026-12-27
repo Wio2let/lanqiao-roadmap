@@ -20,8 +20,17 @@ async function check(){
    const box=document.querySelector('#companion').getBoundingClientRect()
    return Math.hypot(start.x-box.x,start.y-box.y)>10
   },start)
-  await page.waitForSelector('#companion.waving',{timeout:10000})
-  assert(await page.evaluate(()=>document.querySelector('.pet-front b').getAnimations().length>0))
+  const frames=await page.evaluate(async()=>{
+   const sprite=document.querySelector('.pet-sprite')
+   const seen=new Set()
+   for(let i=0;i<40;i++){
+    seen.add(sprite.dataset.frame)
+    await new Promise(r=>setTimeout(r,45))
+   }
+   return seen.size
+  })
+  assert(frames>=3)
+  await page.waitForSelector('#companion [data-action="wave"],#companion [data-action="blink"]',{timeout:10000})
   await page.goto(site+'#home')
   await page.evaluate(()=>scrollTo(0,0))
   const rect=await pet.boundingBox()
@@ -52,7 +61,7 @@ async function check(){
   await page.waitForSelector('#feedback .pet-cheer')
   await page.goto(site+'#lab-1')
   await page.emulateMedia({reducedMotion:'reduce'})
-  assert(await page.evaluate(()=>!document.querySelector('.pet-front b').getAnimations().length))
+  await page.waitForSelector('#companion [data-action=idle]')
   assert.deepEqual(errors,[])
   console.log('走动、边界、挥手、眨眼、编程和填空庆祝、减少动效均通过')
  }finally{await browser.close()}
