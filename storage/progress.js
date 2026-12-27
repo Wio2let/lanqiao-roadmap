@@ -101,7 +101,7 @@ function record(day,key,pass,detail){
  state.history.push(event)
  state.history=state.history.slice(-1000)
  save()
- document.dispatchEvent(new CustomEvent('lq-progress',{detail:{day,before,after:progressFor(day)}}))
+ document.dispatchEvent(new CustomEvent('lq-progress',{detail:{day,key,pass,before,after:progressFor(day)}}))
 }
 function validateProgress(data){
  const object=value=>value&&typeof value==='object'&&!Array.isArray(value)

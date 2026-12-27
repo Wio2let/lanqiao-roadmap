@@ -50,16 +50,16 @@
 #findCity>div:first-of-type{display:flex;gap:10px;margin-top:8px}
 #cities button{padding:6px 0}
 .weather-controls p{font-size:14px;margin-block:8px}
-#companion{position:fixed;bottom:16px;right:10px;z-index:6;width:max-content;height:max-content}
+
 .pet-body{width:clamp(70px,7vw,108px);touch-action:none;cursor:grab;filter:drop-shadow(0 6px 6px #17345024)}
 .pet-body:active{cursor:grabbing}
 .pet-body{perspective:440px}
 .pet-turn{display:block;position:relative;width:100%;aspect-ratio:1;pointer-events:none;transform-style:preserve-3d;transition:transform .6s var(--spring)}
-.pet-front,.pet-back{position:absolute;inset:0;background:url('../assets/winter-turtle.webp') left center/200% 100% no-repeat;backface-visibility:hidden}
-.pet-back{background-position:right center;transform:rotateY(180deg)}
+
+
 .turned .pet-turn{transform:rotateY(180deg)}
 .pet-body:hover{scale:1.055}
-.pet-card{position:fixed;width:min(235px,90vw);padding:16px 20px;border-radius:22px;backdrop-filter:var(--frost);background:var(--paper);box-shadow:var(--glass-shadow);border:1px solid var(--keyline);font-size:15px}
+.pet-card{position:fixed;z-index:11;width:min(235px,90vw);padding:16px 20px;border-radius:22px;backdrop-filter:var(--frost);background:var(--paper);box-shadow:var(--glass-shadow);border:1px solid var(--keyline);font-size:15px}
 .pet-card p{font-size:14px;margin:8px 0}
 .pet-card a{color:var(--link);display:inline-block;margin-top:10px}
 .pet-close{position:absolute;right:10px;top:6px;font-size:20px;width:30px;justify-content:center}
@@ -67,13 +67,13 @@
 .pet-flip{background:var(--pale);padding:6px 13px;border-radius:20px;border:1px solid var(--line)}
 .pet-hide{float:right;margin-top:10px;color:var(--sub);font-size:14px}
 @media(prefers-reduced-motion:reduce){.pet-turn{transition:none}}
-body:has(dialog[open]) #companion,body:has(.task-celebration) #companion{display:none}
+
 @media(max-width:760px){
  .medals{grid-template-columns:1fr 1fr;gap:8px}
  #relations{grid-template-columns:1fr}
  #relations>div+div::before{content:"↓";left:50%;top:-30px}
- .pet-body{width:64px}
- #companion{right:0;bottom:8px}
+
+
  .study-part.xp .hp-spread{flex-wrap:wrap}
  .xp h2{font-size:17px}
 }

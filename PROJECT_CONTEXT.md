@@ -21,6 +21,8 @@
 
 ## 本地验证和发布
 
+宠物动作在 components/turtle.js 和 pages/turtle.css。页面顶部的独立活动区支持横向拖动和自动散步。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
+
 1. 先 git status -sb。运行 uv run --no-project python -m http.server 8376 --bind 127.0.0.1 预览。
 2. node tests/audit.cjs、node tests/course.cjs、node tests/demo.cjs、uv run --no-project tests/examples.py 验证数据。
 3. 浏览器测试用 Edge 和 playwright-core，本机 PowerShell 可设 $env:NODE_PATH=Join-Path $env:TEMP 'lq-web-check/node_modules'。运行 node tests/glass.cjs http://127.0.0.1:8376/ ，同样运行 v2-browser.cjs、day-flow.cjs、day-four.cjs。使用隔离测试浏览器。

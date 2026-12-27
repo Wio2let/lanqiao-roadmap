@@ -103,23 +103,15 @@ function setupCompanion(){
  const companion=document.createElement('div')
  companion.id='companion'
  companion.innerHTML=`<button class="pet-body" aria-label="和冬日小海龟互动" aria-expanded="false" title="点击互动，拖动换位置">
- <span class="pet-turn"><span class="pet-front"></span><span class="pet-back"></span></span></button>
+ ${turtleFigure()}</button>
  <div class="pet-card" hidden><button class="pet-close" aria-label="关闭互动">×</button><b>奥乐米拉</b><p role="status"></p>
  <div class="pet-actions"><button class="pet-play">摸摸头</button><button class="pet-flip">转个身</button></div>
  <a href="#achievements">我的成就</a><button class="pet-hide">隐藏伙伴</button></div>`
  document.body.append(companion)
  const pet=companion.querySelector('.pet-body'),card=companion.querySelector('.pet-card')
  const say=message=>card.querySelector('p').textContent=message
- function open(value){
-  card.hidden=!value
-  pet.setAttribute('aria-expanded',String(value))
-  const r=pet.getBoundingClientRect()
-  card.style.left=Math.min(innerWidth-card.offsetWidth-12,Math.max(12,r.left-60))+'px'
-  card.style.top=(r.top>card.offsetHeight+12?r.top-card.offsetHeight-6:r.bottom+4)+'px'
- }
  toggle.checked=preference('pet')!==false
- companion.hidden=!toggle.checked
- toggle.onchange=()=>{open(false);companion.hidden=!toggle.checked;preference('pet',toggle.checked)}
+ const {open,wave}=animateTurtle(companion,pet,card,toggle)
  card.querySelector('.pet-close').onclick=()=>{open(false);pet.focus()}
  card.querySelector('.pet-hide').onclick=()=>{toggle.checked=false;toggle.onchange()}
  card.querySelector('.pet-flip').onclick=e=>{
@@ -129,45 +121,11 @@ function setupCompanion(){
  }
  let index=0
  card.querySelector('.pet-play').onclick=()=>{
+  wave()
   if(!quietGlass())pet.animate([{rotate:'0deg'},{rotate:'-10deg',translate:'0 -9px'},{rotate:'9deg'},{rotate:'0deg'}],{duration:490})
   say(['送你一个暖乎乎的拥抱！','眼睛累了？看看远处吧。','今天也一起写 Python 吧！','碰到报错时，先读最后一行。'][index++%4])
  }
- let pos=preference('pet-position'),drag
- function place(x,y){
-  const w=innerWidth-pet.offsetWidth,h=innerHeight-pet.offsetHeight
-  companion.style.left=Math.max(0,Math.min(w,x))+'px'
-  companion.style.top=Math.max(0,Math.min(h,y))+'px'
- }
- function resize(){open(false);if(pos)place(pos.x*innerWidth,pos.y*innerHeight)}
- window.addEventListener('resize',resize)
- resize()
- pet.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return
-  const rect=pet.getBoundingClientRect()
-  drag={x:e.clientX,y:e.clientY,left:rect.left,top:rect.top}
-  pet.setPointerCapture(e.pointerId)
- }
- pet.onpointermove=e=>{
-  if(!drag||!pet.hasPointerCapture(e.pointerId))return
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
-  if(Math.hypot(dx,dy)>5)drag.moved=true
-  if(drag.moved){open(false);place(drag.left+dx,drag.top+dy)}
- }
- pet.onpointerup=()=>{
-  if(drag?.moved){
-   pos={x:companion.offsetLeft/innerWidth,y:companion.offsetTop/innerHeight}
-   preference('pet-position',pos)
-  }
- }
- pet.onpointercancel=()=>{drag=null}
- pet.onclick=e=>{
-  if(e.detail&&drag?.moved)return
-  const day=nextDay()
-  say('第 '+day+' 天还有 '+dayTasks(course[day-1]).filter(t=>!t.done).length+' 项任务。要一起加油吗？')
-  open(card.hidden)
- }
- document.addEventListener('click',e=>{if(!companion.contains(e.target)||e.target.closest('a'))open(false)})
- document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)})
+
 }
 setupWeather()
 setupCompanion()
