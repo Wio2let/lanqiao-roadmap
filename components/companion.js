@@ -98,34 +98,5 @@ function setupWeather(){
  refresh()
  setInterval(()=>{if(mode.value==='auto'&&!document.hidden)refresh()},30*60*1000)
 }
-function setupCompanion(){
- const toggle=$('#showPet')
- const companion=document.createElement('div')
- companion.id='companion'
- companion.innerHTML=`<button class="pet-body" aria-label="和冬日小海龟互动" aria-expanded="false" title="点击互动，拖动换位置">
- ${turtleFigure()}</button>
- <div class="pet-card" hidden><button class="pet-close" aria-label="关闭互动">×</button><b>奥乐米拉</b><p role="status"></p>
- <div class="pet-actions"><button class="pet-play">摸摸头</button><button class="pet-flip">转个身</button></div>
- <a href="#achievements">我的成就</a><button class="pet-hide">隐藏伙伴</button></div>`
- document.body.append(companion)
- const pet=companion.querySelector('.pet-body'),card=companion.querySelector('.pet-card')
- const say=message=>card.querySelector('p').textContent=message
- toggle.checked=preference('pet')!==false
- const {open,wave}=animateTurtle(companion,pet,card,toggle)
- card.querySelector('.pet-close').onclick=()=>{open(false);pet.focus()}
- card.querySelector('.pet-hide').onclick=()=>{toggle.checked=false;toggle.onchange()}
- card.querySelector('.pet-flip').onclick=e=>{
-  const back=pet.classList.toggle('turned')
-  e.currentTarget.textContent=back?'转回来':'转个身'
-  say(back?'背上的星星也来陪你学习啦！':'回来啦，今天学到哪里了？')
- }
- let index=0
- card.querySelector('.pet-play').onclick=()=>{
-  wave()
-  if(!quietGlass())pet.animate([{rotate:'0deg'},{rotate:'-10deg',translate:'0 -9px'},{rotate:'9deg'},{rotate:'0deg'}],{duration:490})
-  say(['送你一个暖乎乎的拥抱！','眼睛累了？看看远处吧。','今天也一起写 Python 吧！','碰到报错时，先读最后一行。'][index++%4])
- }
-
-}
 setupWeather()
 setupCompanion()

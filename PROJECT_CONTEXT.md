@@ -21,7 +21,7 @@
 
 ## 本地验证和发布
 
-宠物动作在 components/turtle.js 和 pages/turtle.css。页面顶部的独立活动区支持横向拖动和自动散步。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
+宠物动作在 components/turtle.js 和 pages/turtle.css。视口四边自由走动，支持二维拖动、眨眼、挥手、随机鼓励气泡。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
 
 1. 先 git status -sb。运行 uv run --no-project python -m http.server 8376 --bind 127.0.0.1 预览。
 2. node tests/audit.cjs、node tests/course.cjs、node tests/demo.cjs、uv run --no-project tests/examples.py 验证数据。

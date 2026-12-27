@@ -21,7 +21,7 @@
 .heat-key,#activityInfo,.branches,#nodes{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:14px}
 .heat-key{justify-content:flex-end;color:var(--sub);margin:6px 0 14px}
 .heat-key i{width:13px}
-#activityInfo a,.branches button,#nodes button,#relations button,.pet-play{padding:6px 13px;background:var(--pale);border-radius:20px;border:1px solid var(--line)}
+#activityInfo a,.branches button,#nodes button,#relations button{padding:6px 13px;background:var(--pale);border-radius:20px;border:1px solid var(--line)}
 .medals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 .medal,#relations>div{display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);background:var(--surface-accent);border-radius:20px;padding:18px 10px}
 .medal span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:var(--line);color:var(--sub);box-shadow:var(--rim)}
@@ -56,23 +56,12 @@
 .pet-body{perspective:440px}
 .pet-turn{display:block;position:relative;width:100%;aspect-ratio:1;pointer-events:none;transform-style:preserve-3d;transition:transform .6s var(--spring)}
 
-
-.turned .pet-turn{transform:rotateY(180deg)}
-.pet-body:hover{scale:1.055}
-.pet-card{position:fixed;z-index:11;width:min(235px,90vw);padding:16px 20px;border-radius:22px;backdrop-filter:var(--frost);background:var(--paper);box-shadow:var(--glass-shadow);border:1px solid var(--keyline);font-size:15px}
-.pet-card p{font-size:14px;margin:8px 0}
-.pet-card a{color:var(--link);display:inline-block;margin-top:10px}
-.pet-close{position:absolute;right:10px;top:6px;font-size:20px;width:30px;justify-content:center}
-.pet-actions{display:flex;gap:8px}
-.pet-flip{background:var(--pale);padding:6px 13px;border-radius:20px;border:1px solid var(--line)}
-.pet-hide{float:right;margin-top:10px;color:var(--sub);font-size:14px}
 @media(prefers-reduced-motion:reduce){.pet-turn{transition:none}}
 
 @media(max-width:760px){
  .medals{grid-template-columns:1fr 1fr;gap:8px}
  #relations{grid-template-columns:1fr}
  #relations>div+div::before{content:"↓";left:50%;top:-30px}
-
 
  .study-part.xp .hp-spread{flex-wrap:wrap}
  .xp h2{font-size:17px}
