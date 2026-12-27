@@ -1,25 +1,54 @@
 // 原版键只读，迁移时保留原始内容，原来的日号不会平移到新日号。
-function initialProgress(){
+const progressStorageKey='lq-plan-v2'
+const progressBackupKey='lq-plan-v2-backup'
+function emptyProgress(){
+ return {version:2,days:{},history:[],errors:{},exams:[],dark:false}
+}
+function readJson(key){
  try{
-  const raw=localStorage.getItem('lq-plan-v1')
-  const current=localStorage.getItem('lq-plan-v2')
-  if(current)return validateProgress(JSON.parse(current))
-  const previous=JSON.parse(raw||'{}')||{}
-  if(raw&&!localStorage.getItem('lq-plan-v1-backup'))localStorage.setItem('lq-plan-v1-backup',raw)
-  const state={...previous,version:2,days:{},history:[],errors:{},exams:[]}
-  for(const c of course){
-   if(c.src>0&&previous['d'+c.src])state.days[c.day]={read:true}
+  const value=localStorage.getItem(key)
+  return value?JSON.parse(value):null
+ }catch{return null}
+}
+function initialProgress(){
+ const currentText=localStorage.getItem(progressStorageKey)
+ const previousText=localStorage.getItem('lq-plan-v1')
+ const backupText=localStorage.getItem(progressBackupKey)
+ if(currentText){
+  try{return validateProgress(JSON.parse(currentText))}
+  catch{
+   if(!backupText)try{localStorage.setItem(progressBackupKey,currentText)}catch{}
+   const recovered=readJson(progressBackupKey)
+   if(recovered)try{
+    const valid=validateProgress(recovered)
+    localStorage.setItem(progressStorageKey,JSON.stringify(valid))
+    return valid
+   }catch{}
   }
-  return state
- }catch{
-  $('#status').textContent='本地存储不可用，请及时导出学习记录。'
-  return {version:2,days:{},history:[],errors:{},exams:[]}
  }
+ const previous=readJson('lq-plan-v1')
+ if(previous){
+  if(!localStorage.getItem('lq-plan-v1-backup'))try{localStorage.setItem('lq-plan-v1-backup',previousText)}catch{}
+  const migrated={...emptyProgress(),...previous}
+  for(const c of course){
+   if(c.src>0&&previous['d'+c.src])migrated.days[c.day]={read:true}
+  }
+  try{localStorage.setItem(progressStorageKey,JSON.stringify(migrated))}catch{}
+  return migrated
+ }
+ if(backupText){
+  const backup=readJson(progressBackupKey)
+  if(backup)try{return validateProgress(backup)}catch{}
+ }
+ return emptyProgress()
 }
 let state=initialProgress()
 function save(){
- try{localStorage.setItem('lq-plan-v2',JSON.stringify(state))}
- catch{$('#status').textContent='无法保存本次进度，请先导出记录。'}
+ try{
+  const serialized=JSON.stringify(state)
+  localStorage.setItem(progressStorageKey,serialized)
+  localStorage.setItem(progressBackupKey,serialized)
+ }catch{$('#status').textContent='无法保存本次进度，请先导出记录。'}
 }
 function progressFor(day){
  // 旧版可能只保存了题号通过标记。按课程当前关联的题号补齐显示，保留原来的推演记录。

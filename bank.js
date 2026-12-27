@@ -14,8 +14,8 @@ function picker(name,label,options){
  return '<label>'+label+'<select id="'+name+'">'+options.map(k=>'<option value="'+k+'" '+(k===filters[name]?'selected':'')+'>'+(k||'全部')+'</option>').join('')+'</select></label>'
 }
 function bank(){
- main.innerHTML=`<h2>练习题库</h2><p>编程题通过 ${problems.filter((_,i)=>state[pid(i)]).length} / ${problems.length}　·　填空答对 ${fills.filter(f=>state[f.key]).length} / ${fills.length}　·　${topics.length} 个专题　·　难度为本站建议</p>
- <div class="filters">${['全部','编程评测','结果填空','课堂自测','洛谷拓展'].map(k=>`<button data-type="${k}" class="${filters.type===k?'chosen':''}">${k} ${bankRows.filter(r=>k==='全部'||r.type===k).length}</button>`).join('')}</div>
+ main.innerHTML=`<h1>练习题库</h1><p>编程题通过 ${problems.filter((_,i)=>state[pid(i)]).length} / ${problems.length}　·　填空答对 ${fills.filter(f=>state[f.key]).length} / ${fills.length}　·　${topics.length} 个专题　·　难度为本站建议</p>
+ <div class="filters bank-tabs" role="group" aria-label="题目类型">${['全部','编程评测','结果填空','课堂自测','洛谷拓展'].map(k=>`<button data-type="${k}" aria-pressed="${filters.type===k}" class="${filters.type===k?'chosen':''}">${k} <small>${bankRows.filter(r=>k==='全部'||r.type===k).length}</small></button>`).join('')}</div>
  <div class="tools">
  <label>搜索<input type="search" placeholder="题目、编号、知识点" id="search"></label>
  ${picker('topic','专题',['',...topics])}
@@ -25,7 +25,17 @@ function bank(){
  </div><div id="matches"></div><a class="resource" target="_blank" rel="noopener" href="https://www.lanqiao.cn/paper/">蓝桥杯历年真题卷 ↗</a>`
  $('#search').value=filters.search
  document.querySelectorAll('.tools input,.tools select').forEach(el=>el.oninput=()=>{filters[el.id]=el.value;filters.page=0;matches()})
- document.querySelectorAll('[data-type]').forEach(el=>el.onclick=()=>{filters.type=el.dataset.type;filters.page=0;bank()})
+ const buttons=main.querySelectorAll('[data-type]')
+ buttons.forEach(el=>el.onclick=()=>{
+  filters.type=el.dataset.type
+  filters.page=0
+  for(const button of buttons){
+   button.classList.toggle('chosen',button===el)
+   button.setAttribute('aria-pressed',String(button===el))
+  }
+  syncSegments()
+  matches()
+ })
  matches()
 }
 function matches(){
@@ -39,7 +49,7 @@ function matches(){
  return `<div class="problemRow">${external?`<input type="checkbox" data-mark="${r.key}" aria-label="洛谷题完成" ${state[r.key]?'checked':''}>`:''}<a href="${r.url}" ${external?'target="_blank" rel="noopener"':''}>${levelTag(r.level)}<div>${escapeText(r.name)}<small>${r.key.toUpperCase()} · ${r.kind} ${r.day?' · Day '+num(r.day):''}</small></div><small>${state[r.key]?'✓ 已完成':r.type}</small></a></div>`
  }).join('')||'<div class="empty">当前条件下没有题目，试试清除筛选。</div>'}</section>
  <div class="pager"><button id="prev" ${page?'':'disabled'}>上一页</button>${page+1} / ${pages}<button id="next" ${page+1===pages?'disabled':''}>下一页</button></div>`
- $('#clear').onclick=()=>{Object.assign(filters,initFilters);bank()}
+ $('#clear').onclick=()=>{Object.assign(filters,initFilters);render()}
  for(const [k,v] of [['prev',-1],['next',1]])$('#'+k).onclick=()=>{filters.page+=v;matches();scrollTo(0,0)}
 }
 function exerciseLinks(day){

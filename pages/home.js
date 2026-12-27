@@ -16,16 +16,16 @@ function home(){
   const action=completed?'开始竞赛训练':progress.review?'回到这节课':progress.read||progress.example?'继续练习':'开始学习'
   const group=items.filter(c=>c.phase===phase)
   const meter=(label,value)=>`<div class="hp-stat"><div class="hp-spread"><b>${label}</b>
-      <small>${value} / ${items.length}</small></div>
+      <small><strong>${value}</strong> / ${items.length}</small></div>
     <progress aria-label="${label}" value="${value}" max="${items.length}"></progress></div>`
   main.innerHTML=`<div class="hp">
     <div class="hero home-intro">
       <div class="copy">
-        <div class="tag">${completed?'120 天学习路线':'第 '+num(day)+' 天 · '+phases[phase][0]}</div>
+        <div class="tag">${icon('calendar',16)} ${completed?'120 天学习路线':'第 '+num(day)+' 天　/　'+phases[phase][0]}</div>
         <h1>${completed?'完成全部学习目标':escapeText(title)}</h1>
         <p>${completed?'用限时训练检验审题、编码和调试能力。':escapeText(goal)}</p>
-        <div class="hp-row"><a class="primary" href="${completed?'#contest':'#day-'+day}">${action} ${icon('arrow')}</a>
-        <a class="hp-link" href="#road">查看学习路线</a></div>
+        <div class="hp-row"><a class="primary start-action" href="${completed?'#contest':'#day-'+day}">${action}<span>${icon('arrow',20)}</span></a>
+        <a class="optical path-link" href="#road">${icon('layers',18)}学习路线</a></div>
       </div>
     </div>
     <div class="hp-grid">
@@ -37,14 +37,13 @@ function home(){
         </section>
       </div>
       <div>
-        <section>
-          <div class="hp-spread"><h2>学习进度</h2><a class="hp-link" href="#report">学习报告 →</a></div>
+        <section class="hp-metrics">
+          <div class="hp-spread"><h2>${icon('chart',22)} 学习进度</h2><a class="hp-link" href="#report">学习报告 ${icon('right',14)}</a></div>
           ${meter('课程已读',read)}${meter('能力掌握',mastered)}
-          <p>阅读和掌握分别统计。通过练习后再看能力进度。</p>
         </section>
         <section>
-          <div class="hp-spread"><h2>优先复习</h2><a class="hp-link" href="#review">错题本 →</a></div>
-          ${weak.length?weak.slice(0,4).map(c=>`<a class="hp-row hp-topic" href="#concept-${c.day}"><small>Day ${num(c.day)}</small>${escapeText(c.title)}${icon('arrow',15)}</a>`).join(''):'<p>暂时没有待复习的知识点。遇到错题后，再来这里看复习建议。</p>'}
+          <div class="hp-spread"><h2>${icon('repeat',21)} 优先复习</h2><a class="hp-link" href="#review">错题本 ${icon('right',14)}</a></div>
+          ${weak.length?weak.slice(0,4).map(c=>`<a class="hp-row hp-topic" href="#concept-${c.day}"><small>Day ${num(c.day)}</small>${escapeText(c.title)}${icon('arrow',15)}</a>`).join(''):'<p>暂无待复习的知识点。做错的题会自动收进错题本。</p>'}
         </section>
         <section>
           <h2>学习工具</h2>

@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>蓝桥计划 V2.0 · Python 研究生组</title>
+<link rel="preload" href="assets/alpine.webp" as="image">
 <link rel="stylesheet" href="style.css?v=20261221-v5">
 <link rel="stylesheet" href="syntax.css?v=20261221-v5">
 <link rel="stylesheet" href="pages/v2.css?v=20261221-v5">
@@ -11,17 +12,28 @@
 <link rel="stylesheet" href="pages/lab.css?v=20261221-v5">
 <link rel="stylesheet" href="visualizers/frames.css?v=20261221-v5">
 <link rel="stylesheet" href="pages/study-theme.css?v=20261221-v5">
+<link rel="stylesheet" href="pages/glass.css?v=glass-7">
+<div class="horizon" aria-hidden="true"></div>
 <header><div class="wrap bar">
-<a class="logo" href="#home">蓝桥计划</a>
-<nav><a href="#home">首页</a><a href="#road">学习路线</a><a href="#knowledge">知识库</a><a href="#lab">实验室</a><a href="#bank">练习评测</a><a href="#review">错题复习</a><a href="#contest">竞赛训练</a><a href="#report">学习报告</a></nav>
-<button id="theme" aria-label="切换深浅主题"></button>
+<a class="logo" href="#home"><span class="brand-mark" aria-hidden="true"></span>蓝桥计划</a>
+<nav id="sections" aria-label="主要导航"><a href="#home">首页</a><a href="#road">学习路线</a><a href="#knowledge">知识库</a><a href="#lab">实验室</a><a href="#bank">练习评测</a><a href="#review">错题复习</a><a href="#contest">竞赛训练</a><a href="#report">学习报告</a></nav>
+<div class="bar-tools">
+ <button id="theme" class="optical" aria-label="切换深浅主题" title="切换深浅主题"></button>
+ <button id="settingsToggle" class="optical" aria-label="显示与声音" title="显示与声音" aria-controls="preferences" aria-expanded="false"></button>
+ <button id="menuToggle" class="optical" aria-label="展开导航" aria-controls="sections" aria-expanded="false"></button>
+</div>
+<div class="preferences" id="preferences" hidden>
+ <b>显示与声音</b>
+ <label>降低透明度<input type="checkbox" role="switch" id="opaque"></label>
+ <label>减少动态效果<input type="checkbox" role="switch" id="still"></label>
+ <label>完成提示音<input type="checkbox" role="switch" id="chime" checked></label>
+</div>
 </div></header>
 <main class="wrap"></main>
 <footer class="wrap"><a href="#syntax">语法手册</a><a href="#book">原版备赛手册</a><a href="https://github.com/Wio2let/lanqiao-roadmap">GitHub ↗</a><p id="status">学习进度仅保存在当前浏览器</p></footer>
 <dialog><button id="close" aria-label="关闭弹窗">×</button><section></section></dialog>
 <script>const lessons=[]</script>
 <script src="data.js?v=20261221-v5"></script>
-<script src="scene.js?v=20261221-v5"></script>
 <script src="lessons/1.js?v=20261221-v5"></script>
 <script src="lessons/2.js?v=20261221-v5"></script>
 <script src="lessons/3.js?v=20261221-v5"></script>
@@ -57,5 +69,7 @@
 <script src="pages/lab.js?v=20261221-v5"></script>
 <script src="pages/contest.js?v=20261221-v5"></script>
 <script src="pages/report.js?v=20261221-v5"></script>
+<script src="components/glass.js?v=glass-7"></script>
+<script src="components/optics.js?v=glass-7"></script>
 <script src="pages/router.js?v=20261221-v5"></script>
 </html>

@@ -19,6 +19,7 @@ function labPage(day){
  <section><h2>逐步回放</h2>
  <p>运行后按真实执行顺序回看。点击行号设置停靠点，播放到该行就暂停。回放不会改变已运行的程序。</p>
  <div class="labcontrols">${['上一步','下一步','播放','回到开头'].map((t,i)=>'<button id="step'+i+'" disabled>'+t+'</button>').join('')}</div>
+ <input id="timeline" aria-label="拖动查看执行步骤" type="range" min="0" max="1" value="0" disabled>
  <p id="where" aria-live="polite">点击运行后开始记录</p>
  <div id="codeTrace"></div><div id="frame"></div>
  <details><summary>回放范围</summary><p>单次最多显示 800 次事件或约 150 万字符。深层调用只展示最近 16 层，容器只显示前 20 项。每一步展示该行执行前的变量。要看赋值后的新值，请点下一步。</p></details>
@@ -28,6 +29,8 @@ function labPage(day){
  const editor=$('#labcode'),stdin=$('#labdata'),result=$('#labout'),hint=$('#runhint'),run=$('#execute')
  let frames=[],index=0,stops=new Set(),truncated=false
  const buttons=[0,1,2,3].map(i=>$('#step'+i))
+ const timeline=$('#timeline')
+ timeline.oninput=()=>{pause();show(Number(timeline.value))}
  function pause(){clearInterval(playback);playback=null;buttons[2].textContent='播放'}
  function sync(){
   pause()
@@ -36,6 +39,9 @@ function labPage(day){
   if(needs&&$('#labin').hidden)$('#labin').open=true
   $('#labin').hidden=!needs;$('#nothing').hidden=needs
   frames=[];index=0
+  timeline.disabled=true
+  timeline.value=0
+  timeline.style.setProperty('--played','0%')
   buttons.forEach(b=>b.disabled=true)
   $('#frame').textContent=''
   $('#where').textContent='运行后可查看每一步'
@@ -62,6 +68,11 @@ function labPage(day){
  function show(i){
   if(!frames.length)return
   index=Math.max(0,Math.min(i,frames.length-1))
+  timeline.max=frames.length-1
+  timeline.disabled=frames.length<2
+  timeline.value=index
+  timeline.setAttribute('aria-valuetext','第 '+(index+1)+' 步，共 '+frames.length+' 步')
+  timeline.style.setProperty('--played',100*index/Math.max(frames.length-1,1)+'%')
   const f=frames[index],where={line:'即将执行',call:'进入调用',return:'结束调用',exception:'出现异常'}
   $('#where').textContent=(index+1)+' / '+frames.length+'　'+where[f.event]+(f.line?' · 第 '+f.line+' 行':'')+(truncated?' · 仅前段':'')
   buttons[0].disabled=buttons[3].disabled=index===0

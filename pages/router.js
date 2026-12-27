@@ -1,4 +1,4 @@
-const navTarget={syntax:'knowledge',concept:'knowledge',day:'road',legacy:'road',book:'road',practice:'bank',quiz:'bank',problem:'bank',fill:'bank',exam:'contest',report:'review'}
+const navTarget={syntax:'knowledge',concept:'knowledge',day:'road',legacy:'road',book:'road',practice:'bank',variation:'bank',quiz:'bank',problem:'bank',fill:'bank',exam:'contest'}
 history.scrollRestoration='manual'
 const routePositions=new Map()
 let currentEntry
@@ -19,12 +19,16 @@ document.addEventListener('toggle',event=>{
 },true)
 modal.addEventListener('scroll',rememberRoute,{passive:true})
 document.addEventListener('click',rememberRoute,true)
-function render(){
+function render(animate=false){
+ renderPage()
+ prepareGlassPage(location.hash.slice(1).split('-')[0]||'home',animate)
+}
+function renderPage(){
  const match=location.hash.match(/^#([a-z]+)(?:-(\d+))?(?:-(\d+))?$/)
  const page=match?.[1]||'home',day=Number(match?.[2]),sub=Number(match?.[3])
  document.body.classList.toggle('dark',!!state.dark)
  $('#theme').innerHTML=icon(state.dark?'sun':'moon',21)
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(navTarget[page]||page)))
+ setGlassNavigation(navTarget[page]||page)
  if(page==='syntax')return manual(day||1,sub)
  if(page==='book')return book()
  if(page==='road'||page==='legacy')return roadmap()
@@ -65,7 +69,7 @@ function route(){
  document.querySelector('.task-celebration')?.remove()
  if(modal.open)modal.close()
  const [page,n,k]=location.hash.slice(1).split('-')
- render();scrollTo(0,0)
+ render(previousEntry!==entry&&!position);scrollTo(0,0)
  if(position){
   main.querySelectorAll('details').forEach((element,index)=>{
    if(index<position.details.length)element.open=position.details[index]

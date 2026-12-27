@@ -2,8 +2,8 @@ function dayTasks(courseDay, progress = progressFor(courseDay.day)) {
  const {day,primary,alt}=courseDay
  const quizCount=['q0','q1','q2','q3'].filter(key=>progress[key]).length
  return [
-  {key:'read',done:progress.read,title:'阅读课程',hint:'读完后点击「标记已阅读」。',label:'阅读本课',url:'#day-'+day},
-  {key:'example',done:progress.example,title:'运行本课原始示例',hint:'在实验室点「还原示例」，再点「运行代码」。看到「已完成本课示例」后，可以修改代码试一试。',label:'打开实验室',url:'#lab-'+day},
+  {key:'read',done:progress.read,title:'阅读课程',hint:'读完后点击「标记已阅读」。',label:'阅读本课',url:'#day-'+day+'-1'},
+  {key:'example',done:progress.example,title:'运行本课原始示例',hint:'在实验室点「运行代码」。改过代码时，先点「还原示例」。',label:'打开实验室',url:'#lab-'+day},
   {key:'quiz',done:quizCount===4,title:'答对随堂测验 '+quizCount+' / 4 题',hint:'概念理解、代码阅读、预测输出和错误识别，各答对一次。',label:'前往随堂测验',url:'#day-'+day+'-9'},
   {key:'primary',done:progress.primary,title:'通过独立编程题',hint:'点击「提交评测」，全部测试通过后自动完成。',label:'做「'+problems[primary-1].name+'」',url:lessonProblemUrl(primary,day)},
   {key:'alt',done:progress.alt,title:'完成变式练习',hint:alt?'点击「提交评测」，全部测试通过后自动完成。':'填写完整输出，再点「核对输出」。',label:alt?'做「'+problems[alt-1].name+'」':'去核对输出',url:alt?lessonProblemUrl(alt,day):'#variation-'+day}
@@ -16,23 +16,25 @@ function nextDayAction(day) {
 }
 function taskChecklist(c){
  const tasks=dayTasks(c), remaining=tasks.find(task=>!task.done)
- return `<div class="hp-spread task-heading"><h2>第 ${c.day} 天任务清单</h2><strong>${tasks.filter(task=>task.done).length} / ${tasks.length} 项完成</strong></div>
- <p>${remaining?'完成下列五项，本节点才算完成。阶段考核可以另做。':'当天任务已全部完成。'}</p>
+ const symbols={read:'book',example:'code',quiz:'edit',primary:'target',alt:'layers'}
+ return `<div class="hp-spread task-heading"><h2>${icon('list',23)} 第 ${c.day} 天任务清单</h2><strong>${tasks.filter(task=>task.done).length} / ${tasks.length} 项完成</strong></div>
  <ol class="hp-tasks day-tasks">${tasks.map(task=>`<li class="${task===remaining?'task-next':''}">
- <div class="task-step"><strong>${escapeText(task.title)}</strong><small>${task.done?'已完成':task===remaining?'建议先做':'待完成'}</small></div>
- <p>${escapeText(task.hint)}</p><a class="${task===remaining?'primary':'v-link'}" href="${task.url}">${escapeText(task.label)} →</a></li>`).join('')}</ol>
+ <span class="task-symbol ${task.done?'is-done':''}">${icon(task.done?'check':symbols[task.key],21)}</span>
+ <div class="task-step"><strong>${escapeText(task.title)}</strong><small>${task.done?'已完成':task===remaining?'建议先做':'待完成'}</small><p>${escapeText(task.hint)}</p></div>
+ <a class="task-link" href="${task.url}">${escapeText(task.label)} ${icon('right',14)}</a></li>`).join('')}</ol>
  ${remaining?'':nextDayAction(c.day)}`
 }
 
 let feedbackAudio
 document.addEventListener('click',()=>{
+ if(!$('#chime').checked)return
  try {
   feedbackAudio ||= new AudioContext()
   if(feedbackAudio.state==='suspended')feedbackAudio.resume().catch(()=>{})
  }catch{}
 },{capture:true})
 function completionChime(){
- if(!feedbackAudio||feedbackAudio.state!=='running')return
+ if(!$('#chime').checked||!feedbackAudio||feedbackAudio.state!=='running')return
  const start=feedbackAudio.currentTime
  for(const [index,frequency] of [523.25,659.25,783.99].entries()){
   const time=start+index*.09

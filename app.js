@@ -1,5 +1,15 @@
 const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog')
 const paths={
+sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+menu:'M4 6h16M4 12h16M4 18h16',
+close:'M5 5l14 14M19 5 5 19',
+play:'M8 5l11 7-11 7z',
+list:'M3 6l1.5 1.5L7 4.5M10 6h11M3 12l1.5 1.5L7 10.5M10 12h11M3 18l1.5 1.5L7 16.5M10 18h11',
+chart:'M4 19v-6M11 19V5m7 14V9',
+edit:'M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M17 3a2.8 2.8 0 0 1 4 4L12 16l-5 1 1-5z',
+repeat:'M20 9a8.5 8.5 0 0 0-14-3L3 9m0-6v6h6M4 15a8.5 8.5 0 0 0 14 3l3-3m0 6v-6h-6',
+right:'M9 5l7 7-7 7',
+search:'M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 5 5',
 moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
 sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0',
 clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
