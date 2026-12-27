@@ -40,6 +40,7 @@ function home(){
         <section class="hp-metrics">
           <div class="hp-spread"><h2>${icon('chart',22)} 学习进度</h2><a class="hp-link" href="#report">学习报告 ${icon('right',14)}</a></div>
           ${meter('课程已读',read)}${meter('能力掌握',mastered)}
+          ${growthLink()}
         </section>
         <section>
           <div class="hp-spread"><h2>${icon('repeat',21)} 优先复习</h2><a class="hp-link" href="#review">错题本 ${icon('right',14)}</a></div>

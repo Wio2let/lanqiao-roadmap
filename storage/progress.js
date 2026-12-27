@@ -11,20 +11,30 @@ function readJson(key){
  }catch{return null}
 }
 function initialProgress(){
+ try{return loadProgress()}catch{
+  $('#status').textContent='本次无法使用浏览器存储，请导出备份。'
+  return emptyProgress()
+ }
+}
+function loadProgress(){
  const currentText=localStorage.getItem(progressStorageKey)
  const previousText=localStorage.getItem('lq-plan-v1')
  const backupText=localStorage.getItem(progressBackupKey)
  if(currentText){
   try{return validateProgress(JSON.parse(currentText))}
   catch{
-   if(!backupText)try{localStorage.setItem(progressBackupKey,currentText)}catch{}
+   try{localStorage.setItem('lq-plan-v2-recovery',currentText)}catch{}
    const recovered=readJson(progressBackupKey)
    if(recovered)try{
     const valid=validateProgress(recovered)
-    localStorage.setItem(progressStorageKey,JSON.stringify(valid))
+    try{localStorage.setItem(progressStorageKey,JSON.stringify(valid))}catch{}
     return valid
    }catch{}
   }
+ }
+ if(backupText){
+  const backup=readJson(progressBackupKey)
+  if(backup)try{return validateProgress(backup)}catch{}
  }
  const previous=readJson('lq-plan-v1')
  if(previous){
@@ -36,11 +46,19 @@ function initialProgress(){
   try{localStorage.setItem(progressStorageKey,JSON.stringify(migrated))}catch{}
   return migrated
  }
- if(backupText){
-  const backup=readJson(progressBackupKey)
-  if(backup)try{return validateProgress(backup)}catch{}
- }
  return emptyProgress()
+}
+function localDay(time){
+ const d=new Date(time)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function logActivity(calendar,{at,key,day,pass}){
+ if(key==='primary'||key==='alt'&&course[day-1]?.alt||key==='read'&&!pass)return
+ const date=localDay(at)
+ const group=key.startsWith('problem')||key.startsWith('fill')?'练习':key.startsWith('q')?'测验':key==='example'?'实验':key==='read'?'阅读':'推演'
+ const entry=calendar[date]??={}
+ const label=day+'-'+group
+ entry[label]=(entry[label]||0)+1
 }
 let state=initialProgress()
 function save(){
@@ -78,7 +96,9 @@ function record(day,key,pass,detail){
    d.reviewed=Date.now()
   }
  }
- state.history.push({day,key,pass,at:Date.now()})
+ const event={day,key,pass,at:d.last}
+ logActivity(state.calendar??={},event)
+ state.history.push(event)
  state.history=state.history.slice(-1000)
  save()
  document.dispatchEvent(new CustomEvent('lq-progress',{detail:{day,before,after:progressFor(day)}}))
@@ -99,6 +119,16 @@ function validateProgress(data){
   safe.errors[id]={day:item.day,key:item.key,detail:item.detail.slice(0,250),due:item.due,count:item.count,resolved:item.resolved===true}
  }
  safe.history=data.history.filter(x=>object(x)&&inCourse(x.day)&&typeof x.key==='string'&&typeof x.pass==='boolean'&&validTime(x.at)).slice(-1000)
+ safe.calendar={}
+ if(object(data.calendar)){
+  for(const [date,entries] of Object.entries(data.calendar)){
+   if(!/^\d{4}-\d\d-\d\d$/.test(date)||!object(entries))continue
+   safe.calendar[date]=Object.fromEntries(Object.entries(entries).filter(([key,n])=>/^\d{1,3}-(阅读|测验|实验|推演|练习)$/.test(key)&&inCourse(Number(key.split('-')[0]))&&Number.isSafeInteger(n)&&n>0))
+  }
+ }else for(const event of safe.history){
+  if(event.key==='alt'&&safe.history.some(x=>x.key.startsWith('problem')&&Math.abs(x.at-event.at)<100))continue
+  logActivity(safe.calendar,event)
+ }
  if(!data.exams.every(x=>validExam(x)&&validTime(x.finished))||(data.activeExam&&!validExam(data.activeExam)))throw Error('考试记录格式错误')
  safe.exams=data.exams
  if(data.activeExam)safe.activeExam=data.activeExam

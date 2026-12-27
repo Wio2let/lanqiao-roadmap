@@ -41,6 +41,7 @@ function renderPage(){
  if(page==='lab')return labPage(course[day-1]?day:1)
  if(page==='review')return reviewPage()
  if(page==='report')return reportPage()
+ if(page==='achievements')return achievementsPage()
  if(page==='exam'&&phases[day])return examPage(day)
  if(page==='contest')return contestPage()
  home()

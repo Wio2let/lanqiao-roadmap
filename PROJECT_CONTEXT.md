@@ -1,0 +1,28 @@
+# 蓝桥计划 V2.0 开发交接
+
+新会话先读本文件，再按任务查相关模块。中文回复、注释和文档。面向零基础研究生的 120 天 Python 蓝桥杯自学网站。避免把未学过的语法塞进入门题。保留原课、题号、数据迁移和现有用户修改。
+
+## 入口和架构
+
+- GitHub 仓库 Wio2let/lanqiao-roadmap，线上 https://wio2let.github.io/lanqiao-roadmap/ 。当前目录即 Git 根目录。父目录的培训资料和视频不要发布。
+- 纯 HTML/CSS/原生 JavaScript，无构建工具。index.html 顺序加载普通脚本，共享全局变量。app.js 提供 main、modal、$、icon 等。pages/router.js 最后执行，管理哈希、滚动恢复、弹窗和整组关闭。
+- 样式按 index.html 引用顺序叠加。style.css、pages/v2.css 为基础，pages/*.css 和 syntax.css 分页，study-theme.css、glass.css 管理整体外观。components/glass.js 管浮层、偏好与拖动，optics.js 管折射。背景 assets/alpine-new.webp，修改时同步 index.html 预加载和 pages/glass.css 的 .horizon。
+- #home 和 #road 在 pages/home.js。六阶段为启蒙、基础、算法入门、核心算法、竞赛进阶、冲刺。#day-N 在 pages/lesson.js。components/lesson-content.js、lesson-template.js、day-tasks.js 管示例、解释、四问、反馈和下一课。
+- data/curriculum.js 将原课 lessons/1…5.js、data.js、answers.js 与 data/ 下 intro、core、advanced、extension、terms 组合为 course。正 src 为旧日号，负值为新增课。改内容后以 uv run --no-project tests/examples.py --build 重建 observed.js。调整课序后运行 node tests/mapping.cjs。
+- #knowledge、#concept-N 在 pages/knowledge.js。#syntax、#syntax-章-节 在 syntax.js 和 syntax-1.js、syntax-2.js。#book、#legacy-N 保留早期手册和课堂。
+- #lab-N 实验室由 pages/lab.js、engines/python-runtime.js、python-worker.js、engines/trace.js、visualizers/frames.js 组成。本地 runtime/pyodide/ 优先加载，CDN 备用。按真实 Python 事件回放、断点停靠、变量和调用栈可视化。
+- #bank 在 bank.js，problems.js、fills.js、pages/practice.js 提供编程、填空、课堂自测、洛谷外链。#problem-题号-日号 在 judge.js，题号从 1 开始。按当课 primary 和 alt 跳题，末题返回本课。浏览器评测有超时，测试数据公开。#contest、#exam-N 在 pages/contest.js，官方真题外链和站内计时训练分开。
+- #review、#report 在 pages/report.js。storage/progress.js 管 state、record、save、validateProgress。localStorage 的 lq-plan-v2 是主记录，lq-plan-v2-backup 是副本，另保留旧 v1 和导入前记录。支持 JSON 导入导出，同浏览器同站点保存。新增字段同时更新校验和恢复逻辑。阅读、示例、四项测验、独立题、变式全部达标才完成一天。看题解后通过也计入。
+
+## 成就和陪伴功能
+
+- #achievements 在 pages/achievements.js，pages/growth.css。根据现有通过记录计算 XP、等级、八枚徽章。技能树直接读取 course 的 pre 和 follow。热力图使用本地日期和 state.calendar，旧数据从可用 history 回填。一次提交关联的多个能力标记不重复计活动。旧记录无时间戳的部分只计经验。
+- components/companion.js 管理小鹿、天气选择与偏好。assets/winter-turtle.webp 为按用户提供的冬装海龟玩偶图制作的正反面伙伴图。设置中可关闭或预览天气，选城市后通过 Open-Meteo 获取天气。城市、特效及宠物偏好与学习存档分开。tests/growth.cjs 检查联动。成就和热力图使用浏览器学习记录，跨设备用报告页的 JSON 导出和导入。
+
+## 本地验证和发布
+
+1. 先 git status -sb。运行 uv run --no-project python -m http.server 8376 --bind 127.0.0.1 预览。
+2. node tests/audit.cjs、node tests/course.cjs、node tests/demo.cjs、uv run --no-project tests/examples.py 验证数据。
+3. 浏览器测试用 Edge 和 playwright-core，本机 PowerShell 可设 $env:NODE_PATH=Join-Path $env:TEMP 'lq-web-check/node_modules'。运行 node tests/glass.cjs http://127.0.0.1:8376/ ，同样运行 v2-browser.cjs、day-flow.cjs、day-four.cjs。使用隔离测试浏览器。
+4. 更新 index.html 内改动资源的版本参数以避开缓存。git diff --check，按文件暂存、提交。用户要求发布时 git push origin main。GitHub Pages 由 main 根目录自动部署。用 gh run list --workflow pages-build-deployment 查看完整 headSha，gh run watch 运行编号 --exit-status，成功后用线上根地址复测。
+5. docs/ 有审查、映射、验收和液态玻璃设计。功能或部署方式变化时同步更新本文件，避免新会话重读全部历史。

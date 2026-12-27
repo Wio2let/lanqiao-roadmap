@@ -2,7 +2,7 @@ function dateText(timestamp){return new Date(timestamp).toLocaleString('zh-CN',{
 function reviewPage(){
  const missed=Object.values(state.errors).sort((a,b)=>a.resolved-b.resolved||a.due-b.due)
  main.innerHTML='<h1>错题与复习</h1><p>按复习时间排列。通过原题或答对原测验后更新记录。</p>'+
- (missed.length?missed.map((item,index)=>'<section class="study-part"><div class="actions"><h2>第 '+item.day+' 天 · '+escapeText(course[item.day-1].title)+'</h2><small>'+ (item.resolved?'已订正':item.due<=Date.now()?'现在可复习':'计划 '+dateText(item.due))+'</small></div><p>'+escapeText(item.detail)+' · 错误 '+item.count+' 次</p><div class="actions"><a href="#concept-'+item.day+'">查知识</a><a href="'+(item.key.startsWith('problem')?'#problem-'+Number(item.key.slice(7)):'#day-'+item.day)+'">重做</a>'+(item.resolved?'':'<button class="v-link" data-postpone="'+index+'">明天再练</button>')+'</div></section>').join(''):'<section class="study-part"><p>暂无错题。课堂测验和编程练习中的错误会自动记在这里。</p><a href="#bank" class="primary">开始练习</a></section>')+
+ (missed.length?missed.map((item,index)=>'<section class="study-part"><div class="actions"><h2>第 '+item.day+' 天 · '+escapeText(course[item.day-1].title)+'</h2><small>'+ (item.resolved?'已订正':item.due<=Date.now()?'现在可复习':'计划 '+dateText(item.due))+'</small></div><p>'+escapeText(item.detail)+' · 错误 '+item.count+' 次</p><div class="actions"><a href="#concept-'+item.day+'">查知识</a><a href="'+(item.key.startsWith('problem')?'#problem-'+Number(item.key.slice(7)):item.key.startsWith('fill')?'#fill-'+Number(item.key.slice(4)):'#day-'+item.day)+'">重做</a>'+(item.resolved?'':'<button class="v-link" data-postpone="'+index+'">明天再练</button>')+'</div></section>').join(''):'<section class="study-part"><p>暂无错题。课堂测验和编程练习中的错误会自动记在这里。</p><a href="#bank" class="primary">开始练习</a></section>')+
  '<a class="v-link" href="#report">查看学习报告 →</a>'
  main.querySelectorAll('[data-postpone]').forEach(button=>button.onclick=()=>{
   missed[Number(button.dataset.postpone)].due=Date.now()+86400000
@@ -36,6 +36,7 @@ function reportPage(){
    localStorage.setItem('lq-plan-v2-before-import',JSON.stringify(state))
    localStorage.setItem('lq-plan-v2',JSON.stringify(imported))
    state=imported
+   save()
    reportPage()
    $('#importStatus').textContent='导入成功，先前记录已保留在恢复备份中。'
   }catch(error){$('#importStatus').textContent='无法导入。'+error.message}

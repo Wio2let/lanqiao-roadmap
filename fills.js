@@ -56,7 +56,9 @@ function fill(i){
    e.preventDefault()
    const correct=$('#response').value.trim()===item.answer
    $('#feedback').textContent=correct?'✓ 答对了！'+item.tip:'还差一点。检查有没有漏算边界，或展开解题过程对照。'
-   if(correct){state[item.key]=true;save();render()}
+  if(correct)state[item.key]=true
+  record(day,'fill'+(i+1),correct,'填空 · '+item.name)
+  if(correct)render()
  }
  modal.setAttribute('aria-labelledby','lessonTitle')
  if(!modal.open)modal.showModal()
