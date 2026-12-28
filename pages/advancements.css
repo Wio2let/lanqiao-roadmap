@@ -1,0 +1,63 @@
+/* 成就地图使用独立的像素画和石板边框。 */
+main.wrap>section.adv-panel{
+ --stone:#25373d;
+ color:#fff7dc;
+ margin:24px 0;
+ padding:16px;
+ border-radius:4px;
+ border:3px solid #15272b;
+ background:#456067;
+ box-shadow:inset 4px 4px #93aeb0,inset -4px -4px #182e35,0 12px 22px #0d202633;
+ font-family:Consolas,"Microsoft YaHei",monospace;
+}
+.adv-title,.xp-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adv-title{padding:4px 6px 14px}
+.adv-panel .adv-title h2,.adv-panel strong{color:#fff6cf;text-shadow:2px 2px #17272b}
+.adv-panel small{color:#ecf4e8}
+.xp-line{background:#192c32;padding:12px 16px;font-size:16px;box-shadow:inset 0 3px #102024;flex-wrap:wrap}
+.xp-line b{color:#bdff71;font-size:22px;text-shadow:2px 2px #142005}
+.xp-strip{height:16px;position:relative;background:#263430;border:2px solid #0c1717;flex:1;min-width:100px}
+.xp-strip i{display:block;background:#91de43;box-shadow:inset 0 3px #cef783,inset 0 -3px #4d9d29;height:100%}
+.xp-strip:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#102722 calc(5% - 2px) 5%)}
+.adv-map{
+ display:grid;position:relative;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,112px);
+ border:3px solid #13262b;isolation:isolate;
+ background-color:var(--stone);
+ background-image:linear-gradient(90deg,#ffffff06 50%,transparent 50%),linear-gradient(#10202738 50%,transparent 50%),repeating-conic-gradient(#ffffff07 0 25%,transparent 0 50%);
+ background-size:44px 22px,22px 44px,22px 22px;
+}
+.adv-map>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.adv-map path{stroke:#829493;stroke-width:4;fill:none;vector-effect:non-scaling-stroke}
+.adv-map path.lit{stroke:#bdec70}
+.adv-map .medal{
+ grid-area:var(--row) / var(--column);
+ display:flex;place-self:center;gap:0;
+ border:none;background:none;box-shadow:none;border-radius:0;padding:0;color:#e4eded;
+ font-size:14px;line-height:1.5;
+}
+.adv-map .medal span{
+ border-radius:2px;border:3px solid #101919;background:#718385;
+ box-shadow:inset 4px 4px #c6d4d0,inset -4px -4px #364749;
+ width:58px;height:58px;
+}
+.medal canvas{image-rendering:pixelated;width:36px;height:36px;filter:saturate(.55)}
+.adv-map .medal.earned span{background:#c9832e;box-shadow:inset 4px 4px #ffe48c,inset -4px -4px #814816}
+.earned canvas{filter:none}
+.adv-map .medal b{padding:2px 5px;background:#1b2d33;font-size:14px;font-weight:500}
+.adv-map .medal[aria-pressed=true] span,.adv-map .medal:hover span{outline:3px solid #fff4b5;outline-offset:1px}
+.adv-map .medal[aria-pressed=true] b,.adv-map .earned b{color:#ffd575}
+.adv-detail{background:#192c32;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adv-detail a{margin-left:auto;color:#c7ff81;text-decoration:underline;text-underline-offset:4px}
+.adv-detail small{font-size:15px}
+@media(max-width:680px){
+ .adv-panel{padding:10px}
+ .adv-title h2{font-size:18px}
+ .adv-map{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,106px)}
+ .adv-map .medal{grid-area:var(--column) / var(--row)}
+ .adv-map .medal b{font-size:12px;padding:2px}
+ .xp-line{font-size:13px;padding:10px 8px}
+ .xp-line b{font-size:17px}
+ .xp-strip{min-width:60px}
+ .adv-detail{gap:8px;font-size:15px}
+ .adv-detail a{margin-left:0}
+}

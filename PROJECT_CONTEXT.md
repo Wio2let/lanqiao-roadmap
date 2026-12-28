@@ -16,14 +16,14 @@
 
 ## 成就和陪伴功能
 
-- #achievements 在 pages/achievements.js，pages/growth.css。根据现有通过记录计算 XP、等级、八枚徽章。技能树直接读取 course 的 pre 和 follow。热力图使用本地日期和 state.calendar，旧数据从可用 history 回填。一次提交关联的多个能力标记不重复计活动。旧记录无时间戳的部分只计经验。
+- #achievements 在 pages/achievements.js，pages/growth.css。根据现有通过记录计算 XP、等级、八枚像素徽章和成就分支图（pages/advancements.css）。技能树直接读取 course 的 pre 和 follow。热力图使用本地日期和 state.calendar，旧数据从可用 history 回填。一次提交关联的多个能力标记不重复计活动。旧记录无时间戳的部分只计经验。
 - components/companion.js 管理天气选择与偏好。assets/winter-turtle.webp 为按用户提供的冬装海龟玩偶图制作的正反面伙伴图。设置中可关闭或预览天气，选城市后通过 Open-Meteo 获取天气。城市、特效及宠物偏好与学习存档分开。tests/growth.cjs 检查联动。成就和热力图使用浏览器学习记录，跨设备用报告页的 JSON 导出和导入。
 
 - #news 在 pages/news.js。中文优先，量子位、爱范儿、IT之家通过 RSS2JSON 获取，另有 Google AI 和 Hugging Face。scripts/news.py 用公开 RSS 生成同站 data/news.json 导读，含 36氪，发布时手动刷新。tests/news.cjs 检查读源和缓存。
 
 ## 本地验证和发布
 
-宠物动作在 components/turtle.js 和 pages/turtle.css。assets/turtle-steps.webp 是基于用户玩偶图的 4×4 动作帧，逐帧按位移和时间播放，默认显示和走动，右键或设置面板切换固定位置。pages/frost.css 与 components/glass.js 控制降低透明度的滑块。视口四边自由走动，支持二维拖动、眨眼、挥手、随机鼓励气泡。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
+宠物动作在 components/turtle.js 和 pages/turtle.css。assets/turtle-steps.webp 是基于用户玩偶图的 4×4 动作帧，逐帧按位移和时间播放，默认显示和走动，右键或设置面板切换固定位置。pages/frost.css 与 components/glass.js 控制降低透明度的滑块。视口四边自由走动，走动独立于网页减弱动效设置，全程不透明，支持二维拖动、眨眼、挥手、随机鼓励气泡。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
 
 1. 先 git status -sb。运行 uv run --no-project python -m http.server 8376 --bind 127.0.0.1 预览。
 2. node tests/audit.cjs、node tests/course.cjs、node tests/demo.cjs、uv run --no-project tests/examples.py 验证数据。

@@ -26,7 +26,7 @@ function setupCompanion(){
  toggle.checked=preference('pet')!==false
  const pin=$('#pinPet')
  pin.checked=preference('pet-pinned')===true
- motion.checked=preference('roaming')!==false
+ motion.checked=preference('roaming')??!quietSystem.matches
  function setPin(value){
   pin.checked=value
   preference('pet-pinned',value)
@@ -42,7 +42,7 @@ function setupCompanion(){
   setPin(!pin.checked)
  }
  pin.onchange=()=>setPin(pin.checked)
- const enabled=()=>toggle.checked&&motion.checked&&!quietGlass()&&!document.hidden&&!modal.open
+ const enabled=()=>toggle.checked&&motion.checked&&!document.hidden&&!modal.open
  function place(left,top){
   x=clamp(left,width)
   y=clamp(top,height)
@@ -68,6 +68,7 @@ function setupCompanion(){
  }
  function stop(){
   cancelAnimationFrame(animation)
+  animation=null
   leg=null
   box.classList.remove('walking','waving')
   pose(sprite,'idle')
@@ -101,6 +102,7 @@ function setupCompanion(){
   box.classList.add('walking')
  }
  function tick(now){
+  animation=null
   if(!enabled()||drag)return
   animation=requestAnimationFrame(tick)
   if(now-previousTime<16)return
@@ -172,17 +174,23 @@ function setupCompanion(){
   if(drag||box.hidden||document.hidden||modal.open)return
   const under=document.elementsFromPoint(x+pet.offsetWidth/2,y+pet.offsetHeight/2).find(el=>!box.contains(el))
   busy=!!under?.closest('p,pre,code,textarea,button,input,select,a,label,summary,h1,h2,h3,li,td,.steps,.problemRow')
-  box.classList.toggle('over-content',busy)
+  if(enabled()&&animation==null)resume()
   box.classList.toggle('pass-through',!!under?.closest('textarea,button,input,select,a,label,summary'))
  },180)
  toggle.onchange=()=>{preference('pet',toggle.checked);reset()}
- motion.onchange=()=>{preference('roaming',motion.checked);reset()}
- function followMotion(){reset()}
- $('#still').addEventListener('change',followMotion)
- quietSystem.addEventListener('change',followMotion)
+ motion.onchange=()=>{
+  if(motion.checked&&pin.checked)setPin(false)
+  preference('roaming',motion.checked)
+  reset()
+ }
+ quietSystem.addEventListener('change',()=>{
+  if(preference('roaming')===null)motion.checked=!quietSystem.matches
+  reset()
+ })
+ window.addEventListener('pageshow',reset)
  window.addEventListener('resize',reset)
  document.addEventListener('visibilitychange',reset)
- window.addEventListener('hashchange',()=>{bubble.hidden=true;resume()})
+ window.addEventListener('hashchange',()=>{bubble.hidden=true;if(animation==null)resume()})
  new MutationObserver(()=>resume()).observe(modal,{attributes:true,attributeFilter:['open']})
  document.addEventListener('lq-progress',({detail})=>{
   const {key,pass}=detail

@@ -88,7 +88,7 @@ function moveLens(target,lens){
  if(!target||!target.offsetWidth)return
  lens.style.width=target.offsetWidth+'px'
  lens.style.height=target.offsetHeight+'px'
- lens.style.transform='translate3d('+target.offsetLeft+'px,'+target.offsetTop+'px,0)'
+ lens.style.translate=target.offsetLeft+'px '+target.offsetTop+'px'
 }
 
 // 仅从已选项启动拖拽。窄屏需要左右滚动时保留原生滑动。
@@ -120,7 +120,7 @@ function enableDrag(host,lens){
   const width=drag.choice.offsetWidth
   const left=Math.min(host.scrollWidth-width-3,Math.max(3,center-width/2))
   lens.style.width=width+'px'
-  lens.style.transform='translate3d('+left+'px,'+drag.active.offsetTop+'px,0)'
+  lens.style.translate=left+'px '+drag.active.offsetTop+'px'
  })
  function stopDrag(event){
   if(!drag||event.pointerId!==drag.pointer)return
@@ -160,6 +160,7 @@ function syncGlass(){
 mobileNav.addEventListener('change',()=>{showPanel(null);syncGlass()})
 window.addEventListener('resize',syncGlass)
 document.fonts.ready.then(syncGlass)
+new ResizeObserver(syncGlass).observe(glassNav)
 function reflectScroll(){
  document.body.classList.toggle('scrolled',scrollY>54)
 }
@@ -206,9 +207,10 @@ function prepareGlassPage(page,animate){
   }
   shell.append(clear)
  }
+ main.getAnimations().filter(a=>a.id==="page-entry").forEach(a=>a.cancel())
  if(animate && !quietGlass() && !exerciseRoute.test(location.hash)){
-  main.animate([{opacity:.38,translate:'0 9px'},{opacity:1,translate:'0 0'}],
-    {duration:380,easing:'cubic-bezier(.2,.8,.25,1)'})
+  main.animate([{translate:'0 6px'},{translate:'0 0'}],
+    {id:"page-entry",duration:240,easing:'cubic-bezier(.2,.8,.25,1)'})
  }
 }
 

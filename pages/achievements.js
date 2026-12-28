@@ -57,17 +57,15 @@ function activityCalendar(){
 }
 function achievementsPage(){
  const {level,xp,badges,unlocked,longest,dates}=growthStats()
- main.innerHTML=`<h1>成就中心</h1><p>每次掌握新知识，都会留下记录。</p>
- <section class="study-part xp"><div class="hp-spread"><h2>Lv. ${level}　${xp} XP</h2><small>距离下一级还差 ${100-xp%100} XP</small></div>
- <progress value="${xp%100}" max="100" aria-label="本级经验"></progress>
- <details><summary>经验怎么计算？</summary><article>每个实验 5 XP、每道随堂题 2 XP、填空题 5 XP、编程题 20 XP。每掌握一课再加 25 XP。同一项只计算一次，每 100 XP 升一级。</article></details></section>
+ main.innerHTML=`<h1>成就中心</h1>
+ ${awardPanel(level,xp,badges,unlocked)}
  <section class="study-part"><div class="hp-spread"><h2>学习热力图</h2><small>累计 ${dates.length} 天 · 最长连续 ${longest} 天</small></div>
  <p>过去 53 周的阅读、示例、测验与练习。颜色越深，活动越多。点击格子回看当天内容。</p>
  ${activityCalendar()}</section>
- <section class="study-part"><h2>成就徽章　${unlocked} / ${badges.length}</h2><div class="medals">${badges.map(([symbol,name,hint,n,goal])=>`<div class="medal ${n>=goal?'earned':''}"><span>${icon(symbol,26)}</span><b>${name}</b><small>${hint}</small><strong>${n>=goal?'已解锁':n+' / '+goal}</strong></div>`).join('')}</div></section>
  <section class="study-part"><h2>技能树</h2><p>选一个知识点，查看它的先修课和后续分支。绿色代表掌握，蓝色代表已开始。</p>
  <div class="branches">${phases.map(([name],i)=>`<button data-branch="${i}">${name}</button>`).join('')}</div>
  <div id="nodes"></div><div id="relations"></div></section>`
+ mountAwards(badges)
  const calendar=$('.calendar-scroll')
  calendar.scrollLeft=calendar.scrollWidth
  function selectDate(date){
@@ -106,4 +104,67 @@ function achievementsPage(){
  $('.branches').onclick=e=>{if(e.target.dataset.branch)pick(course.find(c=>c.phase===+e.target.dataset.branch).day)}
  $('#nodes').onclick=$('#relations').onclick=e=>{if(e.target.dataset.node)pick(+e.target.dataset.node)}
  pick(nextDay())
+}
+// 每一格对应一枚原创像素徽章。连线表示主题分支，解锁按实际记录独立计算。
+const pixelAwards=[
+ ['#68edcc','............ .##########. .#wwwwwwww#. .#dddddddd#. .#dxdddddd#. .#ddxddddd#. .#dxddxxxd#. .#dddddddd#. .##########. ....#xx#.... ..########.. ............'],
+ ['#9acbff','........##.. .......#ww#. ......#wx#d# .....#wx#d#. ....#wx#d#.. ...#wx#d#... ..#wx#d#.... .#wwwd#..... .#xwd#...... .#dd#....... .###........ ............'],
+ ['#ff7976','....####.... ..##wwww##.. .#wwxxxxww#. .#wxwwwwxw#. #wxwwxxwwxw# #wxwxwwxwxw# #wxwxwwxwxw# #wxwwxxwwxw# .#wxwwwwxw#. .#wwxxxxww#. ..##wwww##.. ....####....'],
+ ['#ffd05a','......#..... .....#x#.... ....#xx#.... ....#xwx#... .#..#xwx#... .#x##xwxx##. #xxxxwwxxx#d #dxxwwwwxxx# #dxxwwwwxxd# .#dxxwwxxd#. ..#dddddd#.. ...######...'],
+ ['#5ee8ff','............ ..########.. .#wwwxxwwx#. #wwxxwwxxxd# #xxxxxxxxxd# .#dxwwxxdd#. ..#dxwxxd#.. ...#dxxd#... ....#dd#.... .....##..... ............ ............'],
+ ['#e498ff','..##........ ..#w#...##.. .#wwx###xx#. .#wxxxxxxd#. ..#xxxdd##.. ...#wd##.... ..#wd#...... .#wd#....... #wd#........ #d#......... .#.......... ............'],
+ ['#ffb14e','..########.. .##wwxxxx##. #x#wxxxxd#x# #x#wxxxxd#x# .##wxxxxd##. ..#dxxddd#.. ...#dxxd#... ....#xx#.... ....#xd#.... ...#wxxd#... ..########.. ............'],
+ ['#ffe66c','.....##..... .....##..... ....#wx#.... ....#wx#.... ####wxxx#### #wwxxxxxxxd# .##xxxxxd##. ...#xxxd#... ..#xxddxd#.. ..#xd##dd#.. .#d##..##d#. .##......##.']
+]
+function drawAward(canvas,index){
+ const [color,pattern]=pixelAwards[index]
+ const palette={'#':'#14232b',w:'#fffde6',x:color,d:'#31536b'}
+ const ctx=canvas.getContext('2d')
+ pattern.split(' ').forEach((row,y)=>[...row].forEach((cell,x)=>{
+  if(palette[cell]){ctx.fillStyle=palette[cell];ctx.fillRect(x,y,1,1)}
+ }))
+}
+function awardPanel(level,xp,badges,unlocked){
+ const slots=[[1,2],[2,1],[2,2],[2,3],[3,2],[3,1],[3,3],[4,2]]
+ const nodes=badges.map(([,name,,value,goal],i)=>{
+  const [col,row]=slots[i]
+  return `<button class="medal ${value>=goal?'earned':''}" style="--row:${row};--column:${col}" data-award="${i}" aria-label="${name}，${value>=goal?'已解锁':'未解锁'}"><span><canvas width="12" height="12"></canvas></span><b>${name}</b></button>`
+ }).join('')
+ return `<section class="adv-panel"><div class="adv-title"><h2>成就进度</h2><small>已解锁 ${unlocked} / ${badges.length}</small></div>
+ <div class="xp-line"><b>Lv. ${level}</b><div class="xp-strip" role="progressbar" aria-label="本级经验" aria-valuenow="${xp%100}"><i style="width:${xp%100}%"></i></div>${xp} XP</div>
+ <div class="adv-map"><svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="none"></svg>${nodes}</div>
+ <div class="adv-detail" aria-live="polite"></div></section>`
+}
+function mountAwards(badges){
+ const nodes=[...main.querySelectorAll('[data-award]')]
+ const links=['lab-1','road','bank','home','bank','review','contest','road']
+ const actions=['运行示例','查看课程','去编程','今日任务','继续刷题','复习错题','进入考核','查看路线']
+ function select(i){
+  nodes.forEach((node,j)=>node.setAttribute('aria-pressed',String(i===j)))
+  const [,name,hint,value,goal]=badges[i]
+  $('.adv-detail').innerHTML=`<strong>${name}</strong><small>${hint} · ${value>=goal?'已解锁':value+' / '+goal}</small><a href="#${links[i]}">${actions[i]} →</a>`
+ }
+ nodes.forEach((node,i)=>{
+  drawAward(node.querySelector('canvas'),i)
+  node.onclick=()=>select(i)
+ })
+ select(Math.max(0,badges.findIndex(([, , ,n,g])=>n<g)))
+ const map=$('.adv-map'),svg=map.querySelector('svg')
+ function connect(){
+  const bounds=map.getBoundingClientRect()
+  const horizontal=matchMedia('(min-width:681px)').matches
+  const centers=nodes.map(node=>{
+   const box=node.querySelector('span').getBoundingClientRect()
+   return [box.left+box.width/2-bounds.left-3,box.top+box.height/2-bounds.top-3]
+  })
+  svg.setAttribute('viewBox','0 0 '+map.clientWidth+' '+map.clientHeight)
+  svg.innerHTML=[[0,1],[0,2],[0,3],[1,5],[2,4],[3,6],[5,7],[4,7],[6,7]].map(([from,to])=>{
+   const [x,y]=centers[from],[a,b]=centers[to]
+   const path=horizontal?'H'+(x+a)/2+'V'+b+'H'+a:'V'+(y+b)/2+'H'+a+'V'+b
+   return '<path class="'+(nodes[to].classList.contains('earned')?'lit':'')+'" d="M'+x+' '+y+path+'"/>'
+  }).join('')
+ }
+ connect()
+ const resize=new ResizeObserver(()=>{if(map.isConnected)connect();else resize.disconnect()})
+ resize.observe(map)
 }

@@ -202,13 +202,14 @@ nav a {
   transition: color var(--motion), background-color var(--motion), scale .35s var(--spring);
 }
 
-nav a:hover {
+nav a:not(.active):hover {
   background: var(--surface-accent)
 }
 
 nav a.active {
   color: var(--hero-ink);
-  font-weight: 650
+  text-shadow: 0 0 .55px currentColor;
+  font-weight: 500
 }
 
 nav a.active::after {
@@ -225,7 +226,7 @@ nav a.active::after {
   border: 1px solid var(--keyline);
   box-shadow: var(--rim), 0 2px 5px #022d6321;
   border-radius: 999px;
-  transition: transform .52s var(--spring), width .42s var(--spring), height .42s var(--spring), scale .25s var(--spring);
+  transition: translate .32s cubic-bezier(.22,.76,.28,1), width .32s cubic-bezier(.22,.76,.28,1), height .32s ease, scale .25s var(--spring);
 }
 
 nav:active .moving-lens,
