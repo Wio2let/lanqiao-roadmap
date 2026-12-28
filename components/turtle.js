@@ -24,8 +24,25 @@ function setupCompanion(){
  let direction=Math.random()<.5?1:-1
  let lastPhrase=-1,speakAt=performance.now()+8500,busy=false
  toggle.checked=preference('pet')!==false
- motion.checked=preference('roaming')??!quietGlass()
- const enabled=()=>toggle.checked&&motion.checked&&!document.hidden&&!modal.open
+ const pin=$('#pinPet')
+ pin.checked=preference('pet-pinned')===true
+ motion.checked=preference('roaming')!==false
+ function setPin(value){
+  pin.checked=value
+  preference('pet-pinned',value)
+  if(width&&height)preference('pet-position',{x:x/width,y:y/height})
+  box.classList.toggle('pinned',value)
+  reset()
+  speak(value?'已固定位置，右键可解除。':'已解除固定。')
+ }
+ box.classList.toggle('pinned',pin.checked)
+ pet.title='右键固定或解除，拖动调整位置'
+ pet.oncontextmenu=e=>{
+  e.preventDefault()
+  setPin(!pin.checked)
+ }
+ pin.onchange=()=>setPin(pin.checked)
+ const enabled=()=>toggle.checked&&motion.checked&&!quietGlass()&&!document.hidden&&!modal.open
  function place(left,top){
   x=clamp(left,width)
   y=clamp(top,height)
@@ -39,9 +56,9 @@ function setupCompanion(){
   height=Math.max(0,innerHeight-pet.offsetHeight)
   place(rx*width,ry*height)
  }
- function speak(){
+ function speak(message){
   lastPhrase=(lastPhrase+1+Math.floor(Math.random()*(phrases.length-1)))%phrases.length
-  bubble.textContent=phrases[lastPhrase]
+  bubble.textContent=message||phrases[lastPhrase]
   bubble.hidden=false
   bubble.style.left=clamp(x+(pet.offsetWidth-bubble.offsetWidth)/2,innerWidth-bubble.offsetWidth-8)-x+'px'
   bubble.style.top=(y>bubble.offsetHeight+12?-bubble.offsetHeight-5:pet.offsetHeight+4)+'px'
@@ -88,7 +105,12 @@ function setupCompanion(){
   animation=requestAnimationFrame(tick)
   if(now-previousTime<16)return
   previousTime=now
-  if(!leg&&now>=rest.end&&width&&height)startWalk(now)
+  if(!leg&&now>=rest.end&&width&&height){
+   if(pin.checked){
+    if(now>=speakAt&&!busy&&!document.activeElement.matches('textarea,input'))speak()
+    pause(now,Math.random()<.35?'wave':'blink',2400+Math.random()*2000)
+   }else startWalk(now)
+  }
   if(!leg){
    const index=Math.floor((now-rest.start)/145)
    pose(sprite,rest.action,Math.min(index,petFrames[rest.action].length-1))
@@ -155,11 +177,7 @@ function setupCompanion(){
  },180)
  toggle.onchange=()=>{preference('pet',toggle.checked);reset()}
  motion.onchange=()=>{preference('roaming',motion.checked);reset()}
- function followMotion(){
-  motion.checked=!quietGlass()
-  preference('roaming',motion.checked)
-  reset()
- }
+ function followMotion(){reset()}
  $('#still').addEventListener('change',followMotion)
  quietSystem.addEventListener('change',followMotion)
  window.addEventListener('resize',reset)
@@ -178,7 +196,7 @@ function setupCompanion(){
   let frame=0
   function celebrate(){
    if(!cheer.isConnected)return
-   if(!motion.checked){pose(cheer,'cheer',2);return}
+   if(!motion.checked||quietGlass()){pose(cheer,'cheer',2);return}
    pose(cheer,'cheer',frame++)
    if(frame<petFrames.cheer.length)setTimeout(celebrate,150)
   }

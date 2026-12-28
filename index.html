@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="pages/glass.css?v=glass-9">
 <link rel="stylesheet" href="pages/growth.css?v=steps4">
 <link rel="stylesheet" href="pages/turtle.css?v=steps4">
+<link rel="stylesheet" href="pages/frost.css?v=2">
 <div class="horizon" aria-hidden="true"></div>
 <header>
     <div class="wrap bar">
@@ -31,11 +32,15 @@
         </div>
         <div class="preferences" id="preferences" hidden>
             <b>显示与声音</b>
-            <label>降低透明度<input type="checkbox" role="switch" id="opaque"></label>
+            <div class="frost-setting">
+                <label for="opaque">降低透明度 <output id="opacityValue" for="opaque">0%</output></label>
+                <input type="range" min="0" max="100" step="1" value="0" id="opaque">
+            </div>
             <label>减少动态效果<input type="checkbox" role="switch" id="still"></label>
             <label>完成提示音<input type="checkbox" role="switch" id="chime" checked></label>
             <label>学习伙伴<input type="checkbox" role="switch" id="showPet" checked></label>
             <label>伙伴自动走动<input type="checkbox" role="switch" id="petMotion" checked></label>
+            <label>固定伙伴位置<input id="pinPet" type="checkbox" role="switch"></label>
             <button class="v-link" id="weatherSettings">天气与背景效果</button>
         </div>
     </div>
@@ -85,12 +90,12 @@
 <script src="pages/lab.js?v=20261221-v5"></script>
 <script src="pages/contest.js?v=20261221-v5"></script>
 <script src="pages/report.js?v=growth1"></script>
-<script src="components/glass.js?v=glass-7"></script>
+<script src="components/glass.js?v=frost2"></script>
 <script src="components/optics.js?v=glass-7"></script>
 <script src="pages/achievements.js?v=1"></script>
-<script src="components/turtle.js?v=steps4"></script>
+<script src="components/turtle.js?v=pin2"></script>
 <script src="components/companion.js?v=steps4"></script>
-<script src="pages/news.js?v=1"></script>
+<script src="pages/news.js?v=cn2"></script>
 <script src="pages/router.js?v=steps4"></script>
 
 </html>

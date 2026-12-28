@@ -18,7 +18,26 @@ menuButton.innerHTML=icon('menu',20)
 function quietGlass(){
  return quietSystem.matches || $('#still').checked
 }
-for(const id of ['opaque','still','chime']){
+const opacitySlider=$('#opaque')
+function updateOpacity(){
+ const amount=Number(opacitySlider.value)
+ document.documentElement.style.setProperty('--density',amount+'%')
+ document.documentElement.style.setProperty('--scenery',String(1-amount/100))
+ document.documentElement.classList.toggle('opaque',amount===100)
+ $('#opacityValue').value=amount+'%'
+ opacitySlider.setAttribute('aria-valuetext',amount+'%')
+}
+try{
+ const value=localStorage.getItem('lq-display-opaque')
+ opacitySlider.value=value==='true'?100:Number(value)||0
+}catch{}
+opacitySlider.oninput=updateOpacity
+opacitySlider.onchange=()=>{
+ updateOpacity()
+ try{localStorage.setItem('lq-display-opaque',opacitySlider.value)}catch{}
+}
+updateOpacity()
+for(const id of ['still','chime']){
  const input=$('#'+id)
  const key='lq-display-'+id
  try{

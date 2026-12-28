@@ -9,34 +9,42 @@ const newsSources=[
  }},
  {name:'Hugging Face',type:'研究论文',url:'https://huggingface.co/api/daily_papers?limit=20',async read(response){
   return (await response.json()).map(item=>({
-   title:item.paper.title,date:item.paper.publishedAt||item.publishedAt,
+   title:item.paper.title,summary:item.paper.summary,date:item.paper.publishedAt||item.publishedAt,
    url:'https://huggingface.co/papers/'+encodeURIComponent(item.paper.id)
   }))
  }},
- {name:'Hacker News',type:'社区讨论',url:'https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=40',async read(response){
-  return (await response.json()).hits.filter(hit=>/\b(AI|LLMs?|GPT|Claude|Gemini|Anthropic|OpenAI|machine learning|artificial intelligence)\b/i.test(hit.title))
-   .map(hit=>({title:hit.title,date:hit.created_at,url:'https://news.ycombinator.com/item?id='+hit.objectID}))
- }}
+ ...[['量子位','qbitai.com','feed'],['爱范儿','ifanr.com','feed'],['IT之家','ithome.com','rss/']].map(([name,domain,path])=>({
+  name,domain,type:'中文精选',url:'https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.'+domain+'/'+path),
+  async read(response){
+   const {items}=await response.json()
+   return items.filter(item=>name==='量子位'||/AI|人工智能|智能体|机器人|大模型|算力|英伟达|多模态|智谱|豆包|Claude|OpenAI|DeepSeek|GPT|Gemini|Kimi|千问/i.test(item.title))
+    .map(item=>({title:item.title,url:item.link,date:item.pubDate.replace(' ','T')+'Z',summary:item.description}))
+  }
+ })),
+ {name:'中文导读',type:'中文精选',url:'data/news.json',read:response=>response.json(),local:true}
 ]
 const newsInterval=5*60*1000
 let refreshTime=0
 let fetchingNews=false
 const newsCache=new Map()
-function safeStories(items){
+function safeStories(items,src){
  const stories=[]
  for(const item of items){
   try{
    const url=new URL(item.url)
    const date=Date.parse(item.date)
    if(url.protocol!=='https:'||!Number.isFinite(date)||!item.title?.trim())continue
-   stories.push({title:item.title.trim().slice(0,300),date:new Date(date).toISOString(),url:url.href})
+   const domain=url.hostname.replace(/^www\./,'')
+   if(!['qbitai.com','ithome.com','ifanr.com','36kr.com','blog.google','huggingface.co'].includes(domain)||url.pathname==='/'||src.domain&&domain!==src.domain)continue
+   const summary=String(item.summary||'').replace(/<[^>]*>/g,' ').split('#欢迎关注')[0].replace(/\s+/g,' ').trim()
+   stories.push({source:src.local?String(item.source):src.name,summary:summary.slice(0,105)+(summary.length>105?'…':''),title:item.title.trim().slice(0,300),date:new Date(date).toISOString(),url:url.href})
   }catch{}
  }
- return stories.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,16)
+ return stories.sort((a,b)=>b.date.localeCompare(a.date)).slice(0,36)
 }
 for(const src of newsSources){
  const cache=preference('feed-'+src.name)
- if(Number.isFinite(cache?.time)&&Array.isArray(cache.items))newsCache.set(src.name,{items:safeStories(cache.items),time:cache.time,cached:true})
+ if(Number.isFinite(cache?.time)&&Array.isArray(cache.items))newsCache.set(src.name,{items:safeStories(cache.items,src),time:cache.time,cached:true})
 }
 function displayNews(){
  if(!$('#feedList'))return
@@ -49,17 +57,18 @@ function displayNews(){
   if(source&&source!==src.type)continue
   const cache=newsCache.get(src.name)
   const label=cache?.time?(cache.cached?'缓存 ':'更新 ')+stamp(cache.time):fetchingNews?'获取中':'暂时不可用'
-  statuses.push(src.name+' · '+label)
+  if(!src.local)statuses.push(src.name+' · '+label)
+  else if(cache?.items.length)statuses.push('站内收录 '+cache.items.length+' 条')
   for(const item of cache?.items||[]){
    const title=item.title.toLowerCase()
-   if(!title.includes(term)||seen.has(title))continue
+   if(!(title+item.summary.toLowerCase()).includes(term)||seen.has(title))continue
    seen.add(title)
    list.push({...item,src})
   }
  }
  $('#feedStatus').textContent=statuses.join('　 /　')
- $('#feedList').innerHTML=list.sort((a,b)=>b.date.localeCompare(a.date)).map(({src,title,date,url})=>
-  `<a href="${escapeText(url).replaceAll('"','&quot;')}" target="_blank" rel="noopener noreferrer"><small>${src.type} · ${src.name}　${src.type==='社区讨论'?'提交':'发布'}于 ${stamp(date)}</small><strong>${escapeText(title)} ↗</strong></a>`).join('')||
+ $('#feedList').innerHTML=list.sort((a,b)=>b.date.localeCompare(a.date)).map(({source,title,date,url,summary})=>
+  `<a href="${escapeText(url).replaceAll('"','&quot;')}" target="_blank" rel="noopener noreferrer"><small>${escapeText(source)} · ${stamp(date)}</small><strong>${escapeText(title)}</strong><p>${escapeText(summary)}</p><small>阅读原文 ↗</small></a>`).join('')||
   '<p>'+(fetchingNews?'正在获取最新动态…':term?'没有匹配的标题。':'暂时无法获取，请稍后刷新。')+'</p>'
  $('#feedRefresh').disabled=fetchingNews
  $('#feedRefresh').textContent=fetchingNews?'更新中…':'立即刷新'
@@ -73,7 +82,7 @@ async function refreshNews(force=false){
   try{
    const response=await fetch(src.url,{signal:AbortSignal.timeout(13000),referrerPolicy:'no-referrer',cache:'no-store'})
    if(!response.ok)throw Error('请求失败')
-   const items=safeStories(await src.read(response))
+   const items=safeStories(await src.read(response),src)
    if(!items.length)throw Error('缺少有效条目')
    const data={time:Date.now(),items}
    newsCache.set(src.name,data)
@@ -88,9 +97,9 @@ async function refreshNews(force=false){
  displayNews()
 }
 function newsPage(){
- main.innerHTML=`<h1>AI 动态</h1><p>按原始时间倒序展示。页面打开时每 5 分钟检查更新，时间按本地时区显示。</p>
- <div class="kb-controls"><label>搜索标题<input type="search" id="feedQuery" placeholder="例如 GPT、Gemini、Claude"></label>
- <label>来源类型<select id="feedType"><option value="">全部来源</option>${newsSources.map(src=>'<option>'+src.type+'</option>').join('')}</select></label>
+ main.innerHTML=`<h1>AI 动态</h1><p>点击标题直达原文。每 5 分钟检查订阅，36氪为站内收录。</p>
+ <div class="kb-controls"><label>搜索资讯<input type="search" id="feedQuery" placeholder="模型、机器人、AI 编程"></label>
+ <label>来源类型<select id="feedType"><option>中文精选</option><option value="">全部来源</option><option>官方发布</option><option>研究论文</option></select></label>
  <button id="feedRefresh" class="primary">立即刷新</button></div>
  <section class="study-part"><small id="feedStatus" role="status"></small><div id="feedList"></div></section>`
  $('#feedQuery').oninput=displayNews
