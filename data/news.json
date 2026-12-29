@@ -393,6 +393,69 @@
  },
  {
   "source": "IT之家",
+  "title": "华为 MatePad Pro 13.2 2023 等平板获 HarmonyOS 7.0.0.130 升级，实装 AI 快捷栏等功能",
+  "url": "https://www.ithome.com/1/049/437.htm",
+  "date": "2026-12-29T15:59:42+00:00",
+  "summary": "华为 MatePad Pro 13.2 2023 等旧款平板现已开启鸿蒙 HarmonyOS 7.0.0.130 SP6 版本升级，带来了 AI 快捷栏，同时还新增小艺帮记跨端同步、笔记胶带、文件标签、轮班制闹钟等功能。 ▲ IT之家开箱：华为 MatePad Pro 13.2 英寸「罗兰紫」图赏 IT之家附华为 Ma…"
+ },
+ {
+  "source": "IT之家",
+  "title": "元点机器人官宣达成全球首个 5000 台消费级人形机器人量产交付",
+  "url": "https://www.ithome.com/1/049/430.htm",
+  "date": "2026-12-29T14:56:05+00:00",
+  "summary": "乐享科技旗下 Zeroth 元点机器人今日在苏州举行 5,000 台人形机器人量产下线交付仪式。官方表示，这一节点标志着 元点 M1 成为全球首款达成这一量产规模的消费级人形机器人 。 目前，乐享科技已累计完成百余项原创专利布局，其中发明专利占比超 70%。在发布会现场，元点机器人还邀请媒体和用户走进元点自建的人形机器…"
+ },
+ {
+  "source": "IT之家",
+  "title": "韩国警方破获利用 AI 参与美国大学入学考试作弊案，30 人被移送检方",
+  "url": "https://www.ithome.com/1/049/427.htm",
+  "date": "2026-12-29T14:43:03+00:00",
+  "summary": "据韩国《朝鲜日报》（Chosun Ilbo）当地时间 12 月 29 日报道，韩国警方已逮捕并将 30 名涉嫌在美国大学入学考试中进行有组织作弊的人员移送检方，涉案人员包括留学机构院长、中间人、考生及家长。 ACT 考试作弊嫌疑人搜查扣押现场，图源：首尔地方警察厅 首尔警察厅网络调查队 29 日通报称，已于本月 24 …"
+ },
+ {
+  "source": "IT之家",
+  "title": "谷歌 Gemini 4 测试环境遭入侵：Carbon、Hydrogen 部分模型代码被窃取，正与执法部门合作调查",
+  "url": "https://www.ithome.com/1/049/424.htm",
+  "date": "2026-12-29T14:29:02+00:00",
+  "summary": "谷歌今日发布安全公告，称公司于 2026 年 12 月 24 日至 25 日遭遇网络入侵事件。 其中一名攻击者利用涉及员工凭证的漏洞，未经授权访问谷歌托管 Gemini 模型的独立云端测试环境，并获取了两个 AI 模型部分版本的代码副本，分别为 Gemini 4 Hydrogen 和 Gemini 4 Carbon。 …"
+ },
+ {
+  "source": "IT之家",
+  "title": "瑞莎推出 2499 元 mcDuck 开源双足机器人开发套件：ZERO 3W 主控、15 颗 TTL 舵机，同步推出五款配件",
+  "url": "https://www.ithome.com/1/049/419.htm",
+  "date": "2026-12-29T14:12:28+00:00",
+  "summary": "开源硬件厂商瑞莎（Radxa）昨日宣布推出 mcDuck 开源双足机器人开发套件并开放预售，预售价 2499 元。 京东 RADXA 瑞莎 Radxa mcDuck 麦克鸭【不含机身 3D 打印结构】 开源双足机器人开发套件 MicroDuck 替代方案 15 自由度 强化学习 Microduck 开发套件 2499 …"
+ },
+ {
+  "source": "IT之家",
+  "title": "华为 Mate X8 大折旗舰机获鸿蒙 HarmonyOS 7.0.0.136 升级，小艺伴随式 AI 等功能上线",
+  "url": "https://www.ithome.com/1/049/417.htm",
+  "date": "2026-12-29T14:06:48+00:00",
+  "summary": "华为最新大折叠旗舰手机 —— Mate X8 今日开启了鸿蒙 HarmonyOS 7.0.0.136 SP15 版本升级，包体大小约 8.11GB。新版本带来了小艺伴随式 AI，同时提升了相机成片回看功能使用体验等。 IT之家附华为 Mate X8 此次更新内容如下： 小艺 新增小艺伴随式 AI 功能 ，双击底部小艺导…"
+ },
+ {
+  "source": "IT之家",
+  "title": "狂揽数百万播放量：UP 主耗时 5 天用 AI 打造 103 分钟《鬼灭之刃》电影，最终还是撞上版权红线",
+  "url": "https://www.ithome.com/1/049/416.htm",
+  "date": "2026-12-29T14:00:21+00:00",
+  "summary": "一位 UP 主“AIGC 焦千夜（Ezjie）”于 12 月 26 日在多个视频平台投稿了一部完全由 AI 制作、时长达 103 分钟的《鬼灭之刃》粉丝自制电影，相应视频在公开后迅速走红，但不到两天便因版权问题在 YouTube/X 平台被下架，B站目前仍能够正常播放。 根据 UP 主描述，这部 AI 生成作品改编自《…"
+ },
+ {
+  "source": "IT之家",
+  "title": "断网也能聊：谷歌 Gemini 测试端侧离线对话功能，支持下载 Gemma 4 模型",
+  "url": "https://www.ithome.com/1/049/410.htm",
+  "date": "2026-12-29T13:41:36+00:00",
+  "summary": "据 Android Authority 美国东部时间 12 月 29 日报道，通过对 Android 版 Google 应用最新 APK 的拆解发现，谷歌正在为 Gemini 筹备端侧离线对话功能。用户可通过下载本地 AI 模型，在手机无网络时直接于端侧生成回复。 在 Android 版 Google 应用 17.88…"
+ },
+ {
+  "source": "IT之家",
+  "title": "AI 开核：英伟达 RTX 40 系列显卡现可解锁隐藏 SM，4090 核心数从 16384 个增至 16896 个",
+  "url": "https://www.ithome.com/1/049/406.htm",
+  "date": "2026-12-29T13:15:25+00:00",
+  "summary": "据 VideoCardz，开源工具 nv-uefi-unlocker 最初用于解除英伟达 GeForce RTX 20、30 和 40 系列显卡部分 AI 算力限制，现在可以启用 Ada Lovelace 架构 GPU 上原本被屏蔽的流式多处理器（SM），使部分用户获得更多 CUDA 核心。 经测试，RTX 4080 …"
+ },
+ {
+  "source": "IT之家",
   "title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型",
   "url": "https://www.ithome.com/1/049/389.htm",
   "date": "2026-12-29T12:10:47+00:00",
@@ -467,69 +530,6 @@
   "url": "https://www.ithome.com/1/049/229.htm",
   "date": "2026-12-29T08:50:07+00:00",
   "summary": "2026 年 12 月 29 日，DeepSeek 服务状态页面发布事件报告，确认网页与 API 出现性能下降，事件状态已标记为“已解决”，服务已恢复，持续约 34 分钟。 但在此次故障解决后，DeepSeek 于 16:41 再次出现网页 / API 性能下降的问题。截至 17:09，此次问题也已得到解决，DeepS…"
- },
- {
-  "source": "IT之家",
-  "title": "摩尔线程创始人张建中称中美 AI 算力 1:7，差距必须通过芯片去填补",
-  "url": "https://www.ithome.com/1/049/227.htm",
-  "date": "2026-12-29T08:43:38+00:00",
-  "summary": "摩尔线程创始人、董事长兼 CEO 张建中在摩尔线程 MUSA 开发者大会上表示，预计 2027 年 5 万亿以上参数的模型才能参与竞争，10 万亿以上参数的模型才可能跻身全球前三， 而美国与中国的 AI 算力是 7:1，这个差距必须通过芯片去填补 。 据IT之家今日早些时候报道，在今天的摩尔线程 MUSA 开发者大会上…"
- },
- {
-  "source": "IT之家",
-  "title": "深度 deepin 27 系统前瞻：锚定 Agent OS，计划向 ChatGPT、Claude、WorkBuddy 等智能体开放系统上下文与安全能力",
-  "url": "https://www.ithome.com/1/049/223.htm",
-  "date": "2026-12-29T08:20:47+00:00",
-  "summary": "深度操作系统昨日发布 deepin 27 前瞻，提出打造面向各类 AI Agent 的操作系统安全底座 ——Agent OS。 该方案围绕系统上下文、任务执行、权限管理、记忆和安全审计等能力展开，希望通过操作系统层面的统一管理，让不同 Agent 在获得系统能力的同时，受到可追踪、可撤销的权限约束。 据深度 deepi…"
- },
- {
-  "source": "IT之家",
-  "title": "腾讯 AI 原生语音助手 Chatterfly 鸿蒙版上线，登陆华为应用市场",
-  "url": "https://www.ithome.com/1/049/009.htm",
-  "date": "2026-12-29T04:32:02+00:00",
-  "summary": "HarmonyOS 开发者今天在微博宣布， 腾讯 AI 原生语音助手 Chatterfly 鸿蒙版现已登陆华为应用市场 ，这款应用已在此前推出 Windows、macOS、Android 和 iOS 版本。 作为参考，Chatterfly 由腾讯开发，它除了能将语音变成文字外，还能理解上下文，识别不同的意图和场景，以及…"
- },
- {
-  "source": "IT之家",
-  "title": "英国前内阁大臣用 AI 开发“末日应用”，指导民众应对突发事件如何做好准备",
-  "url": "https://www.ithome.com/1/049/006.htm",
-  "date": "2026-12-29T04:25:17+00:00",
-  "summary": "当地时间 28 日，据英国《卫报》报道，出于对网络攻击日益频繁的担忧，英国前内阁大臣达伦 · 琼斯 开发了一款“末日应用” ，列出民众应对突发事件需要做的各项准备。 曾任英国前首相基尔 · 斯塔默首席秘书的琼斯介绍，自己借助 AI 工具， 只花了几个小时 就开发出这款应用，帮助民众列购物清单、逐项完成准备工作，以应对自…"
- },
- {
-  "source": "IT之家",
-  "title": "MTT E300 装入人形机器人，摩尔线程推出具身智能全栈平台 MT LambdaX",
-  "url": "https://www.ithome.com/1/049/001.htm",
-  "date": "2026-12-29T04:13:43+00:00",
-  "summary": "IT之家 12 月 29 日现场消息，在今天（29 日）上午的 MDC 2026 活动中，摩尔线程正式推出面向物理 AI 打造的具身智能全栈平台 MT LambdaX，打通仿真、训练与部署全流程，以“一个平台、一站开发、一键部署”推动物理 AI 发展。同时，摩尔线程发起成立“LambdaX 伙伴联盟”，将共建国产物理 …"
- },
- {
-  "source": "IT之家",
-  "title": "不止 Claude Desktop：Anthropic 承认 Claude 移动版曾收集用户数据",
-  "url": "https://www.ithome.com/1/048/978.htm",
-  "date": "2026-12-29T03:58:37+00:00",
-  "summary": "近日，多名用户发现 Anthropic 在 Claude Desktop 应用程序中收集大量个人数据，该公司后续回应称系列措施是针对部分账号进行的反滥用测试，目前已关闭。 如今 Anthropic 在官网承认，iOS 版和 Android 版 Claude 应用程序也存在过类似测试代码， 这些代码目前已关闭 ， 不再收…"
- },
- {
-  "source": "IT之家",
-  "title": "“令人失望”：曝三星 Galaxy S27 Ultra 手机 3 倍变焦 AI 味太重",
-  "url": "https://www.ithome.com/1/048/977.htm",
-  "date": "2026-12-29T03:58:09+00:00",
-  "summary": "消息源 @i冰宇宙 今天（12 月 29 日）在 X 平台发布推文， 对三星 Galaxy S27 Ultra 的 3 倍成像表现表达不满，称其“令人失望”。 他指出，这款手机的 3 倍画面由 HP6 主摄通过数码变焦实现，成像出现涂抹感、过度锐化和明显噪点。细节部分处理痕迹较重，纹理近乎“AI 生成”，整体观感不自然…"
- },
- {
-  "source": "IT之家",
-  "title": "AI 工厂算力底座：摩尔线程发布 MTT C256 超节点，算力可达 610 PFLOPS",
-  "url": "https://www.ithome.com/1/048/933.htm",
-  "date": "2026-12-29T03:09:46+00:00",
-  "summary": "IT之家 12 月 29 日现场消息，摩尔线程今日召开 MUSA 开发者大会 · 2026（MDC 2026），现场发布 MTT C256 超节点， 该产品主打 10 万亿参数模型训推 ，是 AI 工厂的算力底座。 据介绍，MTT C256 超节点由 256 颗 MTT S6000 组成，面向 10 万亿级大模型训练与…"
- },
- {
-  "source": "IT之家",
-  "title": "摩尔线程 MTT T1000 数据中心级 AI 推理 GPU 发布：192GB 显存，还有 32 卡互联超节点",
-  "url": "https://www.ithome.com/1/048/915.htm",
-  "date": "2026-12-29T02:54:52+00:00",
-  "summary": "IT之家 12 月 29 日现场消息，在今日的摩尔线程 MUSA 开发者大会 · 2026（MDC 2026）中， 摩尔线程 MTT T1000 数据中心级 AI 推理 GPU 正式发布。 MTT T1000 支持原生 FP4 精度， 搭载 192GB 大显存，宣称可单卡支撑全场景 AI 应用 。“一般的中小企业，可能…"
  },
  {
   "source": "爱范儿",
@@ -642,6 +642,20 @@
   "url": "https://www.ifanr.com/1704177",
   "date": "2026-12-24T04:00:46+00:00",
   "summary": "物理 AI 找到了第三个 Scaling 维度"
+ },
+ {
+  "source": "36氪",
+  "title": "英国招聘机构警告AI正吞噬就业岗位，应届毕业生受冲击尤为严重",
+  "url": "https://36kr.com/newsflashes/4133256671356416",
+  "date": "2026-12-29T12:49:56+00:00",
+  "summary": "英国一家招聘机构的负责人表示，随着人工智能这一新兴技术持续对劳动力市场产生巨大影响，英国的就业岗位正在被AI“吞噬”。招聘公司Reed Specialist Recruitment Ltd.首席执行官James Reed表示，AI的“迅猛发展”以及工党政府提高雇主国民保险缴费的影响，是塑造2026年就业市场格局的两大因…"
+ },
+ {
+  "source": "36氪",
+  "title": "中国航天科工发布航天防务行业大模型",
+  "url": "https://36kr.com/newsflashes/4133290913851144",
+  "date": "2026-12-29T12:40:56+00:00",
+  "summary": "36氪获悉，据中国航天科工消息，12月29日，中国航天科工集团有限公司在京举行航天防务行业大模型发布会，智能赋能装备发展全场景、科研生产全流程、经营管理全过程加速升级。据介绍，此次发布的大模型为航天防务领域首个行业大模型，汇聚了专业通识与高质量业务数据，覆盖典型高价值场景，具备行业通识强、感知与决策性能先进等特征，可面…"
  },
  {
   "source": "36氪",
@@ -768,20 +782,6 @@
   "url": "https://36kr.com/p/4126212773829120",
   "date": "2026-12-25T09:19:36+00:00",
   "summary": "过去十年，宠物消费市场的增长主要来自食品、用品、医疗和服务。随着智能硬件和人工智能技术的发展，越来越多的创业公司开始尝试用技术理解宠物，从定位、运动监测，到健康管理，再到…"
- },
- {
-  "source": "36氪",
-  "title": "36氪研究院 | 2026年具身智能大模型四维评测与L1-L5分级研究报告",
-  "url": "https://36kr.com/p/4127277360454149",
-  "date": "2026-12-25T07:58:45+00:00",
-  "summary": "从理解语言、生成内容到感知环境、执行任务，人工智能的能力边界正加速向物理世界延伸，具身智能已纳入国家未来产业布局。具身智能能否实现高质量发展，关键取决于具身智能大模型的发…"
- },
- {
-  "source": "36氪",
-  "title": "可灵4.0用户观察｜超7000条评论、3组跨代实测：36氪AI测评独家深度评测",
-  "url": "https://36kr.com/p/4121576025231369",
-  "date": "2026-12-25T06:29:57+00:00",
-  "summary": "引言｜4.0夯爆了，普通人一句话也能成片？ 打开可灵4.0官网，最先映入眼帘的不是一串技术参数，而是一支充满视觉冲击力的宣传片。 从跑车爆炸到弹道射出，从武侠打斗的刀光剑…"
  },
  {
   "source": "量子位",
@@ -1163,10 +1163,50 @@
  },
  {
   "source": "Hugging Face",
+  "title": "Contextual Person Search with Extended Identity",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "Person search localizes and identifies a query person in uncropped frames. Most methods represent the identity of a person by one pooled feature of its detectio",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.44197"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "An executable world model is a program that simulates how an environment responds to actions, so that a planner can use it to act. We train small open models to",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.44518"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects. Lear",
+  "votes": 6,
+  "url": "https://huggingface.co/papers/2612.44265"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "OMNIVIA Technical Report",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "We present OMNIVIA, the first open-source Russian omni-modal system for real-time full-duplex dialogue. The system is built on a tandem architecture combining a",
+  "votes": 5,
+  "url": "https://huggingface.co/papers/2612.45296"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to tra",
+  "votes": 9,
+  "url": "https://huggingface.co/papers/2612.45136"
+ },
+ {
+  "source": "Hugging Face",
   "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Distributed training frameworks differ in when and how external agents can intervene in optimizer updates. We present WeTrain, a control plane that separates ag",
-  "votes": 0,
+  "votes": 2,
   "url": "https://huggingface.co/papers/2612.45090"
  },
  {
@@ -1174,7 +1214,7 @@
   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated pro",
-  "votes": 7,
+  "votes": 12,
   "url": "https://huggingface.co/papers/2612.44332"
  },
  {
@@ -1182,7 +1222,7 @@
   "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole inp",
-  "votes": 1,
+  "votes": 3,
   "url": "https://huggingface.co/papers/2612.45079"
  },
  {
@@ -1190,7 +1230,7 @@
   "title": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Background: Assigning a variant to a gene copy may depend on a few distinguishing bases. Benchmarks of gene function and regulatory activity rarely test whether",
-  "votes": 10,
+  "votes": 13,
   "url": "https://huggingface.co/papers/2612.44391"
  },
  {
@@ -1198,7 +1238,7 @@
   "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Image models can now animate: they draw the frames of a motion on one sprite sheet, which is cut into frames and played as a GIF. Existing benchmarks, however, ",
-  "votes": 4,
+  "votes": 11,
   "url": "https://huggingface.co/papers/2612.44940"
  },
  {
@@ -1206,7 +1246,7 @@
   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a tra",
-  "votes": 18,
+  "votes": 27,
   "url": "https://huggingface.co/papers/2612.45387"
  },
  {
@@ -1214,120 +1254,125 @@
   "title": "Crumble: Large-Scale Pretraining for Human-Object Interaction Reconstruction",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Images of people interacting with objects are abundant, yet their 3D annotations are scarce and mostly limited to lab captures. Existing approaches to 3D human-",
-  "votes": 2,
+  "votes": 6,
   "url": "https://huggingface.co/papers/2612.44439"
- },
- {
-  "source": "Hugging Face",
-  "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
-  "date": "2026-12-28T00:00:00.000Z",
-  "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone",
-  "votes": 43,
-  "url": "https://huggingface.co/papers/2612.44721"
- },
- {
-  "source": "Hugging Face",
-  "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-  "date": "2026-12-28T00:00:00.000Z",
-  "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or a",
-  "votes": 1,
-  "url": "https://huggingface.co/papers/2612.44397"
- },
- {
-  "source": "Hugging Face",
-  "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
-  "date": "2026-12-28T00:00:00.000Z",
-  "summary": "Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal",
-  "votes": 1,
-  "url": "https://huggingface.co/papers/2612.44071"
  },
  {
   "source": "Hugging Face",
   "title": "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents",
   "date": "2026-12-27T00:00:00.000Z",
   "summary": "Measurement automation is a long-horizon task in which later steps depend on earlier instrument states and readings. An autonomous agent must verify instrument ",
-  "votes": 1,
+  "votes": 3,
   "url": "https://huggingface.co/papers/2612.44020"
  },
  {
   "source": "Hugging Face",
-  "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+  "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
   "date": "2026-12-26T00:00:00.000Z",
-  "summary": "Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, b",
-  "votes": 11,
-  "url": "https://huggingface.co/papers/2612.42665"
+  "summary": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit ",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.42892"
  },
  {
   "source": "Hugging Face",
-  "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+  "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
   "date": "2026-12-26T00:00:00.000Z",
-  "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric deci",
+  "summary": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destab",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.42984"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers",
+  "date": "2026-12-25T00:00:00.000Z",
+  "summary": "Autoregressive Transformers without positional embeddings (NoPE) can recover absolute position. A common explanation is that the causal attention can create a p",
   "votes": 5,
-  "url": "https://huggingface.co/papers/2612.42483"
+  "url": "https://huggingface.co/papers/2612.41896"
  },
  {
   "source": "Hugging Face",
-  "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
-  "date": "2026-12-25T00:00:00.000Z",
-  "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps chang",
-  "votes": 13,
-  "url": "https://huggingface.co/papers/2612.41976"
- },
- {
-  "source": "Hugging Face",
-  "title": "Code2World2Action: Code-Guided World Action Models",
-  "date": "2026-12-25T00:00:00.000Z",
-  "summary": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, th",
-  "votes": 4,
-  "url": "https://huggingface.co/papers/2612.42338"
- },
- {
-  "source": "Hugging Face",
-  "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-  "date": "2026-12-25T00:00:00.000Z",
-  "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-du",
-  "votes": 8,
-  "url": "https://huggingface.co/papers/2612.41890"
- },
- {
-  "source": "Hugging Face",
-  "title": "Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers",
-  "date": "2026-12-23T00:00:00.000Z",
-  "summary": "Historical archives preserve thousands of diplomatic and personal letters written in substitution ciphers, and many remain unread. Automated decipherment is har",
-  "votes": 2,
-  "url": "https://huggingface.co/papers/2612.38874"
+  "title": "Trust, but Countersign: Building the Laboratory Around Pathology Agents",
+  "date": "2026-12-22T00:00:00.000Z",
+  "summary": "When a pathology agent finds a metastasis on a gigapixel slide, it can point to the lesion. But when it reports no metastasis, the evidence lies in how thorough",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.37636"
  },
  {
   "source": "Hugging Face",
   "title": "Decision Assistants",
   "date": "2026-12-22T00:00:00.000Z",
   "summary": "As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better deci",
-  "votes": 3,
+  "votes": 8,
   "url": "https://huggingface.co/papers/2612.37771"
  },
  {
   "source": "Hugging Face",
-  "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
-  "date": "2026-12-22T00:00:00.000Z",
-  "summary": "Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. ",
-  "votes": 8,
-  "url": "https://huggingface.co/papers/2612.27445"
+  "title": "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
+  "date": "2026-12-19T00:00:00.000Z",
+  "summary": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understandin",
+  "votes": 10,
+  "url": "https://huggingface.co/papers/2612.31986"
  },
  {
   "source": "Hugging Face",
   "title": "Semantic dynamics of LLM agent populations as an early warning of hidden cooperation",
   "date": "2026-12-19T00:00:00.000Z",
   "summary": "A cooperating population of agents always manifests itself through its actions, even when its communication is hidden: the actions of its agents become correlat",
-  "votes": 3,
+  "votes": 7,
   "url": "https://huggingface.co/papers/2612.32309"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+  "date": "2026-12-29T15:45:09Z",
+  "summary": "",
+  "votes": 108,
+  "comments": 30,
+  "url": "https://news.ycombinator.com/item?id=51105330"
+ },
+ {
+  "source": "Hacker News",
+  "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
+  "date": "2026-12-29T15:18:47Z",
+  "summary": "",
+  "votes": 68,
+  "comments": 7,
+  "url": "https://news.ycombinator.com/item?id=51104907"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
+  "date": "2026-12-29T14:28:09Z",
+  "summary": "",
+  "votes": 36,
+  "comments": 36,
+  "url": "https://news.ycombinator.com/item?id=51104172"
+ },
+ {
+  "source": "Hacker News",
+  "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+  "date": "2026-12-29T14:26:54Z",
+  "summary": "",
+  "votes": 337,
+  "comments": 147,
+  "url": "https://news.ycombinator.com/item?id=51104148"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
+  "date": "2026-12-29T14:16:35Z",
+  "summary": "",
+  "votes": 701,
+  "comments": 395,
+  "url": "https://news.ycombinator.com/item?id=51104011"
  },
  {
   "source": "Hacker News",
   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
   "date": "2026-12-29T11:37:46Z",
   "summary": "",
-  "votes": 76,
-  "comments": 34,
+  "votes": 483,
+  "comments": 257,
   "url": "https://news.ycombinator.com/item?id=51102198"
  },
  {
@@ -1335,8 +1380,8 @@
   "title": "Anthropic removes Claude feature that silently scanned your devices",
   "date": "2026-12-29T11:12:53Z",
   "summary": "",
-  "votes": 52,
-  "comments": 16,
+  "votes": 408,
+  "comments": 152,
   "url": "https://news.ycombinator.com/item?id=51101985"
  },
  {
@@ -1344,8 +1389,8 @@
   "title": "Removing a fraud prevention test from Claude",
   "date": "2026-12-29T01:18:53Z",
   "summary": "",
-  "votes": 783,
-  "comments": 566,
+  "votes": 1005,
+  "comments": 700,
   "url": "https://news.ycombinator.com/item?id=51097445"
  },
  {
@@ -1353,8 +1398,8 @@
   "title": "Check if Claude Desktop's hidden device check ran on your computer",
   "date": "2026-12-28T20:36:56Z",
   "summary": "",
-  "votes": 1007,
-  "comments": 338,
+  "votes": 1092,
+  "comments": 369,
   "url": "https://news.ycombinator.com/item?id=51093851"
  },
  {
@@ -1362,8 +1407,8 @@
   "title": "Time to DeClaude",
   "date": "2026-12-28T20:36:07Z",
   "summary": "",
-  "votes": 1807,
-  "comments": 430,
+  "votes": 1973,
+  "comments": 489,
   "url": "https://news.ycombinator.com/item?id=51093837"
  },
  {
@@ -1371,8 +1416,8 @@
   "title": "The Mind of a DeepSeek Engineer",
   "date": "2026-12-28T19:51:59Z",
   "summary": "",
-  "votes": 697,
-  "comments": 318,
+  "votes": 825,
+  "comments": 394,
   "url": "https://news.ycombinator.com/item?id=51093131"
  }
 ]
