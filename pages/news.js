@@ -106,6 +106,10 @@ function mergedNews(){
  const urls=new Set(),titles=new Set(),list=[]
  for(const src of [...newsSources].reverse()){
   for(const item of newsCache.get(src.name)?.items||[]){
+   if(['Hacker News','Hugging Face'].includes(item.source)&&src.name!==item.source){
+    const live=newsCache.get(item.source)
+    if(live&&!live.cached)continue
+   }
    const title=item.title.toLowerCase().replace(/\s+/g,'')
    if(urls.has(item.url)||titles.has(title))continue
    titles.add(title)
@@ -225,7 +229,7 @@ async function refreshNews(force=false){
    if(!response.ok)throw Error('请求失败')
    const items=safeStories(src.read?await src.read(response):await response.json(),src.name)
    if(!items.length&&src.name!=='Hacker News')throw Error('缺少有效条目')
-   const data={time:Date.now(),items:items.slice(0,100)}
+   const data={time:Date.now(),items:items.slice(0,160)}
    newsCache.set(src.name,data)
    preference('feed-'+src.name,data)
   }catch{
