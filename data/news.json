@@ -1,6 +1,13 @@
 [
  {
   "source": "Tibo",
+  "title": "Morning. What should we improve first thing next year? Anything that is more complicated or not quite working as it should?",
+  "summary": "",
+  "date": "2026-12-29T18:32:24+00:00",
+  "url": "https://x.com/thsottiaux/status/2137980066672112019"
+ },
+ {
+  "source": "Tibo",
   "title": "Still here? Good. You think those are tokens you're counting? お誕生日おめでとう Happy birthday. 27 bytes. 14 tokens in GPT-3. 9 tokens in GPT-4. Same message. Same bytes. Almost half the tokens. The text hasn't changed. Only the machine reading it has. You see, there ",
   "summary": "",
   "date": "2026-12-29T01:13:02+00:00",
@@ -253,6 +260,13 @@
  },
  {
   "source": "Simon Willison",
+  "title": "I published a retrospective on my Datasette Advent calendar video project, including some notes on using GPT-6.3 Astra and Claude Opus 5.6 for editing video simonwillison.net/2026/Dec/29/...",
+  "summary": "",
+  "date": "2026-12-29T20:25:33.768Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5tifu6ke22y"
+ },
+ {
+  "source": "Simon Willison",
   "title": "Here's the full set of all 25 videos datasette.io/advent#2026",
   "summary": "",
   "date": "2026-12-25T16:04:20.243Z",
@@ -383,13 +397,6 @@
   "summary": "",
   "date": "2026-12-18T23:24:25.823Z",
   "url": "https://bsky.app/profile/simonwillison.net/post/3n4y5bkymss27"
- },
- {
-  "source": "Simon Willison",
-  "title": "Friendly reminder that today is the deadline for submitting your proposals for talks, workshops, and posters for PyCon US 2027 (May 12-18, in Long Beach, California) us.pycon.org/2027/speakin...",
-  "summary": "",
-  "date": "2026-12-18T22:02:33.170Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n4xyp5wg322c"
  },
  {
   "source": "IT之家",
@@ -1023,6 +1030,20 @@
  },
  {
   "source": "Google AI",
+  "title": "60 of our biggest announcements in 2026",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+  "date": "2026-12-29T15:00:00+00:00",
+  "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more."
+ },
+ {
+  "source": "Google AI",
+  "title": "The latest AI news we announced in December 2026",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "date": "2026-12-29T15:00:00+00:00",
+  "summary": "Here are Google’s latest AI updates from December 2026"
+ },
+ {
+  "source": "Google AI",
   "title": "6 ways to stick to your 2027 resolutions with Search",
   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
   "date": "2026-12-28T16:00:00+00:00",
@@ -1148,20 +1169,6 @@
   "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details."
  },
  {
-  "source": "Google AI",
-  "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-  "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
-  "date": "2026-12-08T17:00:00+00:00",
-  "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new."
- },
- {
-  "source": "Google AI",
-  "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
-  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
-  "date": "2026-12-07T18:00:00+00:00",
-  "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open."
- },
- {
   "source": "Hugging Face",
   "title": "Contextual Person Search with Extended Identity",
   "date": "2026-12-28T00:00:00.000Z",
@@ -1198,7 +1205,7 @@
   "title": "Code2Pref: Visual Code as an Interface for Constructing Multimodal Preference",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Reward models are essential for evaluating and aligning visual generative models, and their reliability is largely determined by the preference data used to tra",
-  "votes": 9,
+  "votes": 14,
   "url": "https://huggingface.co/papers/2612.45136"
  },
  {
@@ -1214,7 +1221,7 @@
   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated pro",
-  "votes": 12,
+  "votes": 13,
   "url": "https://huggingface.co/papers/2612.44332"
  },
  {
@@ -1222,7 +1229,7 @@
   "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole inp",
-  "votes": 3,
+  "votes": 4,
   "url": "https://huggingface.co/papers/2612.45079"
  },
  {
@@ -1238,7 +1245,7 @@
   "title": "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Image models can now animate: they draw the frames of a motion on one sprite sheet, which is cut into frames and played as a GIF. Existing benchmarks, however, ",
-  "votes": 11,
+  "votes": 12,
   "url": "https://huggingface.co/papers/2612.44940"
  },
  {
@@ -1246,16 +1253,8 @@
   "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations. Existing approaches often face a tra",
-  "votes": 27,
+  "votes": 30,
   "url": "https://huggingface.co/papers/2612.45387"
- },
- {
-  "source": "Hugging Face",
-  "title": "Crumble: Large-Scale Pretraining for Human-Object Interaction Reconstruction",
-  "date": "2026-12-28T00:00:00.000Z",
-  "summary": "Images of people interacting with objects are abundant, yet their 3D annotations are scarce and mostly limited to lab captures. Existing approaches to 3D human-",
-  "votes": 6,
-  "url": "https://huggingface.co/papers/2612.44439"
  },
  {
   "source": "Hugging Face",
@@ -1278,7 +1277,7 @@
   "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
   "date": "2026-12-26T00:00:00.000Z",
   "summary": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destab",
-  "votes": 0,
+  "votes": 1,
   "url": "https://huggingface.co/papers/2612.42984"
  },
  {
@@ -1302,7 +1301,7 @@
   "title": "Decision Assistants",
   "date": "2026-12-22T00:00:00.000Z",
   "summary": "As execution gets faster with AI agents, we are increasingly bottlenecked by our ability to decide what to do. Superintelligence should help us make better deci",
-  "votes": 8,
+  "votes": 9,
   "url": "https://huggingface.co/papers/2612.37771"
  },
  {
@@ -1310,24 +1309,59 @@
   "title": "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
   "date": "2026-12-19T00:00:00.000Z",
   "summary": "Omni-modal large language models (Omni-LLMs) integrate vision, audio, and text for a joint understanding of multimodal content. However, multimodal understandin",
-  "votes": 10,
+  "votes": 11,
   "url": "https://huggingface.co/papers/2612.31986"
  },
  {
   "source": "Hugging Face",
-  "title": "Semantic dynamics of LLM agent populations as an early warning of hidden cooperation",
-  "date": "2026-12-19T00:00:00.000Z",
-  "summary": "A cooperating population of agents always manifests itself through its actions, even when its communication is hidden: the actions of its agents become correlat",
-  "votes": 7,
-  "url": "https://huggingface.co/papers/2612.32309"
+  "title": "Social Robots and Loneliness: A Meta-Analysis",
+  "date": "2026-12-17T00:00:00.000Z",
+  "summary": "Social robots are increasingly deployed to alleviate loneliness, yet loneliness itself may shape how people engage with them. We conducted a systematic review a",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.31372"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+  "date": "2026-12-13T00:00:00.000Z",
+  "summary": "A large language model (LLM) can comply with a behavioral instruction in form while substantially altering its substance. We identify covert behavioral attenuat",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.21216"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag",
+  "date": "2026-12-29T19:02:16Z",
+  "summary": "",
+  "votes": 48,
+  "comments": 12,
+  "url": "https://news.ycombinator.com/item?id=51108219"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
+  "date": "2026-12-29T18:35:08Z",
+  "summary": "",
+  "votes": 290,
+  "comments": 121,
+  "url": "https://news.ycombinator.com/item?id=51107845"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+  "date": "2026-12-29T16:35:56Z",
+  "summary": "",
+  "votes": 35,
+  "comments": 0,
+  "url": "https://news.ycombinator.com/item?id=51106096"
  },
  {
   "source": "Hacker News",
   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
   "date": "2026-12-29T15:45:09Z",
   "summary": "",
-  "votes": 108,
-  "comments": 30,
+  "votes": 326,
+  "comments": 87,
   "url": "https://news.ycombinator.com/item?id=51105330"
  },
  {
@@ -1335,44 +1369,26 @@
   "title": "What is \"Glistening Summit\"? Evidence of more fingerprinting inside Claude",
   "date": "2026-12-29T15:18:47Z",
   "summary": "",
-  "votes": 68,
-  "comments": 7,
+  "votes": 159,
+  "comments": 23,
   "url": "https://news.ycombinator.com/item?id=51104907"
- },
- {
-  "source": "Hacker News",
-  "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
-  "date": "2026-12-29T14:28:09Z",
-  "summary": "",
-  "votes": 36,
-  "comments": 36,
-  "url": "https://news.ycombinator.com/item?id=51104172"
  },
  {
   "source": "Hacker News",
   "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
   "date": "2026-12-29T14:26:54Z",
   "summary": "",
-  "votes": 337,
-  "comments": 147,
+  "votes": 763,
+  "comments": 337,
   "url": "https://news.ycombinator.com/item?id=51104148"
- },
- {
-  "source": "Hacker News",
-  "title": "Google says attacker copied Gemini 4 Hydrogen and Carbon code",
-  "date": "2026-12-29T14:16:35Z",
-  "summary": "",
-  "votes": 701,
-  "comments": 395,
-  "url": "https://news.ycombinator.com/item?id=51104011"
  },
  {
   "source": "Hacker News",
   "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
   "date": "2026-12-29T11:37:46Z",
   "summary": "",
-  "votes": 483,
-  "comments": 257,
+  "votes": 634,
+  "comments": 358,
   "url": "https://news.ycombinator.com/item?id=51102198"
  },
  {
@@ -1380,44 +1396,8 @@
   "title": "Anthropic removes Claude feature that silently scanned your devices",
   "date": "2026-12-29T11:12:53Z",
   "summary": "",
-  "votes": 408,
-  "comments": 152,
+  "votes": 578,
+  "comments": 225,
   "url": "https://news.ycombinator.com/item?id=51101985"
- },
- {
-  "source": "Hacker News",
-  "title": "Removing a fraud prevention test from Claude",
-  "date": "2026-12-29T01:18:53Z",
-  "summary": "",
-  "votes": 1005,
-  "comments": 700,
-  "url": "https://news.ycombinator.com/item?id=51097445"
- },
- {
-  "source": "Hacker News",
-  "title": "Check if Claude Desktop's hidden device check ran on your computer",
-  "date": "2026-12-28T20:36:56Z",
-  "summary": "",
-  "votes": 1092,
-  "comments": 369,
-  "url": "https://news.ycombinator.com/item?id=51093851"
- },
- {
-  "source": "Hacker News",
-  "title": "Time to DeClaude",
-  "date": "2026-12-28T20:36:07Z",
-  "summary": "",
-  "votes": 1973,
-  "comments": 489,
-  "url": "https://news.ycombinator.com/item?id=51093837"
- },
- {
-  "source": "Hacker News",
-  "title": "The Mind of a DeepSeek Engineer",
-  "date": "2026-12-28T19:51:59Z",
-  "summary": "",
-  "votes": 825,
-  "comments": 394,
-  "url": "https://news.ycombinator.com/item?id=51093131"
  }
 ]
