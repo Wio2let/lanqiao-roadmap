@@ -7,6 +7,20 @@ async function check(){
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   const base=process.argv[2]||'http://127.0.0.1:8376/'
+  const now=new Date().toISOString()
+  let blocked=false
+  await page.route(/^https:\/\/(blog.google|api.rss2json.com|huggingface.co|raw.githubusercontent.com|hn.algolia.com)\//,route=>{
+   if(blocked)return route.abort()
+   const host=new URL(route.request().url()).hostname
+   if(host==='hn.algolia.com')return route.fulfill({json:{hits:[5,40].map(points=>({
+    title:'AI 测试讨论 '+points,points,num_comments:3,objectID:String(points),created_at:now
+   }))}})
+   if(host==='huggingface.co')return route.fulfill({json:[{paper:{id:'test',title:'AI 测试论文',publishedAt:now,upvotes:9}}]})
+   if(host==='raw.githubusercontent.com')return route.fulfill({json:[{
+    title:'AI 测试编程助手',summary:'用于验证新闻过滤与恢复',source:'IT之家',url:'https://www.ithome.com/test',date:now
+   }]})
+   return route.abort()
+  })
   await page.goto(base+'#news')
   await page.waitForFunction(()=>!fetchingNews)
   const count=await page.locator('#feedList a').count()
@@ -19,15 +33,38 @@ async function check(){
   assert(await page.locator('#feedList a').count()>0)
   await page.click('.glass-search button')
   assert.equal(await page.locator('#feedList a').count(),count)
-  await page.route(/^https:\/\/(blog.google|api.rss2json.com|huggingface.co)\//,route=>route.abort())
+  const tab=name=>page.locator('#newsTabs').getByText(name,{exact:true}).click()
+  await page.locator('[data-star]').first().click()
+  await tab('兴趣订阅')
+  await page.fill('#newsSettings input','测试编程助手')
+  await page.click('#newsSettings form button')
+  assert.equal(await page.locator('#feedList a').count(),1)
+  await tab('热榜')
+  assert.match(await page.locator('#feedList').innerText(),/家媒体/)
+  await page.click('[data-board]:has-text("开发者讨论")')
+  assert.match(await page.locator('#feedList article').first().innerText(),/40 分/)
+  await page.click('[data-board]:has-text("论文投票")')
+  assert.match(await page.locator('#feedList').innerText(),/9 票/)
+  await tab('每日简报')
+  assert.match(await page.locator('#feedList').innerText(),/测试编程助手/)
+  await tab('最新动态')
+  blocked=true
   await page.click('#feedRefresh')
   await page.waitForFunction(()=>!fetchingNews)
   assert.match(await page.locator('#feedStatus').innerText(),/缓存/)
   assert.equal(await page.locator('#feedList a').count(),count)
-  await page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('lq-news-cn-')).forEach(key=>localStorage.removeItem(key)))
+  await page.evaluate(()=>Object.keys(localStorage).filter(key=>key.startsWith('lq-feed-')).forEach(key=>localStorage.removeItem(key)))
   await page.reload()
   await page.waitForFunction(()=>!fetchingNews)
   assert(await page.locator('#feedList a').count()>0,'首次打开且跨站请求失败时也应显示站内资讯')
+  await tab('收藏')
+  assert.equal(await page.locator('#feedList strong').first().innerText(),first)
+  await page.click('[data-star]')
+  assert.equal(await page.locator('#feedList a').count(),0)
+  await tab('兴趣订阅')
+  assert.equal(await page.locator('#newsChoices [aria-pressed=true]').innerText(),'测试编程助手')
+  await page.click('#newsChoices [aria-pressed=true]')
+  await tab('最新动态')
   for(const w of [320,390,940,941,1024,1280]){
    await page.setViewportSize({width:w,height:800})
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(w))
@@ -42,7 +79,7 @@ async function check(){
   await page.check('#petMotion')
   await page.waitForSelector('#companion.walking',{timeout:5000})
   assert.deepEqual(errors,[])
-  console.log('新闻查询、刷新、断网缓存、关闭弹窗后自动恢复走动通过')
+  console.log('新闻查询、三个热榜、简报、收藏、兴趣订阅、刷新、断网缓存和桌宠回归通过')
  }finally{await browser.close()}
 }
 check().catch(e=>{console.error(e);process.exitCode=1})

@@ -19,7 +19,8 @@
 - #achievements 在 pages/achievements.js，pages/growth.css。根据现有通过记录计算 XP、等级、八枚像素徽章和成就分支图（pages/advancements.css）。技能树直接读取 course 的 pre 和 follow。热力图使用本地日期和 state.calendar，旧数据从可用 history 回填。一次提交关联的多个能力标记不重复计活动。旧记录无时间戳的部分只计经验。
 - components/companion.js 管理天气选择与偏好。assets/winter-turtle.webp 为按用户提供的冬装海龟玩偶图制作的正反面伙伴图。设置中可关闭或预览天气，选城市后通过 Open-Meteo 获取天气。城市、特效及宠物偏好与学习存档分开。tests/growth.cjs 检查联动。成就和热力图使用浏览器学习记录，跨设备用报告页的 JSON 导出和导入。
 
-- #news 在 pages/news.js。中文优先，量子位、爱范儿、IT之家通过 RSS2JSON 获取，另有 Google AI 和 Hugging Face。scripts/news.py 用公开 RSS 生成同站 data/news.json 导读，含 36氪，发布时手动刷新。tests/news.cjs 检查读源和缓存。
+- #news 在 pages/news.js 和 pages/news.css。新闻页可见时每五分钟检查中文 RSS2JSON、Google AI、Hugging Face、Hacker News 首页与两个快照。中文话题按近 48 小时报道媒体数排名，论文与社区按各自票数或得分排名。每日简报滚动选取近 24 小时原文摘录。收藏与订阅存在当前浏览器的 lq-news-stars 和 lq-news-interests。运行 node tests/news.cjs 检查各视图和缓存。
+- 在仓库根目录运行 uv run --no-project python scripts/news.py 更新 data/news.json。首次发布 .github/workflows/news.yml 需要有工作流写权限，工作流需要 contents: write，按 UTC 每小时第 17、47 分钟向独立 news-snapshot 分支写入有变化的快照。首次运行后在来源详情验证定时快照状态。发布前、调度失败或无法访问 GitHub 时使用站内快照、实时订阅与本地缓存。
 
 ## 本地验证和发布
 

@@ -1,0 +1,49 @@
+.newsDesk [hidden],.newsDesk #newsNote:empty{display:none!important}
+.newsDesk :is(button,input,select){
+ border:1px solid var(--keyline);border-radius:24px;font:inherit;color:var(--ink);
+ background:var(--fog);box-shadow:var(--glass-shadow);min-height:42px;cursor:pointer
+}
+.newsDesk :is(input,select){padding:8px 14px;box-sizing:border-box}
+.newsDesk input{cursor:text}
+.newsDesk .glass-search input[type=search]{padding-inline:40px 32px}
+.newsDesk .glass-search button{min-height:0;box-shadow:none;border:none;background:transparent}
+.newsDesk button:hover{background:var(--paper)}
+.newsDesk form button{padding:6px 14px}
+.newsDesk .newsHeading .primary{color:white;background:linear-gradient(#419bfa,#0060ce)}
+.newsDesk option{color:var(--ink);background:var(--bg)}
+.newsDesk .newsHeading,.newsDesk .newsTools,.newsDesk .newsChips{
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px
+}
+.newsDesk .newsHeading{justify-content:space-between;margin:18px 0}
+.newsDesk .newsHeading h1{margin:0}
+.newsDesk .study-part{padding:clamp(16px,3vw,36px)}
+.newsDesk .newsChips button{font-size:14px;padding:8px 15px;color:var(--sub);background:var(--ice)}
+.newsDesk #newsTabs button{font-size:16px;font-weight:600}
+.newsDesk .newsChips button[aria-pressed=true]{
+ background:var(--link);color:var(--bg);box-shadow:var(--liquid-shadow)
+}
+.newsDesk .newsTools{margin:20px 0 14px}
+.newsDesk .newsTools :is(.glass-search,input){flex:1;min-width:0;width:100%}
+.newsDesk .newsTools select{width:auto;max-width:100%}
+.newsDesk :is(#newsNote,details,small){color:var(--sub);font-size:14px;line-height:1.8}
+.newsDesk details{margin:14px 0}
+.newsDesk #feedStatus{display:list-item;cursor:pointer;margin:0}
+.newsDesk #feedList article{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line);padding:22px 0}
+.newsDesk #feedList article:last-child{padding-bottom:0}
+.newsDesk #feedList a{min-width:0;flex:1;overflow-wrap:anywhere;border:0;padding:0;text-decoration:none}
+.newsDesk #feedList a small{color:var(--link);font-size:13px}
+.newsDesk #feedList a strong{font-size:clamp(17px,2vw,21px);letter-spacing:.01em}
+.newsDesk #feedList b{font:600 24px/1.2 ui-monospace,monospace;color:var(--link)}
+.newsDesk [data-star]{width:40px;height:40px;padding:0;font:24px/1 system-ui;color:var(--sub)}
+.newsDesk [data-star][aria-pressed=true]{color:var(--link);background:var(--paper)}
+@media(max-width:600px){
+ .newsDesk #newsTabs{display:grid;grid-template-columns:repeat(5,auto);gap:2px}
+ .newsDesk #newsTabs button,.newsDesk .newsChips button{font-size:clamp(12px,3.4vw,14px);padding:6px 3px}
+ .newsDesk .newsChips:not(#newsTabs) button{padding-inline:10px}
+ .newsDesk .newsTools{gap:6px}
+ .newsDesk .newsTools input{font-size:14px}
+ .newsDesk .newsChips,.newsDesk #feedList article{gap:8px}
+ .newsDesk .newsTools select{font-size:14px;padding-inline:8px}
+ .newsDesk #feedList b{font-size:17px}
+ .newsDesk [data-star]{width:32px;height:34px;font-size:21px}
+}
