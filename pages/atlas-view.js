@@ -5,7 +5,7 @@ const latlng=point=>[point.lat,point.lon]
 const toPoint=pos=>({lon:pos.wrap().lng,lat:pos.lat})
 export function createView(el,choose,locate,message,signal){
  const canvas=el('canvas'),street=el('#street'),sky=el('.atSky')
- let map,layer,tiles,wait,transition,visible=false,crossing=false,mouse,theme='真实地球'
+ let map,layer,tiles,wait,transition,visible=false,crossing=false,mouse,theme='真实地球',returnZoom=2.8
  let points=[],route=[],chosen,heat=new Map(),links=[]
  const earth=makeEarth(canvas,choose,locate,enter)
  const control=el('#viewMode')
@@ -31,6 +31,7 @@ export function createView(el,choose,locate,message,signal){
   for(const edge of links)L.polyline(edge.map(latlng),{color:'#0067ac',weight:3,interactive:false}).addTo(layer)
   const bounds=map.getBounds().pad(.06)
   const buckets=new Map()
+  const network=points.length>1&&points.every(p=>p.entry)
   const detail=map.getZoom()>=9
   const dense=points.length>1200
   for(const p of points){
@@ -39,7 +40,8 @@ export function createView(el,choose,locate,message,signal){
    const size=detail?38:48
    const i=Math.floor(pixel.x/size),j=Math.floor(pixel.y/size)
    let key=i+':'+j
-   if(p===chosen)key='active'
+   if(network)key=p.entry.city.geo
+   else if(p===chosen)key='active'
    else {
     nearby: for(let x=i-1;x<=i+1;x++)for(let y=j-1;y<=j+1;y++){
      const candidate=buckets.get(x+':'+y)
@@ -57,7 +59,7 @@ export function createView(el,choose,locate,message,signal){
    buckets.get(key).push(p)
   }
   for(const group of buckets.values()){
-   const first=group[0]
+   const first=group.includes(chosen)?chosen:group[0]
    const count=group.length
    const title=document.createElement('span')
    title.textContent=first.name+(group.length>1?' 等 '+group.length+' 个地点':'')
@@ -66,10 +68,14 @@ export function createView(el,choose,locate,message,signal){
    const marker=L.circleMarker(pos,{radius:group.length>1?16:first===chosen?10:7,
     color:'#fff',weight:2,fillColor:first.id?'#bd6400':first.entry?'#006d5b':'#075ccb',
     fillOpacity:.94,bubblingMouseEvents:false})
-   if(group.length>1)marker.bindTooltip(String(count),{permanent:true,direction:'center',className:'atCount'})
+   if(network){
+    title.textContent=first.entry.city.name+(count>1?' · '+count:'')
+    marker.bindTooltip(title,{permanent:first===chosen||detail,direction:'left',className:'atOffice'})
+   }else if(group.length>1)marker.bindTooltip(String(count),{permanent:true,direction:'center',className:'atCount'})
    else marker.bindTooltip(title)
    marker.on('click',()=>{
-    if(group.length>1&&map.getZoom()<18){
+    if(network)choose(group[(group.indexOf(first)+1)%count])
+    else if(group.length>1&&map.getZoom()<18){
      map.setView(pos,Math.min(18,map.getZoom()+2))
     }else choose(first)
    }).addTo(layer)
@@ -90,15 +96,16 @@ export function createView(el,choose,locate,message,signal){
   street.hidden=false
   canvas.hidden=false
   if(!map){
-   map=L.map(street,{zoomControl:false,worldCopyJump:true,scrollWheelZoom:false,minZoom:2,maxZoom:19,zoomSnap:.25,zoomAnimation:false})
+   map=L.map(street,{zoomControl:false,worldCopyJump:true,scrollWheelZoom:false,minZoom:0,maxZoom:19,zoomSnap:.25,zoomAnimation:false})
    layer=L.layerGroup().addTo(map)
    map.on('click',e=>locate(e.latlng.wrap().lng,e.latlng.lat))
    map.on('moveend',drawMap)
    map.on('zoomend',()=>{
-    if(!crossing&&visible&&map.getZoom()<=2.75)leave(mouse)
+    if(!crossing&&visible&&map.getZoom()<=returnZoom)leave(mouse)
    })
   }
   crossing=true
+  returnZoom=2.8
   setMode(true)
   map.invalidateSize({pan:false})
   const size=map.getSize()
@@ -148,7 +155,7 @@ export function createView(el,choose,locate,message,signal){
   if(!visible)return earth.magnify(factor)
   mouse=anchor||map.getSize().divideBy(2)
   const next=map.getZoom()+Math.log2(factor)*1.6
-  if(next<=2.8)leave(mouse)
+  if(next<=returnZoom)leave(mouse)
   else map.setZoomAround(mouse,Math.min(19,next),{animate:false})
  }
  street.addEventListener('wheel',event=>{
@@ -196,7 +203,18 @@ export function createView(el,choose,locate,message,signal){
    sky.dataset.theme=mode
    if(map&&changed)baseLayer()
   },
+  network(point){
+   if(!visible)enter(point,null,null,true,4)
+   if(!map)return
+   crossing=true
+   map.stop()
+   map.fitBounds(points.map(latlng),{padding:[36,60],maxZoom:9,animate:false})
+   returnZoom=Math.min(2.8,map.getZoom()-.15)
+   crossing=false
+   drawMap()
+  },
   dive(point){
+   returnZoom=2.8
    if(visible)map.setView(latlng(point),point.entry?.qid?16:10)
    else enter(point,null,null,true,point.entry?.qid?16:10)
   },

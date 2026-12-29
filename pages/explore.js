@@ -1,4 +1,4 @@
-import {directory,matchesEntry,site,region} from './catalog.js'
+import {directory,matchesEntry,site,region} from './catalog.js?v=3'
 import {cities} from './places.js'
 
 // 以公布的合作项目为单位，连线表达产业关系，端点使用公开城市。

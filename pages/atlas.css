@@ -128,3 +128,15 @@ body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
 .atlas #atStyle:not([open]){padding:0;background:none;box-shadow:none;border:0}
 .atlas #atStyle summary{margin:0}
 .atlas #atStyle[open] select{color:#fff;background-color:#163560}
+.atOffice.leaflet-tooltip{font:600 13px system-ui;color:var(--ink);border:1px solid var(--keyline);background:var(--open-bg);border-radius:16px;padding:6px 11px;backdrop-filter:var(--frost);box-shadow:var(--glass-shadow)}
+#atCompanies .companySites button[aria-pressed=true]{color:var(--link);font-weight:700;background:var(--fog)}
+#atCompanies .companySites{max-height:210px}
+#atCompanies p{width:100%;margin:3px 0}
+#atCompanies .brandNames{padding:10px 12px;box-sizing:border-box;border-radius:15px;background:var(--ice)}
+#atCard button{margin:3px;font-size:13px;padding:8px 11px}
+.atCompanyActions{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+#atCard .atCompanyActions button{margin:0;display:inline-flex;align-items:center;font-size:12px;padding:6px 10px;min-height:32px}
+#atlasNews .companyNews{background:none;box-shadow:none;border:0;padding:0;margin:0}
+#atlasNews .companyNews a{margin:4px 0 13px;border-bottom:1px solid var(--line);padding-bottom:10px}
+#atlasNews .companyNews a:hover{text-decoration:underline}
+#atlasNews .companyNews+a{color:var(--link)}

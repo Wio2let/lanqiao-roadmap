@@ -45,7 +45,7 @@ function renderPage(){
  if(page==='news')return newsPage()
  if(page==='atlas'){
   main.innerHTML='<p role="status">正在载入星迹地图…</p>'
-  import('./atlas.js?v=2').then(module=>{
+  import('./atlas.js?v=3').then(module=>{
    if(location.hash==='#atlas')return module.openAtlas(main)
   }).catch(error=>{
    console.error(error)

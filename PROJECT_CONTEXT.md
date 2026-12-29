@@ -24,6 +24,9 @@
 
 ## 本地验证和发布
 
+- 企业检索扩展在 pages/companies.js、company-profiles.js、catalog.js。data/companies.json 来自 scripts/companies.py，关联 ROR 2.17 的 parent 关系、别名及维基数据公司条目。子公司、办公室、品牌地点与法律分公司分别标记，未核实独立坐标时共用城市点。改动后运行 node tests/companies.cjs 和 tests/atlas-v2.cjs。catalog.js 的版本参数须在 atlas.js 与 explore.js 同步。
+- scripts/company_news.py 在 news.yml 中随原工作流轮换企业关键词组，每次查询一组，保留标题、时间、媒体及 Google 新闻链接。data/company-news.json 为初始快照，news-snapshot 分支用于更新。企业详情合并站内资讯并按名称或产品过滤。
+
 - 星迹 V2.2 由 pages/atlas-view.js 连接正射地球与 Leaflet，缩放保持指针锚点，双击进入二维，缩小返回。pages/catalog.js、explore.js 管理名录和专题。云层为 three.js 示例 earth_clouds_1024.png 的动画示意，行政边界来自 Natural Earth 110m。运行 node tests/atlas-v2.cjs 与 node tests/atlas.cjs 做位置、交互和旧备份回归。修改模块时同步更新引入它的版本参数。
 - 名录快照由 uv run --no-project python scripts/atlas.py 原始文件目录 生成，输入来源见脚本。ROR 2.17、深交所、GeoNames、Wikidata 的标识用于追溯。公司与高校按来源记录统计，独立坐标仅展示通过城市距离校验的总部候选，行业按名称匹配。热力图使用站内可见标题样本，时间轴排除未知年份。足迹仍使用原 IndexedDB，记录可选 album、travel、visit、track 字段，ZIP 支持合并旧存档。
 

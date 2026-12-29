@@ -1,8 +1,9 @@
-import {createView} from './atlas-view.js?v=2'
+import {createView} from './atlas-view.js?v=3'
+import {companyNews,connections} from './companies.js'
 import {cities,findPlaces,landmarkFor} from './places.js'
 import {journal,photograph,backup,restore} from './journal.js?v=2'
-import {directory,loadCatalog,searchDirectory,site,topics,renderDirectory} from './catalog.js'
-import {chains,showChain,heatmap,places,townLabel,readTrack} from './explore.js'
+import {directory,loadCatalog,searchDirectory,site,topics,renderDirectory} from './catalog.js?v=3'
+import {chains,showChain,heatmap,places,townLabel,readTrack} from './explore.js?v=3'
 
 function nearest(lon,lat){
  const distance=city=>Math.hypot((city.lon-lon)*Math.cos(lat*Math.PI/180),city.lat-lat)
@@ -18,7 +19,7 @@ const coords=p=>p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'°'
 const currentYear=new Date().getFullYear()
 
 export async function openAtlas(root){
- for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=2']){
+ for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=3']){
   if(document.querySelector('link[href="'+file+'"]'))continue
   const link=document.createElement('link')
   link.rel='stylesheet'
@@ -123,12 +124,17 @@ export async function openAtlas(root){
   el('#atResults').replaceChildren()
   searchIndex++
   render()
-  if(point.entry)view.dive(point)
+  if(point.entry&&!personal&&!point.entry.parent&&connections(point.entry).length>1)view.network(point)
+  else if(point.entry)view.dive(point)
   else view.focus(point)
-  if(point.entry)el('aside').scrollTop=0
+  if(point.entry){
+   const panel=el('aside')
+   panel.scrollTop=el('#atCard').getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-12
+  }
  }
  function drawMarkers(){
-  const points=personal?[...journeys]:[...shown,...sites]
+  const companySites=!personal&&selected.entry?connections(selected.entry):[]
+  const points=personal?[...journeys]:companySites.length>1?companySites.map(site):[...shown,...sites]
   if(!points.includes(selected)&&selected.name!=='暂无匹配'&&(!personal||selected.id||selected.name==='选定位置')){
    const same=points.findIndex(p=>p.entry&&p.entry===selected.entry)
    if(same>=0)points[same]=selected
@@ -201,6 +207,7 @@ export async function openAtlas(root){
    return
   }
   const items=mergedNews()
+  if(selected.entry)return companyNews(box,selected.entry,items)
   const grouped=[]
   for(const city of [selected,...cities.filter(c=>c!==selected)]){
    if(grouped.length>=6)break
@@ -234,7 +241,7 @@ export async function openAtlas(root){
   URL.revokeObjectURL(objectUrl)
   box.innerHTML='<div class="atCover"><img hidden alt=""><a hidden target="_blank" rel="noopener noreferrer"></a></div>'+
    '<h2>'+escapeText(item.name)+'</h2><small>'+escapeText(item.date||townLabel(item))+' · '+coords(item)+'</small>'+
-   '<p>'+escapeText(item.notes||item.org?.replaceAll('|',' · ')||'')+'</p>'+
+   '<p>'+escapeText(item.entry?'':item.notes||item.org?.replaceAll('|',' · ')||'')+'</p>'+
    (item.id?'<button id="atEdit">编辑足迹</button> <button id="atDelete">删除</button>':'<button id="atVisit">我来过这里</button>')
   if(item.name==='暂无匹配'){
    box.textContent='当前条件下没有匹配地点。'
@@ -252,7 +259,29 @@ export async function openAtlas(root){
    }
   }else el('#atVisit').onclick=()=>edit(item)
   renderDirectory(el('#atCompanies'),personal?{}:item,filters,year,choose,toggleWish,wishes.has(item.entry?.key))
-  if(item.entry||item.track?.length)return box.querySelector('.atCover').remove()
+  if(item.entry){
+   const cover=box.querySelector('.atCover')
+   cover.remove()
+   const zoom=document.createElement('button')
+   zoom.textContent=item.entry.qid?'定位总部':'放大地点'
+   zoom.onclick=()=>view.dive(item)
+   const actions=document.createElement('div')
+   actions.className='atCompanyActions'
+   actions.append(el('#atVisit'),zoom)
+   box.append(actions)
+   if(connections(item.entry).length>1){
+    const all=document.createElement('button')
+    all.textContent='全部地点'
+    all.onclick=()=>view.network(item)
+    actions.append(all)
+   }
+   const news=document.createElement('button')
+   news.textContent='相关新闻 ↓'
+   news.onclick=()=>el('#atlasNews').scrollIntoView({block:'nearest',behavior:quietGlass()?'instant':'smooth'})
+   actions.append(news)
+   return
+  }
+  if(item.track?.length)return box.querySelector('.atCover').remove()
   const img=box.querySelector('img')
   img.onload=()=>{img.hidden=false}
   if(item.photo){
@@ -432,12 +461,16 @@ export async function openAtlas(root){
    const found=local.length?local:await findPlaces(term)
    if(!alive()||index!==searchIndex)return
    results.replaceChildren()
-   if(found.length===1)return choose(found[0])
+   function openResult(place){
+    if(place.entry)personal=false
+    choose(place)
+   }
+   if(found.length===1)return openResult(found[0])
    if(!found.length)results.textContent='未找到，请换个名称或在地图上点选。'
    for(const place of found){
     const button=document.createElement('button')
     button.textContent=townLabel(place)
-    button.onclick=()=>choose(place)
+    button.onclick=()=>openResult(place)
     results.append(button)
    }
   }catch{if(index===searchIndex)results.textContent='在线检索暂不可用，可直接点选地图。'}

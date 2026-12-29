@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/news.yml'
       - 'scripts/news.py'
+      - 'scripts/company_news.py'
   schedule:
     - cron: '17,47 * * * *'
 permissions:
@@ -23,12 +24,16 @@ jobs:
           if git ls-remote --exit-code origin refs/heads/news-snapshot; then
             git fetch --depth=1 origin news-snapshot
             git switch -c news-snapshot FETCH_HEAD --discard-changes
-            git restore --source="$GITHUB_SHA" scripts/news.py
+            git restore --source="$GITHUB_SHA" scripts/news.py scripts/company_news.py
+            if [ ! -f data/company-news.json ]; then
+              git restore --source="$GITHUB_SHA" data/company-news.json
+            fi
           else
             git switch -c news-snapshot
           fi
           python3 scripts/news.py
-          git add data/news.json
+          python3 scripts/company_news.py
+          git add data/news.json data/company-news.json
           if git diff --cached --quiet; then
             git push origin HEAD:news-snapshot
             exit 0

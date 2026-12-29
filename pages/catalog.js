@@ -1,6 +1,9 @@
 import {cities} from './places.js'
 
+import {attachCompanies,companyDetails,locationLabel,normalize} from './companies.js'
+
 export const topics={
+ '游戏与互动娱乐':/游戏|互娱|Games\b|Gaming\b|Nintendo|Ubisoft|Blizzard/i,
  '人工智能':/人工智能|机器学习|智谱|深度学习|OpenAI|DeepMind|Anthropic|DeepSeek|\bAI\b|Artificial Intelligence/i,
  '半导体':/半导体|集成电路|微电子|芯片|晶圆|Semiconductor|Microelectronics|Nvidia|TSMC|Intel Corporation|ASML/i,
  '机器人':/机器人|Robotics|无人机|大疆|DJI\b/i,
@@ -30,11 +33,13 @@ export function region(city){
 }
 export const directory=[...cities]
 let loading
+async function readDirectory(file){
+ const response=await fetch('data/'+file+'.json?v=2')
+ if(!response.ok)throw Error('目录下载失败')
+ return response.json()
+}
 export function loadCatalog(){
- if(!loading)loading=fetch('data/atlas.json?v=2').then(response=>{
-  if(!response.ok)throw Error('目录下载失败')
-  return response.json()
- }).then(data=>{
+ if(!loading)loading=Promise.all([readDirectory('atlas'),readDirectory('companies').catch(()=>({}))]).then(([data,extraData])=>{
   const provinces=new Map()
   const english='Beijing Shanghai Tianjin Chongqing Hebei Shanxi Liaoning Jilin Heilongjiang Jiangsu Zhejiang Anhui Fujian Jiangxi Shandong Henan Hubei Hunan Guangdong Hainan Sichuan Guizhou Yunnan Shaanxi Gansu Qinghai Guangxi Tibet Ningxia Xinjiang'.split(' ')
   const chinese='北京 上海 天津 重庆 河北 山西 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 海南 四川 贵州 云南 陕西 甘肃 青海 广西 西藏 宁夏 新疆'.split(' ')
@@ -61,33 +66,41 @@ export function loadCatalog(){
    sorted.push(place)
   }
   directory.splice(0,directory.length,...cities,...sorted.filter(c=>!mapped.has(c)))
+  attachCompanies(directory,extraData)
  }).catch(error=>{loading=null;throw error})
  return loading
 }
 export function site(entry){
- return {name:entry.name,english:entry.city.name+' · '+(entry.qid?'总部坐标':'城市级位置'),
+ const brand=entry.profile?.brand
+ const name=brand&&!entry.name.includes(brand)?brand+' · '+entry.name:entry.name
+ return {name,english:entry.city.name+' · '+locationLabel(entry)+(entry.qid?'':' · 城市级位置'),
   lon:entry.lon??entry.city.lon,lat:entry.lat??entry.city.lat,entry,org:entry.name.split(' (')[0]}
 }
 export function searchDirectory(term){
  const lower=term.toLowerCase()
  const matches=directory.filter(c=>[c.name,c.english].some(s=>s.toLowerCase()===lower))
  if(matches.length)return matches
- const keyword=Object.hasOwn(aliases,term)?aliases[term]:lower
- const names=[],companies=[],leaders=[]
+ const keyword=normalize(term)
+ if(!keyword)return []
+ const translated=Object.hasOwn(aliases,term)?normalize(aliases[term]):keyword
+ const names=[],companies=[],leaders=[],exact=[]
  for(const city of directory){
   if(city.name.toLowerCase().includes(lower)||city.english.toLowerCase().includes(lower))names.push(city)
   for(const entry of city.entries||[]){
-   if(!entry.search.includes(keyword)&&!entry.search.includes(lower))continue
-   if(entry.search.startsWith(keyword+' ')||entry.name===term)leaders.push(site(entry))
-   else if(companies.length<60)companies.push(site(entry))
+   if(!entry.search.includes(keyword)&&!entry.search.includes(translated))continue
+   if(entry.profile&&[entry.name,entry.profile.brand,...entry.profile.names].some(s=>normalize(s)===keyword))exact.push(site(entry))
+   else if(entry.search.startsWith(keyword)||entry.search.startsWith(translated)||entry.role)leaders.push(site(entry))
+   else if(companies.length<80)companies.push(site(entry))
   }
  }
- return [...leaders,...names,...companies].slice(0,80)
+ if(exact.length===1&&exact[0].entry.role)return exact
+ return [...exact,...leaders,...names,...companies].slice(0,80)
 }
 export function matchesEntry(entry,filters,year){
  return (!year||(entry.year&&entry.year<=year))&&(!filters.size||entry.tags.some(t=>filters.has(t)))
 }
 export function source(entry){
+ if(entry.url)return entry.url
  if(entry.key.startsWith('sz'))return 'https://www.szse.cn/market/product/stock/list/index.html?code='+entry.key.slice(2)
  return 'https://ror.org/'+entry.key.replace('edu:','')
 }
@@ -98,8 +111,8 @@ export function renderDirectory(container,point,filters,year,focus,pin,marked){
  const entries=(city.entries||[]).filter(e=>matchesEntry(e,filters,year))
  if(item){
   const info=document.createElement('p')
-  info.textContent=[item.other,item.tags.join(' / '),item.year?item.year+' 年成立':'成立年份未收录',
-   item.key.startsWith('sz')?'深交所 '+item.key.slice(2):'ROR '+item.key.replace('edu:','')].filter(Boolean).join(' · ')
+  const origin=item.origin||(item.key.startsWith('sz')?'深交所 '+item.key.slice(2):'ROR '+item.key.replace('edu:',''))
+  info.textContent=[item.other,item.tags.join(' / '),item.year?item.year+' 年成立':'',origin].filter(Boolean).join(' · ')
   container.append(info)
   function link(title,url){
    const a=document.createElement('a')
@@ -119,6 +132,7 @@ export function renderDirectory(container,point,filters,year,focus,pin,marked){
   parent.textContent='返回 '+city.name
   parent.onclick=()=>focus(city)
   container.append(button,parent)
+  companyDetails(container,item,e=>focus(site(e)))
   return
  }
  if(!city.entries)return
@@ -130,7 +144,7 @@ export function renderDirectory(container,point,filters,year,focus,pin,marked){
  const list=document.createElement('div')
  list.className='orgList'
  function update(){
-  const matches=entries.filter(e=>e.search.includes(input.value.trim().toLowerCase()))
+  const matches=entries.filter(e=>e.search.includes(normalize(input.value.trim())))
   list.replaceChildren()
   let count=0
   const more=document.createElement('button')
@@ -140,7 +154,7 @@ export function renderDirectory(container,point,filters,year,focus,pin,marked){
     const button=document.createElement('button')
     button.textContent=entry.name
     const hint=document.createElement('small')
-    hint.textContent=entry.qid?'总部坐标':entry.key.startsWith('sz')?'登记城市':'所在城市'
+    hint.textContent=locationLabel(entry)
     button.append(hint)
     button.onclick=()=>focus(site(entry))
     list.append(button)
