@@ -141,6 +141,13 @@
  },
  {
   "source": "爱范儿",
+  "title": "当 AI 成为密码学「破壁人」，手机安全的底牌是什么？",
+  "url": "https://www.ifanr.com/1704864",
+  "date": "2026-12-29T04:00:51+00:00",
+  "summary": "全球密码体系加速迁移，移动终端该如何应对？"
+ },
+ {
+  "source": "爱范儿",
   "title": "建议连夜卸载 Claude，这才叫 AI 安全",
   "url": "https://www.ifanr.com/1705064",
   "date": "2026-12-29T02:07:36+00:00",
@@ -523,5 +530,359 @@
   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
   "date": "2026-12-16T00:00:00+00:00",
   "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innov…"
+ },
+ {
+  "source": "Google AI",
+  "title": "6 ways to stick to your 2027 resolutions with Search",
+  "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+  "date": "2026-12-28T16:00:00+00:00",
+  "summary": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027."
+ },
+ {
+  "source": "Google AI",
+  "title": "70 of our most helpful tips and prompts of 2026",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+  "date": "2026-12-21T16:00:00+00:00",
+  "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more."
+ },
+ {
+  "source": "Google AI",
+  "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+  "date": "2026-12-18T16:00:00+00:00",
+  "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems."
+ },
+ {
+  "source": "Google AI",
+  "title": "Introducing EmbeddingGemma for Biomedicine",
+  "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+  "date": "2026-12-17T17:00:00+00:00",
+  "summary": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine."
+ },
+ {
+  "source": "Google AI",
+  "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+  "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+  "date": "2026-12-17T17:00:00+00:00",
+  "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today."
+ },
+ {
+  "source": "Google AI",
+  "title": "What artists taught us about creative tools in 2026",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+  "date": "2026-12-17T14:00:00+00:00",
+  "summary": "Filmmakers, musicians, designers, and curators showed us what they need from creative tools. Here are 4 takeaways from 2026."
+ },
+ {
+  "source": "Google AI",
+  "title": "Advancing frontier cyber defense with Gemini Titanium",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "date": "2026-12-16T16:00:00+00:00",
+  "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense."
+ },
+ {
+  "source": "Google AI",
+  "title": "A more helpful creative agent in Google Flow",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+  "date": "2026-12-15T18:00:00+00:00",
+  "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace."
+ },
+ {
+  "source": "Google AI",
+  "title": "How Gemini 4 is helping scientists accelerate their research",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+  "date": "2026-12-15T17:30:00+00:00",
+  "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation."
+ },
+ {
+  "source": "Google AI",
+  "title": "How scientists really use AI, according to new data",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+  "date": "2026-12-15T15:00:00+00:00",
+  "summary": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions."
+ },
+ {
+  "source": "Google AI",
+  "title": "3 things we learned from 60 million AI interactions",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+  "date": "2026-12-15T14:00:00+00:00",
+  "summary": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows."
+ },
+ {
+  "source": "Google AI",
+  "title": "New updates to SynthID Detector",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+  "date": "2026-12-10T17:00:00+00:00",
+  "summary": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new."
+ },
+ {
+  "source": "Google AI",
+  "title": "Playground is expanding to more countries and languages around the world.",
+  "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+  "date": "2026-12-10T17:00:00+00:00",
+  "summary": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new."
+ },
+ {
+  "source": "Google AI",
+  "title": "Search Live adds new visual responses for your voice conversations.",
+  "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+  "date": "2026-12-10T17:00:00+00:00",
+  "summary": "Google Search Live now delivers visual responses to support voice conversations. Get the details."
+ },
+ {
+  "source": "Google AI",
+  "title": "Our work with the Farm Bureau to support U.S. farmers",
+  "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+  "date": "2026-12-10T16:00:00+00:00",
+  "summary": "We’re working with the American Farm Bureau Federation to back rural startups, offer no-cost training, and hear directly from farmers."
+ },
+ {
+  "source": "Google AI",
+  "title": "Try your Google AI Ultra plan in eligible coding agents",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+  "date": "2026-12-09T22:30:00+00:00",
+  "summary": "Use your Google AI Ultra plan with Gemini 4 in Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode, and Pi."
+ },
+ {
+  "source": "Google AI",
+  "title": "We’re co-designing an AI research assistant for policymakers.",
+  "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+  "date": "2026-12-09T17:00:00+00:00",
+  "summary": "Google is co-designing Policy Compass, an AI assistant to help policymakers test draft policies in South Africa. Get the details."
+ },
+ {
+  "source": "Google AI",
+  "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+  "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+  "date": "2026-12-08T17:00:00+00:00",
+  "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details."
+ },
+ {
+  "source": "Google AI",
+  "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+  "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+  "date": "2026-12-08T17:00:00+00:00",
+  "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new."
+ },
+ {
+  "source": "Google AI",
+  "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+  "date": "2026-12-07T18:00:00+00:00",
+  "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open."
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Code2World2Action: Code-Guided World Action Models",
+  "date": "2026-12-25T00:00:00.000Z",
+  "summary": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, th",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.42338"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+  "date": "2026-12-25T00:00:00.000Z",
+  "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-du",
+  "votes": 4,
+  "url": "https://huggingface.co/papers/2612.41890"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+  "date": "2026-12-25T00:00:00.000Z",
+  "summary": "World generation requires high-quality novel views as well as persistent 3D reconstructions that preserve scene structure and texture detail at novel viewpoints",
+  "votes": 5,
+  "url": "https://huggingface.co/papers/2612.42213"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviato",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.40160"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, ",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.40950"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generat",
+  "votes": 3,
+  "url": "https://huggingface.co/papers/2612.40707"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Motion World Models for Robot Control",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and rel",
+  "votes": 3,
+  "url": "https://huggingface.co/papers/2612.41448"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We presen",
+  "votes": 3,
+  "url": "https://huggingface.co/papers/2612.40750"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducin",
+  "votes": 15,
+  "url": "https://huggingface.co/papers/2612.41334"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ",
+  "votes": 2,
+  "url": "https://huggingface.co/papers/2612.40423"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction",
+  "votes": 2,
+  "url": "https://huggingface.co/papers/2612.40471"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Ye",
+  "votes": 87,
+  "url": "https://huggingface.co/papers/2612.41456"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Unsupervised Joint Segmentation and Decipherment of Substitution Ciphers",
+  "date": "2026-12-23T00:00:00.000Z",
+  "summary": "Historical archives preserve thousands of diplomatic and personal letters written in substitution ciphers, and many remain unread. Automated decipherment is har",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.38874"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+  "date": "2026-12-23T00:00:00.000Z",
+  "summary": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions ",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.38166"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+  "date": "2026-12-23T00:00:00.000Z",
+  "summary": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vis",
+  "votes": 30,
+  "url": "https://huggingface.co/papers/2612.37610"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+  "date": "2026-12-22T00:00:00.000Z",
+  "summary": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and ",
+  "votes": 13,
+  "url": "https://huggingface.co/papers/2612.37545"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+  "date": "2026-12-22T00:00:00.000Z",
+  "summary": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Comme",
+  "votes": 7,
+  "url": "https://huggingface.co/papers/2612.37753"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+  "date": "2026-12-21T00:00:00.000Z",
+  "summary": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificin",
+  "votes": 14,
+  "url": "https://huggingface.co/papers/2612.27098"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+  "date": "2026-12-19T00:00:00.000Z",
+  "summary": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that peopl",
+  "votes": 8,
+  "url": "https://huggingface.co/papers/2612.32646"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+  "date": "2026-12-16T16:47:52.000Z",
+  "summary": "Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-",
+  "votes": 6,
+  "url": "https://huggingface.co/papers/2612.27322"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Removing a fraud prevention test from Claude",
+  "date": "2026-12-29T01:18:53Z",
+  "summary": "",
+  "votes": 127,
+  "comments": 111,
+  "url": "https://news.ycombinator.com/item?id=51097445"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Fraude – Anthropic Wall of Shame",
+  "date": "2026-12-28T20:39:57Z",
+  "summary": "",
+  "votes": 452,
+  "comments": 93,
+  "url": "https://news.ycombinator.com/item?id=51093899"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Check if Claude Desktop's hidden device check ran on your computer",
+  "date": "2026-12-28T20:36:56Z",
+  "summary": "",
+  "votes": 773,
+  "comments": 271,
+  "url": "https://news.ycombinator.com/item?id=51093851"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Time to DeClaude",
+  "date": "2026-12-28T20:36:07Z",
+  "summary": "",
+  "votes": 1385,
+  "comments": 305,
+  "url": "https://news.ycombinator.com/item?id=51093837"
+ },
+ {
+  "source": "Hacker News",
+  "title": "The Mind of a DeepSeek Engineer",
+  "date": "2026-12-28T19:51:59Z",
+  "summary": "",
+  "votes": 353,
+  "comments": 196,
+  "url": "https://news.ycombinator.com/item?id=51093131"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Anthropic is stealing researchers' work and banning their accounts?",
+  "date": "2026-12-28T12:36:17Z",
+  "summary": "",
+  "votes": 1893,
+  "comments": 552,
+  "url": "https://news.ycombinator.com/item?id=51086611"
  }
 ]
