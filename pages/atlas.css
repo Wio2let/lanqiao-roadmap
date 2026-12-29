@@ -1,0 +1,79 @@
+body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
+.atlas{margin:16px 0;color:var(--ink);--soft:color-mix(in srgb,var(--paper) 77%,transparent)}
+.atlas [hidden]{display:none!important}
+.atlas .atTop,.atBottom,.atSearch,.atPair,.atTray,.atBar,.atZoom{display:flex;align-items:center;gap:10px}
+.atlas .atTop{justify-content:space-between;margin:0 0 16px;flex-wrap:wrap}
+.atlas h1,.atlas h2,.atlas h3{margin:0;letter-spacing:.01em;overflow-wrap:anywhere}
+.atlas h1{font-size:clamp(26px,3vw,38px)}
+.atlas h2{font-size:23px;margin:10px 0 3px}
+.atlas h3{font-size:17px;margin:14px 0 4px}
+.atlas small,.atlas p{color:var(--sub);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.atlas p{white-space:pre-line;margin:8px 0}
+.atlas button,.atlas input,.atlas textarea,.atTray{
+ background:var(--soft);color:var(--ink);border:1px solid var(--keyline);border-radius:23px;
+ font:inherit;font-size:14px;box-shadow:var(--glass-shadow);padding:10px 15px;min-height:40px
+}
+.atlas button{cursor:pointer;font-weight:600;white-space:nowrap}
+.atlas button:hover{background:var(--paper)}
+.atlas button:disabled{opacity:.55}
+.atlas .primary{background:linear-gradient(#348dfd,#0662ca);color:white;box-shadow:var(--liquid-shadow)}
+.atlas .primary:hover{background:#075ac6}
+.atTray{padding:4px;gap:0;background:var(--ice);backdrop-filter:var(--frost);border-radius:30px}
+.atTray button{box-shadow:none;background:transparent;border-color:transparent}
+.atTray button[aria-pressed=true]{box-shadow:var(--liquid-shadow);color:var(--link);background:var(--paper)}
+.atStage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,29%);gap:14px;height:clamp(540px,calc(100dvh - 240px),950px)}
+.atSky,.atlas aside,.atBottom,.atlas .atEditor{
+ border-radius:30px;border:1px solid var(--keyline);background:var(--panel);
+ box-shadow:var(--glass-shadow);backdrop-filter:var(--frost);isolation:isolate
+}
+.atSky{overflow:hidden;position:relative;background:#050c1d;min-height:0}
+.atSky canvas,#street{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.atSky canvas{cursor:grab;touch-action:none}
+.atSky canvas:active{cursor:grabbing}
+.atBar,.atZoom,#atClock{position:absolute;z-index:1}
+.atBar{top:16px;left:16px;gap:6px}
+.atZoom{right:16px;bottom:28px;flex-direction:column;gap:6px}
+.atSky button{background:#bce6ff1c;color:white;border-color:#e4f3ff54;backdrop-filter:blur(18px);box-shadow:inset 0 1px 2px #ffffff40,0 4px 16px #0003}
+.atSky button:hover,.atSky:has(canvas[hidden]) button{background:#122848bf}
+.atZoom button{width:42px;height:42px;font-size:20px;padding:0}
+#atClock{bottom:18px;left:20px;font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#bad9ff;text-shadow:0 1px 3px black;pointer-events:none}
+.atlas aside{padding:17px;overflow:auto;scrollbar-width:thin}
+.atSearch input,.atPair label{min-width:0;flex:1}
+.atSearch{margin-bottom:14px}
+#atIndustry{width:100%;padding:10px 34px 10px 15px;margin-bottom:12px;cursor:pointer;font-size:14px}
+.atCover{display:grid;place-items:center;color:white;font-size:14px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(0deg,#00214e66,#4b8af511),url(../assets/earth-night.jpg) center/cover;aspect-ratio:2}
+.atCover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.atCover a{position:absolute;bottom:7px;left:8px;border-radius:13px;padding:4px 9px;color:white;background:#03132ca6;font-size:11px;backdrop-filter:blur(12px)}
+#atCard{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#atCard p{max-height:120px;overflow:auto}
+#atResults,#atlasNews{display:grid;gap:8px}
+#atResults:not(:empty){margin-bottom:16px;max-height:240px;overflow:auto}
+#atResults button,#atlasNews button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+#atlasNews div{padding:10px 0;border-bottom:1px solid var(--line)}
+#atlasNews div button{font-size:12px;padding:4px 9px;min-height:27px;color:var(--link);margin-right:8px}
+#atlasNews a{display:block;margin-top:7px;font-size:14px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.atBottom{flex-wrap:wrap;margin-top:14px;padding:10px 17px;font-size:14px}
+#atStats{margin-right:auto}
+.atCredits{display:block;padding:12px}
+#atToast{position:fixed;z-index:1000;left:50%;bottom:12%;transform:translateX(-50%);border-radius:26px;padding:14px 22px;background:var(--open-bg);backdrop-filter:var(--frost);box-shadow:var(--glass-shadow)}
+.atlas dialog.atEditor{position:fixed;inset:0;margin:auto;padding:22px;width:min(480px,94vw);height:fit-content;max-height:90dvh;color:var(--ink);overflow:auto;background:var(--open-bg)}
+.atEditor form{display:grid;gap:10px}
+.atEditor label{display:grid;gap:4px;font-size:14px}
+.atEditor input,.atEditor textarea{width:100%;min-width:0;border-radius:15px;box-sizing:border-box}
+.atEditor img{width:100%;height:120px;border-radius:18px;object-fit:contain}
+.atEditor input::file-selector-button{border:0;border-radius:18px;background:var(--paper);color:var(--link);padding:7px 12px;cursor:pointer}
+@media(max-width:850px){
+ .atStage{height:auto;grid-template-columns:100%}
+ .atSky{height:clamp(390px,103vw,620px)}
+ .atlas aside{max-height:none}
+ .atlas .atTop{gap:8px}
+ .atTray{order:3;width:100%}
+ .atTray button{flex:1}
+ .atBottom{justify-content:center}
+ #atStats{width:100%;text-align:center;font-size:13px}
+ .atZoom{right:9px;bottom:26px}
+ .atZoom button{height:36px;min-height:36px;width:36px}
+ .atBar{top:10px;left:10px}
+ .atBar button{font-size:12px;padding:8px 12px;min-height:34px}
+ #atClock{left:14px;font-size:11px}
+}

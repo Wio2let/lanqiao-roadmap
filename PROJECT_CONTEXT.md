@@ -24,6 +24,9 @@
 
 ## 本地验证和发布
 
+- 星迹地图 #atlas 由 pages/router.js 按需载入 pages/atlas.js。earth.js 使用正射投影与昼夜混合，纹理来自 three-globe 2.45.0 的 example/img/earth-blue-marble.jpg 和 earth-night.jpg。places.js 管理城市、行业、Open-Meteo 检索及维基图片。journal.js 在浏览器 IndexedDB 的 lq-atlas 中存放足迹和本地照片，ZIP 合并导入按 ID 去重。runtime/atlas 内附 Leaflet 1.9.4、exifr 7.1.3、fflate 0.8.2 及对应许可。测试用 node tests/atlas.cjs。
+- components/picker.js 与 pages/controls.css 为单选框提供顶层玻璃菜单。AI 人物动态经 FxEmbed 和 Bluesky 提取，Tibo 的备用来源为 SitaScy/codex-reset-signal-monitor 公开快照。社交来源会延迟或缺失，靠原帖链接、账号校验和缓存回退。新闻工作流也在 main 的脚本或工作流变动时触发。
+
 宠物动作在 components/turtle.js 和 pages/turtle.css。assets/turtle-steps.webp 是基于用户玩偶图的 4×4 动作帧，逐帧按位移和时间播放，默认显示和走动，右键或设置面板切换固定位置。pages/frost.css 与 components/glass.js 控制降低透明度的滑块。视口四边自由走动，走动独立于网页减弱动效设置，全程不透明，支持二维拖动、眨眼、挥手、随机鼓励气泡。编程或填空评测通过时按 lq-progress 的 key 与 pass 在结果区显示庆祝。tests/turtle.cjs 检查动作、边界、庆祝和减少动效。
 
 1. 先 git status -sb。运行 uv run --no-project python -m http.server 8376 --bind 127.0.0.1 预览。

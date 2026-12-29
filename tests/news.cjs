@@ -9,7 +9,7 @@ async function check(){
   const base=process.argv[2]||'http://127.0.0.1:8376/'
   const now=new Date().toISOString()
   let blocked=false
-  await page.route(/^https:\/\/(blog.google|api.rss2json.com|huggingface.co|raw.githubusercontent.com|hn.algolia.com)\//,route=>{
+  await page.route(/^https:\/\/(blog.google|api.rss2json.com|huggingface.co|raw.githubusercontent.com|hn.algolia.com|api.fxtwitter.com|public.api.bsky.app)\//,route=>{
    if(blocked)return route.abort()
    const host=new URL(route.request().url()).hostname
    if(host==='hn.algolia.com')return route.fulfill({json:{hits:[5,40].map(points=>({

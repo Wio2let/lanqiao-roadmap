@@ -1,0 +1,86 @@
+/* 同一套边缘高光和弹性反馈覆盖全站单选菜单，包括展开后的顶层弹窗。 */
+body select:not([multiple]):not([size]){
+ appearance:none;cursor:pointer;color:var(--ink);border:1px solid var(--keyline);
+ border-radius:23px;background-color:var(--fog);box-shadow:var(--glass-shadow);
+ background-image:linear-gradient(45deg,transparent 49%,currentColor 51%),
+  linear-gradient(135deg,currentColor 49%,transparent 51%);
+ background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;
+ background-size:5px 5px;background-repeat:no-repeat;padding-right:34px
+}
+@supports (appearance:base-select){
+ body select:not([multiple]),body select::picker(select){appearance:base-select}
+ body select:not([multiple]){
+  display:inline-flex;align-items:center;justify-content:space-between;gap:.55em;
+  white-space:nowrap;border-radius:24px;border:1px solid var(--keyline);
+  color:var(--ink);background:var(--fog);box-shadow:var(--glass-shadow);
+  transition:box-shadow .24s,scale .32s var(--spring)
+ }
+ body select:open{scale:1.025;box-shadow:var(--liquid-shadow)}
+ body select::picker(select){
+  min-width:min(184px,85vw);max-width:94vw;margin-block:7px;padding:6px;
+  background:color-mix(in srgb,var(--open-bg) 85%,transparent);
+  color:var(--ink);border:1px solid var(--keyline);border-radius:23px;
+  backdrop-filter:blur(30px) saturate(165%);box-shadow:var(--liquid-shadow);
+  animation:glassPour .32s var(--spring)
+ }
+ body select::picker-icon{display:none}
+ body select option,.newsDesk select option{
+  display:flex;gap:9px;align-items:center;padding:10px 15px;min-height:42px;
+  background:transparent;color:var(--ink);border-radius:17px;cursor:pointer;
+  transition:background .18s,box-shadow .18s
+ }
+ body select option:is(:checked,:hover,:focus-visible){
+  color:var(--link);background:var(--paper);box-shadow:var(--rim)
+ }
+ body select option::checkmark{color:var(--blue);font-weight:bold}
+}
+@keyframes glassPour{from{opacity:0;transform:translateY(-10px) scale(.85,.65);border-radius:34px}to{opacity:1;transform:none}}
+:is(.newsDesk,.atlas) button{transition:scale .3s var(--spring),background .2s,box-shadow .25s}
+:is(.newsDesk,.atlas) button:active{scale:.95}
+:is(.newsDesk,.atlas) :is(input,textarea,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.newsDesk :is(#newsTabs,#newsBoards){
+ background:var(--ice);border-radius:28px;box-shadow:var(--rim);padding:5px;
+ flex-wrap:nowrap;gap:2px;overflow:auto;scrollbar-width:none
+}
+.newsDesk :is(#newsTabs,#newsBoards) button{
+ flex:1 0 auto;background:transparent;box-shadow:none;border:none;white-space:nowrap
+}
+.newsDesk :is(#newsTabs,#newsBoards) button[aria-pressed=true]{
+ background:var(--paper);box-shadow:var(--liquid-shadow);color:var(--link)
+}
+.newsDesk #newsTabs button{font-size:clamp(13px,1.5vw,16px)}
+.newsDesk .newsTools select{padding-inline:14px}
+.newsDesk .newsTools [hidden],body select[hidden]{display:none!important}
+.newsDesk details[open]{background:var(--fog);box-shadow:var(--rim)}
+.newsDesk #newsSources{display:block;padding-top:10px}
+@media(max-width:700px){
+ .newsDesk #newsTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px}
+ .newsDesk #newsTabs button{padding-inline:10px}
+ .newsDesk .newsTools select{padding-inline:9px}
+}
+@media(min-width:941px) and (max-width:1240px){
+ #sections a{padding-inline:6px;font-size:13px}
+}
+@media(min-width:941px){#sections{overflow:clip;overflow-clip-margin:5px}}
+@media(prefers-reduced-motion:reduce){body select::picker(select){animation:none}}
+.still select::picker(select){animation:none}
+#liquidPicker{
+ position:fixed;inset:auto;margin:0;box-sizing:border-box;z-index:2147483646;
+ width:max-content;max-width:calc(100vw - 18px);overflow:auto;overscroll-behavior:contain;
+ backdrop-filter:blur(32px) saturate(170%);-webkit-backdrop-filter:blur(32px) saturate(170%);
+ background:var(--open-bg);color:var(--ink);border:1px solid var(--keyline);padding:6px;
+ border-radius:23px;box-shadow:var(--liquid-shadow);scrollbar-width:thin;
+ animation:glassPour .32s var(--spring)
+}
+#liquidPicker [role=option]:not([hidden]){
+ display:flex;align-items:center;gap:10px;padding:9px 15px 9px 10px;
+ min-height:42px;font-size:15px;font-weight:500;line-height:1.4;
+ cursor:pointer;border-radius:17px;transition:background .16s;box-sizing:border-box
+}
+#liquidPicker [role=option]::before{content:"";width:15px}
+#liquidPicker [aria-selected=true]::before{content:"✓";font-weight:700}
+#liquidPicker :is(.target,[role=option]:hover){background:var(--paper);box-shadow:var(--glass-shadow);color:var(--link)}
+#liquidPicker [aria-disabled=true]{opacity:.5;cursor:default}
+body select[aria-expanded=true]{box-shadow:var(--liquid-shadow);outline:none}
+html.still #liquidPicker{animation:none}
+@media(prefers-reduced-motion:reduce){#liquidPicker{animation:none}}

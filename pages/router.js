@@ -24,6 +24,7 @@ function render(animate=false){
  prepareGlassPage(location.hash.slice(1).split('-')[0]||'home',animate)
 }
 function renderPage(){
+ if(main.atlasCleanup)main.atlasCleanup()
  const match=location.hash.match(/^#([a-z]+)(?:-(\d+))?(?:-(\d+))?$/)
  const page=match?.[1]||'home',day=Number(match?.[2]),sub=Number(match?.[3])
  document.body.classList.toggle('dark',!!state.dark)
@@ -42,6 +43,16 @@ function renderPage(){
  if(page==='review')return reviewPage()
  if(page==='report')return reportPage()
  if(page==='news')return newsPage()
+ if(page==='atlas'){
+  main.innerHTML='<p role="status">正在载入星迹地图…</p>'
+  import('./atlas.js?v=1').then(module=>{
+   if(location.hash==='#atlas')return module.openAtlas(main)
+  }).catch(error=>{
+   console.error(error)
+   if(location.hash==='#atlas')main.innerHTML='<p>地图资源载入失败，请刷新页面重试。</p>'
+  })
+  return
+ }
  if(page==='achievements')return achievementsPage()
  if(page==='exam'&&phases[day])return examPage(day)
  if(page==='contest')return contestPage()

@@ -1,5 +1,6 @@
 // 新闻与学习存档分开。站内快照、定时快照和各个实时源可以独立失效。
 const newsDomains={
+ 'Tibo':'x.com','Andrej Karpathy':'x.com','Simon Willison':'bsky.app',
  '量子位':'qbitai.com','爱范儿':'ifanr.com','IT之家':'ithome.com','36氪':'36kr.com',
  'OpenAI':'openai.com','Google AI':'blog.google','Hugging Face':'huggingface.co','Hacker News':'news.ycombinator.com'
 }
@@ -15,6 +16,21 @@ const newsTopics={
 }
 const aiHeadline=/(?<![a-z])AI(?![a-z])|人工智能|智能体|机器人|大模型|算力|英伟达|多模态|智谱|豆包|Claude|OpenAI|DeepSeek|GPT|Gemini|Kimi|千问|LLM|Anthropic|Codex|Qwen|machine learning|language model|neural network|ollama|hugging face|Grok|Mistral|Copilot|深度学习|具身智能/i
 const newsSources=[
+ ...[['Tibo','1953337039510003712','thsottiaux'],['Andrej Karpathy','33836629','karpathy']].map(([name,id,handle])=>({
+  name,url:'https://api.fxtwitter.com/2/profile/id:'+id+'/statuses?count=100&with_replies=1',
+  async read(response){
+   const data=await response.json()
+   if(data.code!==200||data.stale)return []
+   return data.results.filter(post=>String(post.author?.id)===id&&post.author?.screen_name?.toLowerCase()===handle&&!post.reposted_by)
+    .map(post=>({title:post.text,date:new Date(post.created_timestamp*1000),url:'https://x.com/'+handle+'/status/'+post.id}))
+  }
+ })),
+ {name:'Simon Willison',url:'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=simonwillison.net&limit=30',async read(response){
+  const {feed}=await response.json()
+  return feed.filter(entry=>!entry.reason&&entry.post.author.handle==='simonwillison.net').map(({post})=>({
+   title:post.record.text,date:post.record.createdAt,url:'https://bsky.app/profile/simonwillison.net/post/'+post.uri.split('/').pop()
+  }))
+ }},
  {name:'站内',url:'data/news.json'},
  {name:'定时快照',url:'https://raw.githubusercontent.com/Wio2let/lanqiao-roadmap/news-snapshot/data/news.json'},
  ...['量子位','爱范儿','IT之家'].map(name=>({
@@ -65,6 +81,9 @@ function safeStories(items,name){
    const source=Object.hasOwn(newsDomains,name)?name:item.source
    const url=new URL(item.url)
    const date=Date.parse(item.date)
+   if(source==='Tibo'&&!/^\/thsottiaux\/status\/\d+$/.test(url.pathname))continue
+   if(source==='Andrej Karpathy'&&!/^\/karpathy\/status\/\d+$/.test(url.pathname))continue
+   if(source==='Simon Willison'&&!/^\/profile\/simonwillison\.net\/post\/[\w-]+$/.test(url.pathname))continue
    if(url.protocol!=='https:'||url.username||url.password||url.port||url.pathname==='/'||
       !Object.hasOwn(newsDomains,source)||url.hostname.replace(/^www\./,'')!==newsDomains[source])continue
    if(!Number.isFinite(date)||date>Date.now()||!item.title?.trim())continue
@@ -93,18 +112,19 @@ for(const src of newsSources){
 let savedNews=safeStories(preference('news-stars'))
 const newsInterests=new Set([preference('news-interests')].flat().filter(term=>typeof term==='string'&&term.trim()))
 function newsCategory(item){
+ if(['x.com','bsky.app'].includes(newsDomains[item.source]))return '人物动态'
  if(item.source==='Hugging Face')return '研究论文'
  if(item.source==='Hacker News')return '社区讨论'
  return ['Google AI','OpenAI'].includes(item.source)?'官方发布':'中文精选'
 }
 function newsMatches(item,term){
  if(term==='论文'&&item.source==='Hugging Face')return true
- const text=item.title+' '+item.summary
+ const text=item.source+' '+item.title+' '+item.summary
  return Object.hasOwn(newsTopics,term)?newsTopics[term].test(text):text.toLowerCase().includes(term.toLowerCase())
 }
 function mergedNews(){
  const urls=new Set(),titles=new Set(),list=[]
- for(const src of [...newsSources].reverse()){
+ for(const src of [...newsSources].reverse().sort((a,b)=>Number(!a.read)-Number(!b.read))){
   for(const item of newsCache.get(src.name)?.items||[]){
    if(['Hacker News','Hugging Face'].includes(item.source)&&src.name!==item.source){
     const live=newsCache.get(item.source)
@@ -157,7 +177,7 @@ function newsChips(values,current,action){
  return values.map(value=>'<button type="button" data-'+action+' aria-pressed="'+current.has(value)+'">'+escapeText(value)+'</button>').join('')
 }
 function showInterests(){
- const choices=new Set([...Object.keys(newsTopics),'OpenAI','Claude','DeepSeek','Gemini',...newsInterests])
+ const choices=new Set([...Object.keys(newsTopics),'OpenAI','Claude','DeepSeek','Gemini','Tibo','Andrej Karpathy','Simon Willison',...newsInterests])
  $('#newsChoices').innerHTML=newsChips([...choices],newsInterests,'interest')
 }
 let visibleNews=[]
@@ -168,11 +188,16 @@ function displayNews(){
  $('#feedType').hidden=!latest
  $('#newsSettings').hidden=newsTab!=='兴趣订阅'
  $('#newsBoards').hidden=!ranked
- $('#newsTabs').innerHTML=newsChips(['最新动态','热榜','每日简报','收藏','兴趣订阅'],new Set([newsTab]),'section')
+ $('#newsTabs').innerHTML=newsChips(['最新动态','热榜','人物动态','每日简报','收藏','兴趣订阅'],new Set([newsTab]),'section')
  $('#newsBoards').innerHTML=newsChips(['中文话题','开发者讨论','论文投票'],new Set([newsBoard]),'board')
  let list=all
  let note='',empty='没有匹配的资讯。'
  if(latest)list=all.filter(item=>!newsType||newsCategory(item)===newsType)
+ if(newsTab==='人物动态'){
+  list=all.filter(item=>newsCategory(item)==='人物动态')
+  note='X 经 FxEmbed 和公开监测快照获取 · Bluesky 公开动态 · 点击查看本人原帖。每 5 分钟检查，来源异常时显示已收录内容。'
+  empty='暂未取得公开帖子，请稍后刷新。'
+ }
  if(ranked){
   list=newsRanking(all)
   note={'中文话题':'近 48 小时按报道该话题的媒体数排名，篇数用于同分排序。每个话题展示一篇代表报道。',
@@ -200,7 +225,7 @@ function displayNews(){
   const score=item.source==='Hacker News'?item.votes+' 分 · '+(item.comments??0)+' 条评论':item.votes+' 票'
   const attribution=/消息称|爆料|据传|网传|传闻|被曝|^曝|传出/.test(item.title)?' · 待核实': ['OpenAI','Google AI'].includes(item.source)?' · 官方发布':''
   const detail=item.reason||(ranked?score:'')
-  const action=item.source==='Hacker News'?'查看讨论':'阅读原文'
+  const action=item.source==='Hacker News'?'查看讨论':newsCategory(item)==='人物动态'?(newsDomains[item.source]==='x.com'?'X':'Bluesky')+' 原帖':'阅读原文'
   return '<article>'+(ranked||brief?'<b>'+String(list.indexOf(item)+1).padStart(2,'0')+'</b>':'')+
    '<a href="'+escapeText(item.url).replaceAll('"','&quot;')+'" target="_blank" rel="noopener noreferrer">'+
    '<small>'+escapeText(item.source)+attribution+' · '+newsTime(item.date)+(detail?'　'+detail:'')+'</small>'+
@@ -219,7 +244,7 @@ function displayNews(){
  $('#feedRefresh').textContent=fetchingNews?'更新中…':'立即刷新'
 }
 async function refreshNews(force=false){
- if(!$('#feedList')||document.hidden||fetchingNews||(!force&&Date.now()-refreshTime<300000))return
+ if(!$('#feedList,#atlasNews')||document.hidden||fetchingNews||(!force&&Date.now()-refreshTime<300000))return
  fetchingNews=true
  refreshTime=Date.now()
  displayNews()
@@ -229,7 +254,7 @@ async function refreshNews(force=false){
    if(!response.ok)throw Error('请求失败')
    const items=safeStories(src.read?await src.read(response):await response.json(),src.name)
    if(!items.length&&src.name!=='Hacker News')throw Error('缺少有效条目')
-   const data={time:Date.now(),items:items.slice(0,160)}
+   const data={time:Date.now(),items:items.slice(0,240)}
    newsCache.set(src.name,data)
    preference('feed-'+src.name,data)
   }catch{
@@ -240,6 +265,7 @@ async function refreshNews(force=false){
  }))
  fetchingNews=false
  displayNews()
+ document.dispatchEvent(new Event('news-updated'))
 }
 function newsPage(){
  main.innerHTML='<div class="newsDesk"><div class="newsHeading"><h1>AI 动态</h1><button id="feedRefresh" class="primary">立即刷新</button></div>'+

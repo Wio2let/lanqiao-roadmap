@@ -10,7 +10,11 @@ import json
 import re
 import xml.etree.ElementTree as ET
 
+people = {'Tibo': ('1953337039510003712', 'thsottiaux'), 'Andrej Karpathy': ('33836629', 'karpathy')}
 feeds = {
+    **{name: f'https://api.fxtwitter.com/2/profile/id:{uid}/statuses?count=100&with_replies=1'
+       for name, (uid, _) in people.items()},
+    'Simon Willison': 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=simonwillison.net&limit=30',
     'IT之家': 'https://www.ithome.com/rss/',
     '爱范儿': 'https://www.ifanr.com/feed',
     '36氪': 'https://www.36kr.com/feed',
@@ -46,17 +50,48 @@ def community(name, payload):
     return batch
 
 
+def social(name, payload):
+    batch = []
+    if name in people:
+        uid, handle = people[name]
+        if payload.get('code') != 200 or payload.get('stale'):
+            return []
+        for post in payload['results']:
+            author = post.get('author') or {}
+            if str(author.get('id')) != uid or author.get('screen_name', '').lower() != handle or post.get('reposted_by'):
+                continue
+            if not post.get('text') or not str(post.get('id', '')).isdigit():
+                continue
+            batch.append(dict(source=name, title=clean(post['text'])[:260], summary='',
+                              date=datetime.fromtimestamp(post['created_timestamp'], timezone.utc).isoformat(),
+                              url=f"https://x.com/{handle}/status/{post['id']}"))
+    else:
+        for entry in payload['feed']:
+            post = entry['post']
+            if entry.get('reason') or post['author']['handle'] != 'simonwillison.net' or not post['record'].get('text'):
+                continue
+            batch.append(dict(source=name, title=clean(post['record']['text'])[:260], summary='',
+                              date=post['record']['createdAt'],
+                              url='https://bsky.app/profile/simonwillison.net/post/' + post['uri'].split('/')[-1]))
+    print(name, len(batch))
+    return batch
+
+
 def collect(name):
     feed = feeds[name]
     request = Request(feed, headers={'User-Agent': 'LanqiaoNewsReader/1.0'})
     try:
         with urlopen(request, timeout=15) as response:
             raw = response.read(8_000_000)
+            if name in people or name == 'Simon Willison':
+                return social(name, json.loads(raw))
             if name in ('Hugging Face', 'Hacker News'):
                 return community(name, json.loads(raw))
             root = ET.fromstring(raw)
     except Exception as error:
         print(name, error)
+        if name == 'Tibo':
+            return recent_tibo()
         return []
     batch = []
     for item in root.iter('item'):
@@ -84,6 +119,26 @@ def collect(name):
             break
     print(name, len(batch))
     return batch
+
+
+def recent_tibo():
+    """时间线暂不可用时，只接收公开监测记录里可回溯至本人账号的最近一条。"""
+    url = 'https://raw.githubusercontent.com/SitaScy/codex-reset-signal-monitor/monitor-state/status.json'
+    try:
+        with urlopen(url, timeout=10) as response:
+            data = json.load(response)
+        post = data['latestObservedPost']
+        if data['username'] != 'thsottiaux' or not re.fullmatch(r'https://x\.com/thsottiaux/status/\d+', post['url']):
+            return []
+        stamp = datetime.fromisoformat(post['postCreatedAt'])
+        if not stamp.tzinfo or stamp > datetime.now(timezone.utc):
+            return []
+        print('Tibo 公开监测记录', stamp.isoformat())
+        return [dict(source='Tibo', title=clean(post['text'])[:260], summary='',
+                     date=stamp.isoformat(), url=post['url'])]
+    except Exception as error:
+        print('Tibo 备用来源', error)
+        return []
 
 
 target = Path('data/news.json')
