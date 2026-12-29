@@ -24,6 +24,9 @@
 
 ## 本地验证和发布
 
+- 星迹 V2.2 由 pages/atlas-view.js 连接正射地球与 Leaflet，缩放保持指针锚点，双击进入二维，缩小返回。pages/catalog.js、explore.js 管理名录和专题。云层为 three.js 示例 earth_clouds_1024.png 的动画示意，行政边界来自 Natural Earth 110m。运行 node tests/atlas-v2.cjs 与 node tests/atlas.cjs 做位置、交互和旧备份回归。修改模块时同步更新引入它的版本参数。
+- 名录快照由 uv run --no-project python scripts/atlas.py 原始文件目录 生成，输入来源见脚本。ROR 2.17、深交所、GeoNames、Wikidata 的标识用于追溯。公司与高校按来源记录统计，独立坐标仅展示通过城市距离校验的总部候选，行业按名称匹配。热力图使用站内可见标题样本，时间轴排除未知年份。足迹仍使用原 IndexedDB，记录可选 album、travel、visit、track 字段，ZIP 支持合并旧存档。
+
 - 星迹地图 #atlas 由 pages/router.js 按需载入 pages/atlas.js。earth.js 使用正射投影与昼夜混合，纹理来自 three-globe 2.45.0 的 example/img/earth-blue-marble.jpg 和 earth-night.jpg。places.js 管理城市、行业、Open-Meteo 检索及维基图片。journal.js 在浏览器 IndexedDB 的 lq-atlas 中存放足迹和本地照片，ZIP 合并导入按 ID 去重。runtime/atlas 内附 Leaflet 1.9.4、exifr 7.1.3、fflate 0.8.2 及对应许可。测试用 node tests/atlas.cjs。
 - components/picker.js 与 pages/controls.css 为单选框提供顶层玻璃菜单。AI 人物动态经 FxEmbed 和 Bluesky 提取，Tibo 的备用来源为 SitaScy/codex-reset-signal-monitor 公开快照。社交来源会延迟或缺失，靠原帖链接、账号校验和缓存回退。新闻工作流也在 main 的脚本或工作流变动时触发。
 

@@ -42,12 +42,19 @@ export async function photograph(file){
 export async function backup(records){
  const files={}
  const rows=[]
- for(const {photo,...item} of records){
+ for(const {photo,album=[],...item} of records){
+  const gallery=[]
+  for(const [index,blob] of album.entries()){
+   const key=item.id+'-'+index+'.jpg'
+   files[key]=new Uint8Array(await blob.arrayBuffer())
+   gallery.push(key)
+  }
   const filename=photo?item.id+'.jpg':null
   if(photo)files[filename]=new Uint8Array(await photo.arrayBuffer())
-  rows.push({...item,filename})
+  rows.push({...item,filename,gallery})
  }
  files['atlas.json']=fflate.strToU8(JSON.stringify({version:1,rows},null,2))
+ if(Object.values(files).reduce((sum,bytes)=>sum+bytes.length,0)>249000000)throw Error('超过备份大小上限')
  const url=URL.createObjectURL(new Blob([fflate.zipSync(files,{level:0})],{type:'application/zip'}))
  const link=document.createElement('a')
  link.href=url
@@ -76,14 +83,23 @@ export async function restore(file,records){
     typeof notes!=='string'||notes.length>3000)throw Error('备份中的地点无效')
   if(known.has(id))continue
   known.add(id)
-  let photo=null
-  if(filename){
-   if(filename!==id+'.jpg'||!files[filename])throw Error('备份中缺少照片')
-   photo=new Blob([files[filename]],{type:'image/jpeg'})
+  async function imageFrom(key){
+   if(!files[key])throw Error('备份中缺少照片')
+   const photo=new Blob([files[key]],{type:'image/jpeg'})
    const check=await createImageBitmap(photo)
    check.close()
+   return photo
   }
-  additions.push({id,name,lat,lon,date,created,notes,photo})
+  if(filename&&filename!==id+'.jpg')throw Error('照片索引无效')
+  const photo=filename?await imageFrom(filename):null
+  const album=[]
+  for(const [i,key] of (row.gallery||[]).entries()){
+   if(key!==id+'-'+i+'.jpg'||i>=11)throw Error('相册索引无效')
+   album.push(await imageFrom(key))
+  }
+  const track=row.track||[]
+  if(!Array.isArray(track)||track.length>100000||track.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||Math.abs(p[0])>90||Math.abs(p[1])>180))throw Error('轨迹无效')
+  additions.push({id,name,lat,lon,date,created,notes,photo,album,track,travel:String(row.travel||'').slice(0,10),visit:String(row.visit||'').slice(0,35)})
  }
  return journal('import',additions)
 }

@@ -1,7 +1,8 @@
-import {makeEarth} from './earth.js'
-import {cities,findPlaces,landmarkFor,industries} from './places.js'
-import {journal,photograph,backup,restore} from './journal.js'
-import '../runtime/atlas/leaflet.js'
+import {createView} from './atlas-view.js?v=2'
+import {cities,findPlaces,landmarkFor} from './places.js'
+import {journal,photograph,backup,restore} from './journal.js?v=2'
+import {directory,loadCatalog,searchDirectory,site,topics,renderDirectory} from './catalog.js'
+import {chains,showChain,heatmap,places,townLabel,readTrack} from './explore.js'
 
 function nearest(lon,lat){
  const distance=city=>Math.hypot((city.lon-lon)*Math.cos(lat*Math.PI/180),city.lat-lat)
@@ -14,10 +15,10 @@ function km(a,b){
  return 12742*Math.asin(Math.min(1,Math.sqrt(h)))
 }
 const coords=p=>p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'°'
-const latlng=p=>[p.lat,p.lon]
+const currentYear=new Date().getFullYear()
 
 export async function openAtlas(root){
- for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=1']){
+ for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=2']){
   if(document.querySelector('link[href="'+file+'"]'))continue
   const link=document.createElement('link')
   link.rel='stylesheet'
@@ -33,20 +34,37 @@ export async function openAtlas(root){
     <canvas aria-label="地球，拖动旋转，滚轮缩放，点选位置" tabindex="0"></canvas>
     <div id="street" hidden></div>
     <div class="atBar"><button id="viewMode">二维地图</button><button id="here">我的位置</button></div>
+    <details id="atStyle"><summary>视图</summary>
+    <select aria-label="地球主题"><option>真实地球</option><option>夜景</option><option>卫星</option><option>数字地球</option><option>行政地图</option></select>
+    <label><input type="checkbox" id="atClouds" checked> 动态云层</label>
+    <label><input type="checkbox" id="atSpin"> 自动旋转</label>
+    <button id="atTour">城市巡航</button></details>
     <div class="atZoom"><button aria-label="放大">＋</button><button aria-label="缩小">−</button></div>
     <div id="atClock"></div>
    </div>
    <aside>
     <form class="atSearch"><input type="search" placeholder="搜索城市、公司或机构" aria-label="搜索城市、公司或机构" required maxlength="70"><button>搜索</button></form>
-    <select id="atIndustry" aria-label="科技行业"><option value="">全部科技行业</option>${Object.keys(industries).map(name=>'<option>'+name+'</option>').join('')}</select>
+    <div id="atTech">
+     <select id="atLayer" aria-label="科技图层"><option>全球机构</option><option>新闻热力</option><option>产业链</option><option>时间机器</option><option>心愿地图</option></select>
+     <small id="atSize">正在加载机构名录…</small>
+     <details id="atIndustry"><summary>筛选行业</summary>
+      <div>${Object.keys(topics).map(tag=>'<label><input type="checkbox" value="'+tag+'"> '+tag+'</label>').join('')}</div>
+      <small>依机构名称关键词归类，多选取并集。</small><button type="button">清空筛选</button>
+     </details>
+     <div id="atPeriod" hidden><label>成立截至 <output></output><input type="range" min="1900" max="${currentYear}" value="2000"></label><small>仅统计有成立年份、当前仍在名录中的记录。</small></div>
+     <select id="atDays" aria-label="报道时间范围" hidden><option value="1">最近 24 小时</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option></select>
+     <select id="atChain" aria-label="产业合作" hidden>${[...new Set(chains.map(c=>c[0]))].map(s=>'<option>'+s+'</option>').join('')}</select>
+     <div id="atInsight"></div>
+    </div>
+    <div id="atTrips" hidden><select id="tripYear" aria-label="年度回顾"><option value="">全部年份</option></select><input type="month" aria-label="按月份筛选"><button id="atPlay">轨迹回放</button><button id="atGpx">导入 GPX</button><input type="file" hidden accept=".gpx" id="atTrack"></div>
     <div id="atResults"></div>
     <div id="atCard"></div>
-    <div id="atlasNews"></div>
+    <div id="atCompanies"></div><div id="atlasNews"></div>
    </aside>
   </div>
   <div class="atBottom"><span id="atStats"></span><button id="atExport">导出 ZIP</button><button id="atImport">导入备份</button>
    <input hidden type="file" id="atFile" accept=".zip"></div>
-  <small class="atCredits">足迹与照片保存在本浏览器，请定期导出。地点间连线为示意。城市检索 · Open-Meteo / GeoNames　影像 · NASA / three-globe　地标 · Wikipedia</small>
+  <small class="atCredits">足迹与照片保存在本浏览器，请定期导出。地点间连线为示意。名录 · <a href="https://zenodo.org/records/25205091">ROR 2.17</a> / <a href="https://www.szse.cn/market/product/stock/list/index.html">深交所</a> / Wikidata　城市 · Open-Meteo / <a href="https://www.geonames.org/">GeoNames</a>　边界示意 · Natural Earth　影像 · NASA / three-globe　地标 · Wikipedia</small>
   <div id="atToast" role="status" hidden></div>
   <dialog class="atEditor"><form>
    <div class="atTop"><h2>记录足迹</h2><button type="button" id="cancelPlace" aria-label="关闭">×</button></div>
@@ -54,7 +72,8 @@ export async function openAtlas(root){
    <div class="atPair"><label>纬度<input name="lat" type="number" step="any" min="-90" max="90" required></label>
     <label>经度<input name="lon" type="number" step="any" min="-180" max="180" required></label></div>
    <label>到访日期<input name="date" type="date" required></label>
-   <label>个人照片 · 可选<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+   <label>交通方式<select name="travel"><option>未指定</option><option>飞机</option><option>高铁</option><option>自驾</option><option>骑行</option><option>徒步</option><option>轮船</option></select></label>
+   <label>个人照片 · 最多 12 张<input name="photo" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
    <small id="photoInfo">留空会按地点名在线查找地标图。照片在本地处理，GPS 和日期可修改。</small>
    <img id="photoPreview" hidden alt="照片预览"><button type="button" id="clearPhoto" hidden>移除照片</button>
    <label>此刻的记忆<textarea name="notes" rows="2" maxlength="3000"></textarea></label>
@@ -63,16 +82,16 @@ export async function openAtlas(root){
  </div>`
  const el=selector=>root.querySelector(selector)
  const eventScope=new AbortController()
- let selected=cities[1],records=[],personal=false,map,layer,objectUrl,previewUrl,editing,photo
+ let selected=cities[1],records=[],personal=false,objectUrl,previewUrl,editing,photo
  let searchIndex=0,photoIndex=0,toastTimer,cardIndex=0
  const editor=el('.atEditor'),form=editor.querySelector('form'),fields=form.elements
- const earth=makeEarth(el('canvas'),choose,locate)
+ const view=createView(el,choose,locate,message,eventScope.signal)
  const alive=()=>!eventScope.signal.aborted
- function filteredCities(){
-  const selectedIndustry=el('#atIndustry').value
-  return selectedIndustry?cities.filter(c=>industries[selectedIndustry].split(' ').includes(c.name)):cities
- }
- el('#atIndustry').onchange=()=>choose(filteredCities()[0])
+ const filters=new Set()
+ const wishes=new Set(preference('atlas-wishes')||[])
+ let album=[],year=0,playTimer,routeTimer,hot=new Map(),edges=[],shown=[],sites=[],journeys=[],pendingVisit
+ const colors={飞机:'#3aa2ff',高铁:'#d9762c',自驾:'#20a98a',骑行:'#ae72e9',徒步:'#ed6585',轮船:'#159cc7'}
+ const mode=()=>el('#atLayer').value
  function message(text){
   if(!alive())return
   const toast=el('#atToast')
@@ -90,8 +109,8 @@ export async function openAtlas(root){
   eventScope.abort()
   clearInterval(tick)
   clearTimeout(toastTimer)
-  earth.destroy()
-  map?.remove()
+  clearInterval(playTimer)
+  clearInterval(routeTimer)
   URL.revokeObjectURL(objectUrl)
   URL.revokeObjectURL(previewUrl)
   delete root.atlasCleanup
@@ -104,53 +123,78 @@ export async function openAtlas(root){
   el('#atResults').replaceChildren()
   searchIndex++
   render()
-  if(map)map.flyTo(latlng(point),Math.max(map.getZoom(),8),{animate:!quietGlass()})
-  else earth.focus(point)
- }
- function toggleMap(){
-  const street=el('#street')
-  street.hidden=!!map
-  el('canvas').hidden=!map
-  el('#atClock').hidden=!map
-  el('#viewMode').textContent=map?'二维地图':'三维地球'
-  if(map){
-   map.remove()
-   map=null
-   earth.focus(selected)
-   return
-  }
-  map=L.map(street,{zoomControl:false,worldCopyJump:true}).setView(latlng(selected),8)
-  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
-  tiles.once('tileerror',()=>{if(map)message('部分街道图块未加载，可切回三维地球。')})
-  tiles.addTo(map)
-  layer=L.layerGroup().addTo(map)
-  map.on('click',e=>locate(e.latlng.wrap().lng,e.latlng.lat))
-  drawMarkers()
+  if(point.entry)view.dive(point)
+  else view.focus(point)
+  if(point.entry)el('aside').scrollTop=0
  }
  function drawMarkers(){
-  const points=personal?[...records]:[...filteredCities()]
-  if(!points.includes(selected))points.push(selected)
-  const route=personal?records:[]
-  earth.set(points,route,selected)
-  if(!map)return
-  layer.clearLayers()
-  if(route.length)L.polyline(route.map(latlng),{color:'#bc6507',dashArray:'6 5'}).addTo(layer)
-  for(const point of points){
-   const label=document.createElement('span')
-   label.textContent=point.name
-   L.circleMarker(latlng(point),{radius:point===selected?10:6,color:point.id?'#bc6507':'#056dd9',fillOpacity:.8,bubblingMouseEvents:false})
-    .bindTooltip(label).on('click',()=>choose(point)).addTo(layer)
+  const points=personal?[...journeys]:[...shown,...sites]
+  if(!points.includes(selected)&&selected.name!=='暂无匹配'&&(!personal||selected.id||selected.name==='选定位置')){
+   const same=points.findIndex(p=>p.entry&&p.entry===selected.entry)
+   if(same>=0)points[same]=selected
+   else points.push(selected)
   }
+  const trail=[]
+  if(personal)for(const item of journeys){
+   if(!item.track?.length){
+    trail.push({...item,color:colors[item.travel],start:trail.at(-1)?.trackPoint})
+    continue
+   }
+   const stride=Math.ceil(item.track.length/2000)
+   for(let i=0;i<item.track.length;i++){
+    if(i%stride&&i!==item.track.length-1)continue
+    const [lat,lon]=item.track[i]
+    trail.push({lat,lon,trackPoint:true,start:i===0,color:'#14a08b'})
+   }
+  }
+  view.set(points,trail,selected,personal?new Map():hot,personal?[]:edges)
  }
  function related(){
   const box=el('#atlasNews')
   box.replaceChildren()
   if(personal){
    box.innerHTML='<h3>足迹时间线</h3>'
-   if(!records.length)box.insertAdjacentHTML('beforeend','<p>在地图上点选位置，记录第一段旅程。</p>')
-   for(const record of records.slice().reverse()){
+   if(!journeys.length)box.insertAdjacentHTML('beforeend','<p>在地图上点选位置，记录第一段旅程。</p>')
+   const visited=new Set(journeys.map(p=>p.name))
+   const gallery=journeys.reduce((sum,p)=>sum+(p.photo?1:0)+(p.album?.length||0),0)
+   const summary=document.createElement('small')
+   summary.textContent=visited.size+' 个地点 · '+gallery+' 张照片 · 科技打卡 '+journeys.filter(p=>p.visit).length+' 次'
+   box.append(summary)
+   const visitedAreas=new Set()
+   const months=Array(12).fill(0)
+   for(const record of journeys){
+    months[Number(record.date.slice(5,7))-1]++
+    const city=directory.find(c=>c.province&&c.name===record.name&&Math.hypot(c.lat-record.lat,c.lon-record.lon)<.5)
+    if(city)visitedAreas.add(city.province)
+   }
+   if(el('#tripYear').value){
+    const chart=document.createElement('div')
+    chart.className='tripChart'
+    for(const [i,n] of months.entries()){
+     const bar=document.createElement('span')
+     bar.style.setProperty('--month',2+48*n/Math.max(1,...months)+'px')
+     bar.textContent=String(i+1)
+     bar.title=(i+1)+' 月 · '+n+' 条足迹'
+     chart.append(bar)
+    }
+    box.append(chart)
+   }
+   if(visitedAreas.size){
+    const provinces=document.createElement('small')
+    provinces.textContent='已匹配省区 · '+[...visitedAreas].join('、')
+    box.append(provinces)
+   }
+   const stamps=document.createElement('div')
+   stamps.className='stamps'
+   for(const name of [...visited].slice(0,16)){
+    const stamp=document.createElement('span')
+    stamp.textContent=name.slice(0,10)
+    stamps.append(stamp)
+   }
+   box.append(stamps)
+   for(const record of journeys.slice().reverse()){
     const button=document.createElement('button')
-    button.textContent=record.date+'　'+record.name
+    button.textContent=record.date+'　'+record.name+' · '+(record.track?.length?'GPX':record.travel||'足迹')
     button.onclick=()=>choose(record)
     box.append(button)
    }
@@ -158,9 +202,10 @@ export async function openAtlas(root){
   }
   const items=mergedNews()
   const grouped=[]
-  for(const city of [selected,...filteredCities().filter(c=>c!==selected)]){
+  for(const city of [selected,...cities.filter(c=>c!==selected)]){
+   if(grouped.length>=6)break
    if(!city.org)continue
-   const words=[city.name,city.english,...city.org.split('|')].map(s=>s.toLowerCase())
+   const words=[city.name,city.english,...city.org.split('|')].filter(Boolean).map(s=>s.toLowerCase())
    const item=items.find(story=>words.some(word=>story.title.toLowerCase().includes(word))&&!grouped.some(row=>row.item===story))
    if(item)grouped.push({city,item})
   }
@@ -188,9 +233,14 @@ export async function openAtlas(root){
   const box=el('#atCard')
   URL.revokeObjectURL(objectUrl)
   box.innerHTML='<div class="atCover"><img hidden alt=""><a hidden target="_blank" rel="noopener noreferrer"></a></div>'+
-   '<h2>'+escapeText(item.name)+'</h2><small>'+escapeText(item.date||item.english||'地图选点')+' · '+coords(item)+'</small>'+
+   '<h2>'+escapeText(item.name)+'</h2><small>'+escapeText(item.date||townLabel(item))+' · '+coords(item)+'</small>'+
    '<p>'+escapeText(item.notes||item.org?.replaceAll('|',' · ')||'')+'</p>'+
    (item.id?'<button id="atEdit">编辑足迹</button> <button id="atDelete">删除</button>':'<button id="atVisit">我来过这里</button>')
+  if(item.name==='暂无匹配'){
+   box.textContent='当前条件下没有匹配地点。'
+   el('#atCompanies').replaceChildren()
+   return
+  }
   if(item.id){
    el('#atEdit').onclick=()=>edit(item)
    el('#atDelete').onclick=async()=>{
@@ -201,12 +251,29 @@ export async function openAtlas(root){
     }catch{message('删除失败，请重试')}
    }
   }else el('#atVisit').onclick=()=>edit(item)
+  renderDirectory(el('#atCompanies'),personal?{}:item,filters,year,choose,toggleWish,wishes.has(item.entry?.key))
+  if(item.entry||item.track?.length)return box.querySelector('.atCover').remove()
   const img=box.querySelector('img')
   img.onload=()=>{img.hidden=false}
   if(item.photo){
    objectUrl=URL.createObjectURL(item.photo)
    img.alt='个人照片'
    img.src=objectUrl
+   if(item.album?.length){
+    const all=[item.photo,...item.album]
+    const next=document.createElement('button')
+    next.className='albumNext'
+    let position=0
+    next.textContent='1 / '+all.length+' ›'
+    next.onclick=()=>{
+     position=(position+1)%all.length
+     URL.revokeObjectURL(objectUrl)
+     objectUrl=URL.createObjectURL(all[position])
+     img.src=objectUrl
+     next.textContent=position+1+' / '+all.length+' ›'
+    }
+    img.parentNode.append(next)
+   }
    return
   }
   if(item.name==='选定位置')return
@@ -225,11 +292,23 @@ export async function openAtlas(root){
   credit.hidden=false
  }
  function render(){
-  el('#atIndustry').hidden=personal
+  el('#atTech').hidden=personal
+  el('#atTrips').hidden=!personal
+  const yearSelect=el('#tripYear')
+  const period=yearSelect.value
+  const years=[...new Set(records.map(r=>r.date.slice(0,4)))].sort().reverse()
+  yearSelect.replaceChildren(new Option('全部年份',''),...years.map(y=>new Option(y+' 年回顾',y)))
+  if(years.includes(period))yearSelect.value=period
+  const month=el('#atTrips input').value||yearSelect.value
+  journeys=records.filter(r=>r.date.startsWith(month))
   el('#techMode').setAttribute('aria-pressed',!personal)
   el('#myMode').setAttribute('aria-pressed',personal)
-  const distance=records.slice(1).reduce((sum,item,i)=>sum+km(records[i],item),0)
-  el('#atStats').textContent=records.length+' 条足迹　'+records.filter(r=>r.photo).length+' 张照片　'+Math.round(distance).toLocaleString()+' 公里'
+  const distance=journeys.reduce((sum,item,i)=>{
+   if(!item.track?.length)return sum+(i&&!journeys[i-1].track?.length?km(journeys[i-1],item):0)
+   return sum+item.track.slice(1).reduce((d,[lat,lon],j)=>d+km({lat,lon},{lat:item.track[j][0],lon:item.track[j][1]}),0)
+  },0)
+  el('#atStats').textContent=journeys.length+' 条足迹　'+journeys.reduce((n,r)=>n+(r.photo?1:0)+(r.album?.length||0),0)+' 张照片　'+Math.round(distance).toLocaleString()+' 公里'
+  if(personal&&month)el('#atStats').prepend(month+' · ')
   el('#atExport').disabled=!records.length
   drawMarkers()
   card()
@@ -255,6 +334,9 @@ export async function openAtlas(root){
   fields.notes.value=item.notes||''
   form.querySelector('p').textContent=''
   form.querySelector('.primary').disabled=false
+  fields.travel.value=item.travel||'未指定'
+  pendingVisit=item.entry?.key||item.visit
+  album=item.album||[]
   preview(item.photo)
   editor.showModal()
  }
@@ -262,6 +344,7 @@ export async function openAtlas(root){
  el('#clearPhoto').onclick=()=>{
   photoIndex++
   fields.photo.value=''
+  album=[]
   preview(null)
   form.querySelector('.primary').disabled=false
  }
@@ -273,8 +356,13 @@ export async function openAtlas(root){
   status.textContent='正在本地处理…'
   form.querySelector('.primary').disabled=true
   try{
+   const files=[...fields.photo.files]
+   if(files.length>12)throw Error('最多选择 12 张照片')
    const result=await photograph(file)
+   const extra=[]
+   for(const next of files.slice(1))extra.push((await photograph(next)).photo)
    if(!alive()||index!==photoIndex)return
+   album=extra
    preview(result.photo)
    const meta=result.metadata
    if(meta?.DateTimeOriginal instanceof Date)fields.date.value=localDay(meta.DateTimeOriginal)
@@ -293,13 +381,14 @@ export async function openAtlas(root){
   const name=fields.place.value.trim()
   if(!name)return fields.place.focus()
   const item={id:editing?.id||crypto.randomUUID(),created:editing?.created||Date.now(),name,
-   lat:Number(fields.lat.value),lon:Number(fields.lon.value),date:fields.date.value,notes:fields.notes.value,photo}
+   lat:Number(fields.lat.value),lon:Number(fields.lon.value),date:fields.date.value,notes:fields.notes.value,photo,album,travel:fields.travel.value,visit:pendingVisit,track:editing?.track}
   form.querySelector('.primary').disabled=true
   try{
    records=await journal('save',[item])
    if(!alive())return
    editor.close()
    personal=true
+   el('#atTrips input').value=el('#tripYear').value=''
    choose(records.find(record=>record.id===item.id))
    message('足迹已保存到本浏览器')
   }catch{form.querySelector('p').textContent='保存失败，请检查浏览器存储空间。'}
@@ -316,25 +405,19 @@ export async function openAtlas(root){
    records=await restore(file,records)
    if(!alive())return
    personal=true
+   el('#atTrips input').value=el('#tripYear').value=''
    choose(records.at(-1)||selected)
    message('已导入 '+(records.length-before)+' 条新足迹，重复项已跳过')
   }catch{message('导入失败，请检查星迹 ZIP 备份格式和大小')}
  }
- el('#addPlace').onclick=()=>edit({...selected,id:null,notes:'',photo:null,date:null})
- el('#techMode').onclick=()=>{personal=false;choose(filteredCities().find(c=>c.name===selected.name)||filteredCities()[0])}
- el('#myMode').onclick=()=>{personal=true;choose(records.at(-1)||selected)}
- el('#viewMode').onclick=toggleMap
+ el('#addPlace').onclick=()=>edit({...selected,id:null,notes:'',photo:null,date:null,album:[]})
+ el('#techMode').onclick=()=>{stopPlay();personal=false;updateLayer(true)}
+ el('#myMode').onclick=()=>{stopPlay();personal=true;choose(journeys.at(-1)||selected)}
  el('#here').onclick=()=>{
   if(!navigator.geolocation)return message('此设备无法定位，可点选地图。')
   navigator.geolocation.getCurrentPosition(position=>{
    if(alive())locate(position.coords.longitude,position.coords.latitude)
   },()=>message('未取得位置，可搜索城市或点选地图。'),{timeout:10000})
- }
- el('.atZoom').onclick=e=>{
-  if(!e.target.closest('button'))return
-  const plus=e.target.textContent==='＋'
-  if(map)map.setZoom(map.getZoom()+(plus?1:-1))
-  else earth.magnify(plus?1.35:1/1.35)
  }
  el('.atSearch').onsubmit=async e=>{
   e.preventDefault()
@@ -344,23 +427,166 @@ export async function openAtlas(root){
   const results=el('#atResults')
   results.textContent='正在搜索…'
   try{
-   const found=await findPlaces(term)
+   await loadCatalog().catch(()=>{})
+   const local=searchDirectory(term)
+   const found=local.length?local:await findPlaces(term)
    if(!alive()||index!==searchIndex)return
    results.replaceChildren()
    if(found.length===1)return choose(found[0])
    if(!found.length)results.textContent='未找到，请换个名称或在地图上点选。'
    for(const place of found){
     const button=document.createElement('button')
-    button.textContent=place.name+' · '+place.english
+    button.textContent=townLabel(place)
     button.onclick=()=>choose(place)
     results.append(button)
    }
   }catch{if(index===searchIndex)results.textContent='在线检索暂不可用，可直接点选地图。'}
  }
- document.addEventListener('news-updated',related,{signal:eventScope.signal})
+ function stopPlay(){
+  clearInterval(playTimer)
+  playTimer=null
+  el('#atTour').textContent='城市巡航'
+  el('#atPlay').textContent='轨迹回放'
+ }
+ function play(personalTour){
+  if(playTimer)return stopPlay()
+  const list=personalTour?journeys:shown.slice(0,40)
+  if(!list.length)return message('当前没有可回放的地点。')
+  let i=0
+  const step=()=>{
+   if(i===list.length)return stopPlay()
+   choose(list[i++])
+  }
+  el(personalTour?'#atPlay':'#atTour').textContent='停止播放'
+  step()
+  playTimer=setInterval(step,3400)
+ }
+ function toggleWish(entry){
+  if(wishes.has(entry.key))wishes.delete(entry.key)
+  else wishes.add(entry.key)
+  preference('atlas-wishes',[...wishes])
+  updateLayer(mode()==='心愿地图')
+ }
+ function updateLayer(recenter){
+  const layer=mode()
+  const time=layer==='时间机器',heat=layer==='新闻热力',chain=layer==='产业链',wish=layer==='心愿地图'
+  el('#atIndustry').hidden=heat||chain||wish
+  if(heat||chain||wish){
+   filters.clear()
+   el('#atIndustry').querySelectorAll('input').forEach(input=>input.checked=false)
+  }
+  el('#atPeriod').hidden=!time
+  el('#atDays').hidden=!heat
+  el('#atChain').hidden=!chain
+  year=time?Number(el('#atPeriod input').value):0
+  el('#atPeriod output').value=year
+  const info=el('#atInsight')
+  info.replaceChildren()
+  hot=new Map()
+  edges=[]
+  sites=[]
+  if(heat){
+   hot=heatmap(Number(el('#atDays').value),mergedNews())
+   shown=[...hot.keys()]
+   info.innerHTML='<small>按当前新闻样本中命中城市或机构的标题数统计，一条报道可关联多城。</small>'
+   for(const [city,count] of hot){
+    const button=document.createElement('button')
+    button.textContent=city.name+' · '+count
+    button.onclick=()=>choose(city)
+    info.append(button)
+   }
+  }else if(chain){
+   edges=showChain(info,el('#atChain').value,choose)
+   shown=[...new Set(edges.flat())]
+  }else if(wish){
+   shown=[]
+   for(const c of directory)for(const entry of c.entries||[]){
+    if(!wishes.has(entry.key))continue
+    const point=site(entry)
+    shown.push(point)
+    const button=document.createElement('button')
+    button.textContent=point.name+(records.some(p=>p.visit===entry.key)?' · 已到访':'')
+    button.onclick=()=>choose(point)
+    info.append(button)
+   }
+   if(!shown.length)info.textContent='在机构详情中选择「加入心愿」。'
+  }else{
+   const result=places(filters,year)
+   shown=result.points
+   sites=result.sites
+  }
+  el('#atSize').textContent=heat||chain||wish?shown.length+' 个关联地点':
+   shown.length.toLocaleString()+' 个地区 · '+shown.reduce((n,c)=>n+c.total,0).toLocaleString()+' 条机构记录'
+  if(recenter&&shown.length&&!personal)choose(chain?shown.at(-1):shown[0])
+  else if(recenter&&!personal)choose({name:'暂无匹配',lat:27,lon:104})
+  else render()
+ }
+ el('#atIndustry div').onchange=event=>{
+  if(event.target.checked)filters.add(event.target.value)
+  else filters.delete(event.target.value)
+  updateLayer(true)
+ }
+ el('#atIndustry button').onclick=()=>{
+  filters.clear()
+  el('#atIndustry').querySelectorAll('input').forEach(input=>input.checked=false)
+  updateLayer(false)
+ }
+ for(const selector of ['#atDays','#atChain','#atLayer']){
+  el(selector).onchange=()=>{stopPlay();updateLayer(true)}
+ }
+ el('#atPeriod input').oninput=event=>{
+  el('#atPeriod output').value=event.target.value
+  clearTimeout(routeTimer)
+  routeTimer=setTimeout(()=>updateLayer(false),110)
+ }
+ function appearance(){
+  const style=el('#atStyle select').value
+  preference('atlas-theme',style)
+  view.style(style,el('#atClouds').checked,el('#atSpin').checked)
+ }
+ el('#atStyle select').value=preference('atlas-theme')||'真实地球'
+ el('#atStyle').onchange=appearance
+ appearance()
+ el('#atTour').onclick=()=>play(false)
+ el('#atPlay').onclick=()=>play(true)
+ el('#tripYear').onchange=el('#atTrips input').onchange=event=>{
+  stopPlay()
+  const field=event.target===el('#tripYear')?'#atTrips input':'#tripYear'
+  el(field).value=''
+  const last=records.filter(r=>r.date.startsWith(event.target.value)).at(-1)
+  choose(last||{name:'暂无匹配',lat:27,lon:104})
+ }
+ el('#atGpx').onclick=()=>el('#atTrack').click()
+ el('#atTrack').onchange=async event=>{
+  const file=event.target.files[0]
+  if(!file)return
+  event.target.value=''
+  try{
+   if(file.size>25000000)throw Error('文件超过 25 MB')
+   const track=readTrack(await file.text())
+   const [lat,lon]=track[0]
+   const item={id:crypto.randomUUID(),created:Date.now(),name:file.name.slice(0,100),date:localDay(file.lastModified),notes:'',track,lat,lon}
+   records=await journal('save',[item])
+   if(!alive())return
+   el('#atTrips input').value=el('#tripYear').value=''
+   choose(item)
+   view.dive(item)
+  }catch(error){message('GPX 导入失败，'+error.message)}
+ }
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||editor.open||event.defaultPrevented)return
+  stopPlay()
+  el('#atStyle').open=false
+  view.back()
+ },{signal:eventScope.signal})
+ document.addEventListener('news-updated',()=>{
+  if(mode()==='新闻热力')updateLayer(false)
+  else related()
+ },{signal:eventScope.signal})
  refreshNews()
  try{records=await journal('read')}catch{message('本地存储不可用，请检查浏览器权限。')}
  if(!alive())return
  render()
- earth.ready.catch(()=>{if(alive()&&!map)toggleMap()})
+ updateLayer(false)
+ loadCatalog().then(()=>{if(alive())updateLayer(false)}).catch(()=>message('扩展名录暂时不可用，已载入内置城市。'))
 }

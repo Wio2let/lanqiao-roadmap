@@ -110,7 +110,13 @@
   }
  },true)
  document.addEventListener('focusin',event=>{if(owner&&event.target!==owner)close()})
- document.addEventListener('scroll',event=>{if(owner&&event.target!==popup)close()},true)
+ document.addEventListener('scroll',event=>{
+  if(!owner||event.target===popup)return
+  const box=owner.getBoundingClientRect()
+  if(box.bottom<0||box.top>innerHeight)return close()
+  const up=popup.style.bottom!==''
+  popup.style[up?'bottom':'top']=(up?innerHeight-box.top:box.bottom)+7+'px'
+ },true)
  window.addEventListener('resize',close)
  window.addEventListener('hashchange',close)
 })()

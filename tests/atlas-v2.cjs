@@ -1,0 +1,86 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const base=process.argv[2]||'http://127.0.0.1:8376/'
+
+async function check(){
+ const browser=await chromium.launch({channel:'msedge'})
+ try{
+  const page=await browser.newPage({viewport:{width:1360,height:920}})
+  page.setDefaultTimeout(20000)
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(base+'#atlas',{waitUntil:'domcontentloaded',timeout:60000})
+  await page.waitForSelector('.orgList button',{timeout:60000})
+  await page.waitForFunction(()=>document.querySelector('.atSky canvas')?.width>400)
+  await page.evaluate(()=>L.Map.addInitHook(function(){window.testView=this}))
+  const canvas=page.locator('.atSky>canvas')
+  await page.waitForTimeout(450)
+  const box=await canvas.boundingBox()
+  const x=Math.floor(box.width/2)+126,y=Math.ceil(box.height/2)-64
+  // 从初始视角用独立的正射逆变换求期望地理坐标。
+  const rad=Math.PI/180
+  const radius=box.height*.424
+  const dx=(x-Math.round(box.width)/2)/radius,dy=(Math.round(box.height)/2-y)/radius
+  const dz=Math.sqrt(1-dx*dx-dy*dy)
+  const lat=Math.asin(dy*Math.cos(27*rad)+dz*Math.sin(27*rad))/rad
+  const lon=104+Math.atan2(dx,dz*Math.cos(27*rad)-dy*Math.sin(27*rad))/rad
+  await page.mouse.move(box.x+x,box.y+y)
+  for(let i=0;i<6;i++){
+   await page.mouse.wheel(0,-110)
+   await page.waitForTimeout(110)
+  }
+  await page.waitForSelector('#street.shown')
+  const drift=await page.evaluate(({lat,lon,x,y})=>testView.latLngToContainerPoint([lat,lon]).distanceTo(L.point(x,y)),{lat,lon,x,y})
+  console.log('非中心滚轮缩放，指针偏差（像素）',drift)
+  assert(drift<6)
+  for(let i=0;i<4;i++)await page.mouse.wheel(0,110)
+  await page.waitForSelector('#street',{state:'hidden'})
+  await page.reload({waitUntil:'domcontentloaded',timeout:60000})
+  await page.waitForFunction(()=>document.querySelector('.atSky canvas')?.width>400)
+  await page.evaluate(()=>L.Map.addInitHook(function(){window.testView=this}))
+  await page.waitForTimeout(450)
+  await page.mouse.dblclick(Math.round(box.x+x),Math.round(box.y+y))
+  await page.waitForSelector('#street.shown')
+  const center=await page.evaluate(()=>testView.getCenter())
+  console.log('双击中心与期望坐标',center,[lat,lon])
+  assert(Math.hypot(center.lng-lon,center.lat-lat)<.005)
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('#street',{state:'hidden'})
+  await page.fill('.atSearch input','NVIDIA')
+  await page.click('.atSearch button')
+  await page.locator('#atResults button').filter({hasText:'总部坐标'}).first().click()
+  assert(await page.locator('#atCompanies a[href*="Q182477"]').count())
+  await page.click('#atCompanies button:has-text("加入心愿")')
+  await page.selectOption('#atLayer','心愿地图')
+  assert.match(await page.innerText('#atInsight'),/Nvidia/i)
+  await page.selectOption('#atLayer','产业链')
+  assert(await page.locator('#atInsight a').count()>1)
+  await page.selectOption('#atLayer','新闻热力')
+  await page.selectOption('#atDays','30')
+  await page.selectOption('#atLayer','时间机器')
+  await page.fill('#atPeriod input','1950')
+  await page.waitForTimeout(300)
+  assert.match(await page.innerText('#atPeriod output'),/1950/)
+  await page.selectOption('#atLayer','全球机构')
+  await page.click('#atIndustry summary')
+  await page.check('#atIndustry [value="半导体"]')
+  await page.check('#atIndustry [value="机器人"]')
+  assert.equal(await page.locator('#atIndustry :checked').count(),2)
+  await page.click('#myMode')
+  await page.setInputFiles('#atTrack',{name:'路线.gpx',mimeType:'application/gpx+xml',buffer:Buffer.from('<gpx><trk><trkseg><trkpt lat="31.2" lon="121.4"/><trkpt lat="31.3" lon="121.5"/></trkseg></trk></gpx>')})
+  await page.waitForSelector('#atCard h2:has-text("路线.gpx")')
+  await page.click('#addPlace')
+  await page.fill('[name=place]','两张照片')
+  await page.setInputFiles('[name=photo]',['earth-day.jpg','earth-night.jpg'].map(n=>path.join(__dirname,'../assets',n)))
+  await page.waitForSelector('#photoPreview:visible')
+  await page.click('.atEditor .primary')
+  await page.click('.albumNext')
+  assert.match(await page.innerText('.albumNext'),/2 \/ 2/)
+  await page.click('#atPlay')
+  await page.click('#atPlay')
+  assert.deepEqual(errors,[])
+  console.log('反向切换、企业、行业多选、热力、产业链、时间轴、心愿、GPX、相册和回放通过')
+ }finally{await browser.close()}
+}
+check().catch(error=>{console.error(error);process.exitCode=1})
