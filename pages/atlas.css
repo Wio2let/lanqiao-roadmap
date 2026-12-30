@@ -27,19 +27,59 @@ body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
  box-shadow:var(--glass-shadow);backdrop-filter:var(--frost);isolation:isolate
 }
 .atSky{overflow:hidden;position:relative;background:#050c1d;min-height:0}
-.atSky canvas,#street{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.atSky canvas{cursor:grab;touch-action:none}
-.atSky canvas:active{cursor:grabbing}
-.atBar,.atZoom,#atClock{position:absolute;z-index:1}
-.atBar{top:16px;left:16px;gap:6px}
-.atZoom{right:16px;bottom:28px;flex-direction:column;gap:6px}
-.atSky button{background:#bce6ff1c;color:white;border-color:#e4f3ff54;backdrop-filter:blur(18px);box-shadow:inset 0 1px 2px #ffffff40,0 4px 16px #0003}
-.atSky button:hover,.atSky:has(canvas[hidden]) button{background:#122848bf}
-.atZoom button{width:42px;height:42px;font-size:20px;padding:0}
+.atSky>canvas,#street{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.atSky>canvas{cursor:grab;touch-action:none}
+.atSky>canvas:active{cursor:grabbing}
+.atSky{
+ --map-glass:linear-gradient(155deg,#38536aa8,#0f233bda);
+ --map-rim:inset 0 1px 1px #ffffff65,inset 0 -1px 1px #00132e33,0 4px 14px #06193720;
+}
+.atBar,.atOptions,.atZoom,#atClock,#metroStatus{position:absolute;z-index:1}
+.atBar,.atOptions{display:flex;gap:7px;top:16px}
+.atBar{left:16px}
+.atOptions{right:16px}
+.atSky :is(.atBar,.atOptions) button,.atZoom,#metroStatus,.atSky #atStyle{
+ color:white;background:var(--map-glass);border:1px solid #ffffff48;
+ backdrop-filter:blur(24px) saturate(155%);box-shadow:var(--map-rim)
+}
+.atSky :is(.atBar,.atOptions) button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:40px;padding:0 14px;font-weight:550;font-size:14px
+}
+.atSky :is(.atBar,.atOptions) button:hover{background:#163d62cc}
+.atSky .atOptions button:is([aria-expanded=true],[aria-pressed=true]){background:#eaf7fff5;color:#0d538d}
+.atSky .atOptions button span{color:inherit}
+.atlas .atZoom{right:16px;bottom:30px;flex-direction:column;gap:0;border-radius:24px;overflow:hidden}
+.atlas .atZoom button{
+ box-sizing:border-box;width:44px;height:44px;min-height:0;padding:0;
+ display:grid;place-items:center;position:relative;background:transparent;box-shadow:none;border:0;
+ border-radius:0;color:white
+}
+.atZoom button::before,.atZoom button[data-zoom=in]::after{
+ content:"";display:block;position:absolute;width:16px;height:2px;border-radius:4px;
+ background:currentColor;inset:0;margin:auto
+}
+.atZoom button[data-zoom=in]::after{transform:rotate(90deg)}
+.atZoom::before{content:"";position:absolute;top:50%;left:9px;right:9px;height:1px;background:#ffffff42}
+@media(max-width:600px){.atSky:has(#atStyle:not([hidden])) .atZoom{visibility:hidden}}
+.atlas .atZoom button:hover{background:#ffffff24}
+.atZoom button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 #atClock{bottom:18px;left:20px;font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#bad9ff;text-shadow:0 1px 3px black;pointer-events:none}
+#metroStatus{bottom:30px;left:14px;padding:8px 13px;border-radius:20px;font-size:12px;max-width:calc(100% - 100px);pointer-events:none}
 .atlas aside{padding:17px;overflow:auto;scrollbar-width:thin}
 .atSearch input,.atPair label{min-width:0;flex:1}
-.atSearch{margin-bottom:14px}
+.atlas .atSearch{padding:4px 5px;gap:4px;margin-bottom:14px;border-radius:26px;background:var(--fog);box-shadow:var(--rim);border:1px solid var(--keyline)}
+.atlas .atSearch:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.atlas .atSearch input,.atlas .atSearch select:not([multiple]):not([size]){
+ box-shadow:none;border:0;background-color:transparent;min-height:38px;font-size:14px;padding:6px
+}
+.atlas .atSearch input:focus{outline:none}
+.atlas .atSearch select:not([multiple]):not([size]){width:70px;padding-left:10px;padding-right:22px;color:var(--link)}
+.atlas .atSearch button{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;background:var(--paper);color:var(--link)}
+#atResults button{display:grid;gap:3px;font-weight:400;border-radius:16px;white-space:normal}
+#atResults button strong{font-weight:600}
+#atResults button small{font-size:12px}
+#atResults:not(:empty){font-size:13px;color:var(--sub);scrollbar-width:thin}
 #atIndustry{width:100%;padding:10px 34px 10px 15px;margin-bottom:12px;cursor:pointer;font-size:14px}
 .atCover{display:grid;place-items:center;color:white;font-size:14px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(0deg,#00214e66,#4b8af511),url(../assets/earth-night.jpg) center/cover;aspect-ratio:2}
 .atCover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
@@ -71,10 +111,13 @@ body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
  .atTray button{flex:1}
  .atBottom{justify-content:center}
  #atStats{width:100%;text-align:center;font-size:13px}
- .atZoom{right:9px;bottom:26px}
- .atZoom button{height:36px;min-height:36px;width:36px}
- .atBar{top:10px;left:10px}
- .atBar button{font-size:12px;padding:8px 12px;min-height:34px}
+ .atlas .atZoom{right:9px;bottom:25px}
+ .atlas .atZoom button{width:38px;height:38px}
+ .atBar,.atOptions{top:10px;gap:5px}
+ .atBar{left:10px}
+ .atOptions{right:10px}
+ .atSky :is(.atBar,.atOptions) button{font-size:12px;padding:0 10px;min-height:35px;gap:4px}
+ .atOptions #metroButton span{display:none}
  #atClock{left:14px;font-size:11px}
 }
 
@@ -82,18 +125,46 @@ body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
 #street{opacity:0;transition:opacity .38s ease;pointer-events:none;background:#10284a}
 .atSky.flat #street{pointer-events:auto}
 #street.shown{opacity:1}
-.atSky.flat .atBar button,.atSky.flat .atZoom button,.atSky.flat #atStyle summary{background:#122848c9}
 .atSky[data-theme="夜景"] .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.78)}
 .atSky[data-theme="数字地球"] .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) saturate(1.6)}
 .atCount.leaflet-tooltip{padding:0;background:none;color:white;border:none;box-shadow:none;font-weight:700}
-.atlas #atStyle{position:absolute;z-index:3;top:16px;right:14px;color:white;max-width:200px}
-#atStyle summary{list-style:none;border-radius:25px;background:#16407177;padding:10px 15px;box-shadow:var(--rim);cursor:pointer;backdrop-filter:blur(16px)}
-#atStyle[open]{display:grid;gap:9px;border:1px solid #ffffff54;border-radius:24px;background:#10233be6;backdrop-filter:blur(26px);padding:8px;box-shadow:var(--glass-shadow)}
-#atStyle[open] summary{padding:6px 12px;text-align:right}
-#atStyle label{display:flex;align-items:center;gap:7px;font-size:14px;padding:0 9px}
+.atSky #atStyle{
+ position:absolute;z-index:4;top:64px;right:14px;width:min(286px,calc(100% - 24px));
+ max-height:calc(100% - 78px);overflow:auto;box-sizing:border-box;
+ padding:14px 15px 12px;background:linear-gradient(145deg,#263d59eb,#0b1b30e6);
+ border-radius:24px;animation:glassPour .24s var(--spring);transform-origin:top right
+}
+#atStyle .themeTiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding-bottom:12px;border-bottom:1px solid #ffffff24}
+#atStyle .themeTiles button{
+ display:grid;justify-items:center;gap:6px;min-height:0;border-radius:11px;
+ padding:3px 0;box-shadow:none;background:transparent;font-size:12px;color:#d3dfec;font-weight:500;border:none
+}
+.themeTiles i{width:100%;height:36px;border-radius:10px;background:url(../assets/earth-day.jpg) 79% 37%/300% auto;box-shadow:inset 0 0 0 1px #ffffff3b}
+.themeTiles [data-theme="夜景"] i{background-image:url(../assets/earth-night.jpg)}
+.themeTiles [data-theme="卫星"] i{background-position:56% 29%;background-size:630%}
+.themeTiles [data-theme="数字地球"] i{background:repeating-linear-gradient(0deg,#55d8ff52 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#55d8ff52 0 1px,transparent 1px 8px),#054470}
+.themeTiles [data-theme="行政地图"] i{background:linear-gradient(122deg,#9bd7de 35%,#fff 36% 38%,#c5e2b0 39% 65%,#fff 66% 68%,#efdbaa 69%)}
+#atStyle .themeTiles button:is(:hover,[aria-pressed=true]){color:white}
+.themeTiles button[aria-pressed=true] i{outline:2px solid #92dfff;outline-offset:1px}
+.atlas #atStyle label{display:flex;align-items:center;justify-content:space-between;height:42px;margin:0;font-size:14px;padding:0 3px;color:white;font-weight:500}
+.atlas #atStyle input[role=switch]{appearance:none;flex:none;width:40px;height:23px;min-height:0;display:block;position:relative;inset:auto;margin:0;padding:0;background:#ffffff32;border:1px solid #ffffff2e;border-radius:18px;box-shadow:inset 0 1px 3px #081a344d}
+.atlas #atStyle input[role=switch]:checked{background:#1884ed}
+.atlas #atStyle input[role=switch]::before{display:none}
+.atlas #atStyle input[role=switch]::after{
+ content:"";position:absolute;inset:2px auto auto 2px;width:17px;height:17px;border:0;opacity:1;
+ transform:none;rotate:none;scale:1;translate:0;border-radius:50%;background:white;
+ box-shadow:0 2px 4px #00112e55;transition:translate .24s var(--spring)
+}
+.atlas #atStyle input[role=switch]:checked::after{translate:17px 0}
+.atlas #atStyle #atTour{background:#ffffff1c;box-shadow:inset 0 1px 1px #ffffff2b;border:1px solid #ffffff30;color:white;border-radius:15px;width:100%;display:flex;justify-content:center;min-height:38px;font-weight:500;margin-top:4px}
+.atlas #atStyle #atTour:hover{background:#ffffff30}
+#street .railLabel{background:var(--open-bg);color:var(--ink);font:600 12px system-ui;padding:4px 8px;border:0;box-shadow:var(--depth);border-radius:10px}
+#street .atDropPin{background:none;border:0}
+.atDropPin::before{content:"";display:block;width:22px;height:22px;box-sizing:content-box;background:radial-gradient(circle,#fff 0 25%,#d43542 28%);border:2px solid white;border-radius:50% 50% 0 50%;transform:rotate(45deg);box-shadow:2px 2px 8px #00193252}
+.stationRoutes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stationRoutes a{font-size:13px;color:var(--ink);background:var(--paper);padding:6px 10px;border-radius:10px;border-left:5px solid var(--rail,var(--link))}
 .atlas input[type=checkbox]{padding:0;min-height:0}
 .atlas select{width:100%;padding:10px 36px 10px 14px;border-radius:24px}
-#atStyle select{color:white;background-color:#ffffff17}
 #atLayer,#atChain,#atDays,#atPeriod,#atIndustry,#atSize{display:block;margin:0 0 10px}
 #atIndustry{box-sizing:border-box;border:1px solid var(--keyline);box-shadow:var(--rim);background:var(--ice);padding:10px 14px;border-radius:22px}
 #atIndustry summary{color:var(--link)}
@@ -115,19 +186,12 @@ body[data-page="atlas"] main.wrap{width:min(1480px,96%);max-width:none}
 .atlas aside{min-width:0}
 .atlas .atTop .atTray{min-width:0}
 @media(max-width:600px){
- #atStyle{font-size:13px}
- .atlas #atStyle{top:10px;right:9px}
- #atStyle summary{padding:9px 12px}
+ .atSky #atStyle{top:53px;right:10px;max-height:calc(100% - 65px);padding:11px 13px}
 }
-.still #street{transition:none}
-@media(prefers-reduced-motion:reduce){#street{transition:none}}
-.tripChart{display:flex;align-items:flex-end;gap:3px;color:var(--sub)}
-.tripChart span{flex:1;text-align:center;font-size:11px}
-.tripChart span::before{content:'';display:block;height:var(--month);margin-bottom:4px;border-radius:7px;background:var(--link);box-shadow:var(--rim)}
-#atIndustry summary{padding:1px 4px}
-.atlas #atStyle:not([open]){padding:0;background:none;box-shadow:none;border:0}
-.atlas #atStyle summary{margin:0}
-.atlas #atStyle[open] select{color:#fff;background-color:#163560}
+@media(max-width:360px){
+ .atSky :is(.atBar,.atOptions) button{padding-inline:7px}
+ .atSky #viewSettings svg{display:none}
+}
 .atOffice.leaflet-tooltip{font:600 13px system-ui;color:var(--ink);border:1px solid var(--keyline);background:var(--open-bg);border-radius:16px;padding:6px 11px;backdrop-filter:var(--frost);box-shadow:var(--glass-shadow)}
 #atCompanies .companySites button[aria-pressed=true]{color:var(--link);font-weight:700;background:var(--fog)}
 #atCompanies .companySites{max-height:210px}

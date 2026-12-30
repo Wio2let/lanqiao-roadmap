@@ -24,6 +24,8 @@
 
 ## 本地验证和发布
 
+- 地图搜索在 pages/place-search.js，保留企业与城市名录，按用户提交查询 Photon、维基百科地理条目及 Open-Meteo。pages/metro.js 按需加载站点，开启二维地铁图层时才解压轨道几何。数据来自 2026-12-30 的 OpenStreetMap route=subway 关系，ODbL 1.0，原始 Overpass 查询与生成步骤见 scripts/metro.py。更新时一起替换 data/metro-stations.gz、data/metro-tracks.gz，更新 metro.js 的快照版本和页面署名日期。node tests/metro.cjs 检查中外站点、开关和菜单布局。
+
 - 访客中心入口 #visitors，pages/visitors.js 复用星迹地球。components/visits.js 的 visitService 为空时关闭采集。客户端在同意后统计可见时长，每次设备定位授权只作用于当前页面。服务端为 analytics/worker.mjs，D1 绑定 DB，schema.sql 建表。读取须通过 OWNER_DIGEST 验证，正式密钥和部署用摘要文件存放在仓库外，禁止发布。登录不持久化，五分钟无操作锁定。快照、访客记录和密钥不得写入 Git 或测试日志。使用 Playwright Core 和 Miniflare 运行 node tests/visitors.cjs，测试使用独立临时数据库及模拟定位。
 
 - 企业检索扩展在 pages/companies.js、company-profiles.js、catalog.js。data/companies.json 来自 scripts/companies.py，关联 ROR 2.17 的 parent 关系、别名及维基数据公司条目。子公司、办公室、品牌地点与法律分公司分别标记，未核实独立坐标时共用城市点。改动后运行 node tests/companies.cjs 和 tests/atlas-v2.cjs。catalog.js 的版本参数须在 atlas.js 与 explore.js 同步。

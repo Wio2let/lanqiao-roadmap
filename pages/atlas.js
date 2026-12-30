@@ -1,8 +1,9 @@
-import {createView} from './atlas-view.js?v=3'
+import {createView} from './atlas-view.js?v=4'
+import {placeSearch} from './place-search.js?v=1'
 import {companyNews,connections} from './companies.js'
-import {cities,findPlaces,landmarkFor} from './places.js'
+import {cities,landmarkFor} from './places.js'
 import {journal,photograph,backup,restore} from './journal.js?v=2'
-import {directory,loadCatalog,searchDirectory,site,topics,renderDirectory} from './catalog.js?v=3'
+import {directory,loadCatalog,site,topics,renderDirectory} from './catalog.js?v=3'
 import {chains,showChain,heatmap,places,townLabel,readTrack} from './explore.js?v=3'
 
 function nearest(lon,lat){
@@ -19,7 +20,7 @@ const coords=p=>p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'°'
 const currentYear=new Date().getFullYear()
 
 export async function openAtlas(root){
- for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=3']){
+ for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=4']){
   if(document.querySelector('link[href="'+file+'"]'))continue
   const link=document.createElement('link')
   link.rel='stylesheet'
@@ -35,16 +36,32 @@ export async function openAtlas(root){
     <canvas aria-label="地球，拖动旋转，滚轮缩放，点选位置" tabindex="0"></canvas>
     <div id="street" hidden></div>
     <div class="atBar"><button id="viewMode">二维地图</button><button id="here">我的位置</button></div>
-    <details id="atStyle"><summary>视图</summary>
-    <select aria-label="地球主题"><option>真实地球</option><option>夜景</option><option>卫星</option><option>数字地球</option><option>行政地图</option></select>
-    <label><input type="checkbox" id="atClouds" checked> 动态云层</label>
-    <label><input type="checkbox" id="atSpin"> 自动旋转</label>
-    <button id="atTour">城市巡航</button></details>
-    <div class="atZoom"><button aria-label="放大">＋</button><button aria-label="缩小">−</button></div>
+    <div class="atOptions">
+     <button id="metroButton" aria-label="地铁线路" aria-pressed="false" title="地铁线路">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M9 15h.2M15 15h.2M9 18l-3 3m9-3 3 3"/></svg><span>地铁</span>
+     </button>
+     <button id="viewSettings" aria-controls="atStyle" aria-expanded="false">${icon('layers',18)}视图</button>
+    </div>
+    <div id="atStyle" hidden>
+     <div class="themeTiles" role="group" aria-label="地图主题">
+      ${['真实地球','夜景','卫星','数字地球','行政地图'].map((name,i)=>'<button data-theme="'+name+'"><i></i>'+['真实','夜景','卫星','数字','行政'][i]+'</button>').join('')}
+     </div>
+     <label>地铁线路<input id="atMetro" type="checkbox" role="switch"></label>
+     <label>动态云层<input id="atClouds" type="checkbox" role="switch" checked></label>
+     <label>自动旋转<input id="atSpin" type="checkbox" role="switch"></label>
+     <button id="atTour">城市巡航</button>
+    </div>
+    <div class="atZoom"><button aria-label="放大" data-zoom="in"></button><button aria-label="缩小" data-zoom="out"></button></div>
+    <div id="metroStatus" hidden role="status"></div>
     <div id="atClock"></div>
    </div>
    <aside>
-    <form class="atSearch"><input type="search" placeholder="搜索城市、公司或机构" aria-label="搜索城市、公司或机构" required maxlength="70"><button>搜索</button></form>
+    <form class="atSearch">
+     <select aria-label="搜索范围"><option value="all">综合</option><option value="place">地点</option><option value="metro">地铁</option><option value="company">机构</option></select>
+     <input type="search" placeholder="地址、地标、车站、公司" aria-label="搜索地点或机构" required maxlength="120">
+     <button aria-label="搜索">${icon('search',19)}</button>
+    </form>
+    <div id="atResults" aria-live="polite"></div>
     <div id="atTech">
      <select id="atLayer" aria-label="科技图层"><option>全球机构</option><option>新闻热力</option><option>产业链</option><option>时间机器</option><option>心愿地图</option></select>
      <small id="atSize">正在加载机构名录…</small>
@@ -58,14 +75,13 @@ export async function openAtlas(root){
      <div id="atInsight"></div>
     </div>
     <div id="atTrips" hidden><select id="tripYear" aria-label="年度回顾"><option value="">全部年份</option></select><input type="month" aria-label="按月份筛选"><button id="atPlay">轨迹回放</button><button id="atGpx">导入 GPX</button><input type="file" hidden accept=".gpx" id="atTrack"></div>
-    <div id="atResults"></div>
     <div id="atCard"></div>
     <div id="atCompanies"></div><div id="atlasNews"></div>
    </aside>
   </div>
   <div class="atBottom"><span id="atStats"></span><button id="atExport">导出 ZIP</button><button id="atImport">导入备份</button>
    <input hidden type="file" id="atFile" accept=".zip"></div>
-  <small class="atCredits">足迹与照片保存在本浏览器，请定期导出。地点间连线为示意。名录 · <a href="https://zenodo.org/records/25205091">ROR 2.17</a> / <a href="https://www.szse.cn/market/product/stock/list/index.html">深交所</a> / Wikidata　城市 · Open-Meteo / <a href="https://www.geonames.org/">GeoNames</a>　边界示意 · Natural Earth　影像 · NASA / three-globe　地标 · Wikipedia</small>
+  <small class="atCredits">足迹与照片保存在本浏览器，请定期导出。地点间连线为示意。地点 · Photon / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a>　地铁 · <a href="data/metro-stations.gz">站点</a> / <a href="data/metro-tracks.gz">线路</a>（2026-12-30，<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>）　名录 · <a href="https://zenodo.org/records/25205091">ROR 2.17</a> / <a href="https://www.szse.cn/market/product/stock/list/index.html">深交所</a> / Wikidata　城市 · Open-Meteo / <a href="https://www.geonames.org/">GeoNames</a>　边界示意 · Natural Earth　影像 · NASA / three-globe　地标 · Wikipedia</small>
   <div id="atToast" role="status" hidden></div>
   <dialog class="atEditor"><form>
    <div class="atTop"><h2>记录足迹</h2><button type="button" id="cancelPlace" aria-label="关闭">×</button></div>
@@ -84,7 +100,7 @@ export async function openAtlas(root){
  const el=selector=>root.querySelector(selector)
  const eventScope=new AbortController()
  let selected=cities[1],records=[],personal=false,objectUrl,previewUrl,editing,photo
- let searchIndex=0,photoIndex=0,toastTimer,cardIndex=0
+ let photoIndex=0,toastTimer,cardIndex=0
  const editor=el('.atEditor'),form=editor.querySelector('form'),fields=form.elements
  const view=createView(el,choose,locate,message,eventScope.signal)
  const alive=()=>!eventScope.signal.aborted
@@ -117,17 +133,20 @@ export async function openAtlas(root){
   delete root.atlasCleanup
  }
  function locate(lon,lat){
-  choose({name:nearest(lon,lat)||'选定位置',lon,lat})
+  choose({name:nearest(lon,lat)||'选定位置',lon,lat,picked:true})
  }
  function choose(point){
   selected=point
-  el('#atResults').replaceChildren()
-  searchIndex++
+  cancelSearch()
   render()
   if(point.entry&&!personal&&!point.entry.parent&&connections(point.entry).length>1)view.network(point)
+  else if(point.zoom){
+   if(point.routes)setMetro(true,false)
+   view.dive(point)
+  }
   else if(point.entry)view.dive(point)
   else view.focus(point)
-  if(point.entry){
+  if(point.entry||point.zoom){
    const panel=el('aside')
    panel.scrollTop=el('#atCard').getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-12
   }
@@ -135,7 +154,7 @@ export async function openAtlas(root){
  function drawMarkers(){
   const companySites=!personal&&selected.entry?connections(selected.entry):[]
   const points=personal?[...journeys]:companySites.length>1?companySites.map(site):[...shown,...sites]
-  if(!points.includes(selected)&&selected.name!=='暂无匹配'&&(!personal||selected.id||selected.name==='选定位置')){
+  if(!points.includes(selected)&&selected.name!=='暂无匹配'&&(!personal||selected.id||selected.picked||selected.zoom)){
    const same=points.findIndex(p=>p.entry&&p.entry===selected.entry)
    if(same>=0)points[same]=selected
    else points.push(selected)
@@ -259,6 +278,30 @@ export async function openAtlas(root){
    }
   }else el('#atVisit').onclick=()=>edit(item)
   renderDirectory(el('#atCompanies'),personal?{}:item,filters,year,choose,toggleWish,wishes.has(item.entry?.key))
+  if(item.zoom){
+   box.querySelector('.atCover').remove()
+   const links=document.createElement('div')
+   links.className='stationRoutes'
+   for(const route of item.routes||[]){
+    const link=document.createElement('a')
+    link.textContent=route.name+' ↗'
+    link.href='https://www.openstreetmap.org/relation/'+route.id
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    link.style.setProperty('--rail',route.color)
+    links.append(link)
+   }
+   if(item.url){
+    const osm=document.createElement('a')
+    osm.href=item.url
+    osm.target='_blank'
+    osm.rel='noopener noreferrer'
+    osm.textContent=item.kind+' · '+(item.provider||'OpenStreetMap')+' ↗'
+    links.append(osm)
+   }
+   box.append(links)
+   return
+  }
   if(item.entry){
    const cover=box.querySelector('.atCover')
    cover.remove()
@@ -448,33 +491,12 @@ export async function openAtlas(root){
    if(alive())locate(position.coords.longitude,position.coords.latitude)
   },()=>message('未取得位置，可搜索城市或点选地图。'),{timeout:10000})
  }
- el('.atSearch').onsubmit=async e=>{
-  e.preventDefault()
-  const term=e.target.querySelector('input').value.trim()
-  if(!term)return
-  const index=++searchIndex
-  const results=el('#atResults')
-  results.textContent='正在搜索…'
-  try{
-   await loadCatalog().catch(()=>{})
-   const local=searchDirectory(term)
-   const found=local.length?local:await findPlaces(term)
-   if(!alive()||index!==searchIndex)return
-   results.replaceChildren()
-   function openResult(place){
-    if(place.entry)personal=false
-    choose(place)
-   }
-   if(found.length===1)return openResult(found[0])
-   if(!found.length)results.textContent='未找到，请换个名称或在地图上点选。'
-   for(const place of found){
-    const button=document.createElement('button')
-    button.textContent=townLabel(place)
-    button.onclick=()=>openResult(place)
-    results.append(button)
-   }
-  }catch{if(index===searchIndex)results.textContent='在线检索暂不可用，可直接点选地图。'}
- }
+ const cancelSearch=placeSearch(el('.atSearch'),el('#atResults'),point=>{
+  stopPlay()
+   if(point.entry)personal=false
+  choose(point)
+  if(point.zoom&&innerWidth<=850)el('.atSky').scrollIntoView({block:'center',behavior:quietGlass()?'instant':'smooth'})
+ },eventScope.signal)
  function stopPlay(){
   clearInterval(playTimer)
   playTimer=null
@@ -572,13 +594,37 @@ export async function openAtlas(root){
   clearTimeout(routeTimer)
   routeTimer=setTimeout(()=>updateLayer(false),110)
  }
+ const settings=el('#atStyle')
+ const trigger=el('#viewSettings')
+ function panelOpen(open){
+  settings.hidden=!open
+  trigger.setAttribute('aria-expanded',open)
+ }
+ trigger.onclick=()=>panelOpen(settings.hidden)
+ document.addEventListener('pointerdown',e=>{
+  if(!settings.hidden&&!settings.contains(e.target)&&!trigger.contains(e.target))panelOpen(false)
+ },{signal:eventScope.signal})
+ let style=preference('atlas-theme')||'真实地球'
  function appearance(){
-  const style=el('#atStyle select').value
+  for(const button of settings.querySelectorAll('[data-theme]'))button.setAttribute('aria-pressed',button.dataset.theme===style)
   preference('atlas-theme',style)
   view.style(style,el('#atClouds').checked,el('#atSpin').checked)
  }
- el('#atStyle select').value=preference('atlas-theme')||'真实地球'
- el('#atStyle').onchange=appearance
+ for(const button of settings.querySelectorAll('[data-theme]'))button.onclick=()=>{
+  style=button.dataset.theme
+  appearance()
+ }
+ el('#atClouds').onchange=appearance
+ el('#atSpin').onchange=appearance
+ function setMetro(enabled,navigate){
+  el('#atMetro').checked=enabled
+  el('#metroButton').setAttribute('aria-pressed',enabled)
+  preference('atlas-metro',enabled)
+  view.metro(enabled,navigate)
+ }
+ el('#metroButton').onclick=()=>setMetro(!el('#atMetro').checked,true)
+ el('#atMetro').onchange=e=>setMetro(e.target.checked,true)
+ setMetro(preference('atlas-metro')===true,false)
  appearance()
  el('#atTour').onclick=()=>play(false)
  el('#atPlay').onclick=()=>play(true)
@@ -608,8 +654,8 @@ export async function openAtlas(root){
  }
  document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||editor.open||event.defaultPrevented)return
+  if(!settings.hidden){panelOpen(false);trigger.focus();return}
   stopPlay()
-  el('#atStyle').open=false
   view.back()
  },{signal:eventScope.signal})
  document.addEventListener('news-updated',()=>{

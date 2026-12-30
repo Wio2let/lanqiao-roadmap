@@ -1,4 +1,5 @@
 import {makeEarth} from './earth.js?v=2'
+import {transitLayer} from './metro.js'
 import '../runtime/atlas/leaflet.js'
 
 const latlng=point=>[point.lat,point.lon]
@@ -7,12 +8,14 @@ export function createView(el,choose,locate,message,signal){
  const canvas=el('canvas'),street=el('#street'),sky=el('.atSky')
  let map,layer,tiles,wait,transition,visible=false,crossing=false,mouse,theme='真实地球',returnZoom=2.8
  let points=[],route=[],chosen,heat=new Map(),links=[]
+ let updateTransit,showMetro=false
  const earth=makeEarth(canvas,choose,locate,enter)
  const control=el('#viewMode')
  function setMode(flat){
   visible=flat
   control.textContent=flat?'三维地球':'二维地图'
   el('#atClock').hidden=flat
+  el('#metroStatus').hidden=!flat||!showMetro
   sky.classList.toggle('flat',flat)
  }
  function drawMap(){
@@ -36,6 +39,14 @@ export function createView(el,choose,locate,message,signal){
   const dense=points.length>1200
   for(const p of points){
    if(!bounds.contains(latlng(p))||dense&&!detail&&p.entry&&p!==chosen)continue
+   if(showMetro&&p!==chosen&&!p.id&&!network)continue
+   if(p===chosen&&(p.zoom||p.picked)){
+    const label=document.createElement('span')
+    label.textContent=p.name
+    L.marker(latlng(p),{icon:L.divIcon({className:'atDropPin',iconSize:[26,32],iconAnchor:[13,32]})})
+     .bindTooltip(label,{permanent:true,direction:'top',offset:[0,-32],className:'atOffice'}).addTo(layer)
+    continue
+   }
    const pixel=map.latLngToContainerPoint(latlng(p))
    const size=detail?38:48
    const i=Math.floor(pixel.x/size),j=Math.floor(pixel.y/size)
@@ -98,6 +109,7 @@ export function createView(el,choose,locate,message,signal){
   if(!map){
    map=L.map(street,{zoomControl:false,worldCopyJump:true,scrollWheelZoom:false,minZoom:0,maxZoom:19,zoomSnap:.25,zoomAnimation:false})
    layer=L.layerGroup().addTo(map)
+   updateTransit=transitLayer(map,choose,el('#metroStatus'))
    map.on('click',e=>locate(e.latlng.wrap().lng,e.latlng.lat))
    map.on('moveend',drawMap)
    map.on('zoomend',()=>{
@@ -115,6 +127,7 @@ export function createView(el,choose,locate,message,signal){
   const projected=map.project(latlng(point),zoom).subtract(anchor).add(size.divideBy(2))
   map.setView(map.unproject(projected,zoom),zoom,{animate:false})
   if(!tiles)baseLayer()
+  updateTransit(showMetro,chosen)
   drawMap()
   crossing=false
   mouse=anchor
@@ -171,7 +184,8 @@ export function createView(el,choose,locate,message,signal){
  },{signal,passive:true})
  control.onclick=()=>visible?leave():enter(chosen)
  el('.atZoom').onclick=e=>{
-  if(e.target.closest('button'))zoom(e.target.textContent==='＋'?1.55:1/1.55)
+  const button=e.target.closest('[data-zoom]')
+  if(button)zoom(button.dataset.zoom==='in'?1.55:1/1.55)
  }
  signal.addEventListener('abort',()=>{
   clearTimeout(wait)
@@ -194,6 +208,18 @@ export function createView(el,choose,locate,message,signal){
    const globe=all.length>1200?all.filter(p=>!p.entry||p===active):all
   const featured=active.name==='暂无匹配'?[]:[active]
    earth.set([...new Set([...featured,...hot.keys(),...globe.slice(0,300)])],path,active,hot,edges)
+   if(visible&&showMetro)updateTransit(true,chosen)
+   drawMap()
+  },
+  metro(enabled,navigate){
+   showMetro=enabled
+   if(enabled&&navigate&&!visible){
+    enter(chosen,null,null,true,chosen.zoom||11)
+    return
+   }
+   if(!visible)return
+   if(enabled&&navigate&&map.getZoom()<9)map.setView(map.getCenter(),11)
+   updateTransit(enabled,chosen)
    drawMap()
   },
   style(mode,clouds,spin){
@@ -215,8 +241,9 @@ export function createView(el,choose,locate,message,signal){
   },
   dive(point){
    returnZoom=2.8
-   if(visible)map.setView(latlng(point),point.entry?.qid?16:10)
-   else enter(point,null,null,true,point.entry?.qid?16:10)
+   const level=point.zoom||(point.entry?.qid?16:10)
+   if(visible)map.setView(latlng(point),level)
+   else enter(point,null,null,true,level)
   },
   back(){if(visible)leave();else earth.resume(chosen,null,null,1)}
  }
