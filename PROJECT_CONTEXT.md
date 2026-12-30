@@ -24,6 +24,8 @@
 
 ## 本地验证和发布
 
+- 访客中心入口 #visitors，pages/visitors.js 复用星迹地球。components/visits.js 的 visitService 为空时关闭采集。客户端在同意后统计可见时长，每次设备定位授权只作用于当前页面。服务端为 analytics/worker.mjs，D1 绑定 DB，schema.sql 建表。读取须通过 OWNER_DIGEST 验证，正式密钥和部署用摘要文件存放在仓库外，禁止发布。登录不持久化，五分钟无操作锁定。快照、访客记录和密钥不得写入 Git 或测试日志。使用 Playwright Core 和 Miniflare 运行 node tests/visitors.cjs，测试使用独立临时数据库及模拟定位。
+
 - 企业检索扩展在 pages/companies.js、company-profiles.js、catalog.js。data/companies.json 来自 scripts/companies.py，关联 ROR 2.17 的 parent 关系、别名及维基数据公司条目。子公司、办公室、品牌地点与法律分公司分别标记，未核实独立坐标时共用城市点。改动后运行 node tests/companies.cjs 和 tests/atlas-v2.cjs。catalog.js 的版本参数须在 atlas.js 与 explore.js 同步。
 - scripts/company_news.py 在 news.yml 中随原工作流轮换企业关键词组，每次查询一组，保留标题、时间、媒体及 Google 新闻链接。data/company-news.json 为初始快照，news-snapshot 分支用于更新。企业详情合并站内资讯并按名称或产品过滤。
 

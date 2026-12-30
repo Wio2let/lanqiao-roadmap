@@ -24,6 +24,7 @@ function render(animate=false){
  prepareGlassPage(location.hash.slice(1).split('-')[0]||'home',animate)
 }
 function renderPage(){
+ if(main.closeVisitors)main.closeVisitors()
  if(main.atlasCleanup)main.atlasCleanup()
  const match=location.hash.match(/^#([a-z]+)(?:-(\d+))?(?:-(\d+))?$/)
  const page=match?.[1]||'home',day=Number(match?.[2]),sub=Number(match?.[3])
@@ -43,6 +44,15 @@ function renderPage(){
  if(page==='review')return reviewPage()
  if(page==='report')return reportPage()
  if(page==='news')return newsPage()
+ if(page==='visitors'){
+  main.innerHTML='<p role="status">正在载入访客中心…</p>'
+  import('./visitors.js?v=1').then(module=>{
+   if(location.hash==='#visitors')module.openVisitors(main,visitService)
+  }).catch(()=>{
+   if(location.hash==='#visitors')main.innerHTML='<p>访客中心加载失败，请刷新重试。</p>'
+  })
+  return
+ }
  if(page==='atlas'){
   main.innerHTML='<p role="status">正在载入星迹地图…</p>'
   import('./atlas.js?v=3').then(module=>{

@@ -1,0 +1,10 @@
+{
+  "name": "lanqiao-visitor-center",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "SITE_ORIGIN": "https://wio2let.github.io" },
+  "triggers": { "crons": ["21 3 * * *"] }
+}
