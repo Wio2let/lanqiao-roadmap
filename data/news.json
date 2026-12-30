@@ -267,6 +267,20 @@
  },
  {
   "source": "Simon Willison",
+  "title": "Pisco sours! til.simonwillison.net/cocktails/pi...",
+  "summary": "",
+  "date": "2026-12-30T20:00:45.452Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5vxigbhrs2z"
+ },
+ {
+  "source": "Simon Willison",
+  "title": "I've seen both ChatGPT and Claude say things like \"what surprised me most was...\" and I absolutely hate it",
+  "summary": "",
+  "date": "2026-12-30T19:58:25.592Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5vxeavfns2z"
+ },
+ {
+  "source": "Simon Willison",
   "title": "Yes, the shot-scraper multi command was intended for updating documentation screenshots simonwillison.net/2022/Oct/14/... And the new video command is meant to do the same for video demos simonwillison.net/2026/Jun/30/...",
   "summary": "",
   "date": "2026-12-30T06:35:49.295Z",
@@ -390,20 +404,6 @@
   "summary": "",
   "date": "2026-12-21T00:28:32.790Z",
   "url": "https://bsky.app/profile/simonwillison.net/post/3n55bs2obis2c"
- },
- {
-  "source": "Simon Willison",
-  "title": "I packaged Datasette Lite (my Datasette Python web app running in WebAssembly via Pyodide) as a web Component, making it trivial to drop into any web page with any data - here's a video demo datasette.io/videos/day-2...",
-  "summary": "",
-  "date": "2026-12-20T23:15:42.726Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n555pt2hvk2p"
- },
- {
-  "source": "Simon Willison",
-  "title": "Interested!",
-  "summary": "",
-  "date": "2026-12-19T00:54:21.267Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n4ycceimys23"
  },
  {
   "source": "IT之家",
@@ -795,7 +795,7 @@
   "title": "专访美团大模型负责人蔡勋梁：用5万张国产卡搞训练，换来了什么",
   "url": "https://36kr.com/p/4133201263732232",
   "date": "2026-12-29T11:24:46+00:00",
-  "summary": "访谈｜杨轩 李炤锋 文｜李炤锋 编辑｜张雨忻 2023 年选择用国产 AI 芯片训练大模型时，美团 LongCat 大模型负责人蔡勋梁和团队算过一笔账：训练一个100B（千亿）参数级的大模型，需要几千张卡，“几千张卡其实直接用英伟达就行”，但要把模型训到万亿参数，所需的卡量会增加到几万张。 当时，海外高端GPU的供应限…"
+  "summary": "���谈｜杨轩 李炤锋 文｜李炤锋 编辑｜张雨忻 2023 年选择用国产 AI 芯片训练大模型时，美团 LongCat 大模型负责人蔡勋梁和团队算过一笔账：训练一个100B（千亿）参数级的大模型，需要几千张卡，“几千张卡其实直接用英伟达就行”，但要把模型训到万亿参数，所需的卡量会增加到几万张。 当时，海外高端GPU的供…"
  },
  {
   "source": "36氪",
@@ -1259,7 +1259,7 @@
   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether suc",
-  "votes": 7,
+  "votes": 9,
   "url": "https://huggingface.co/papers/2612.46990"
  },
  {
@@ -1267,7 +1267,7 @@
   "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across ",
-  "votes": 3,
+  "votes": 4,
   "url": "https://huggingface.co/papers/2612.46915"
  },
  {
@@ -1307,7 +1307,7 @@
   "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Though diffusion models can generate 360^circ equirectangular projection (ERP) videos, adapting them to specific target domains, such as driving scenes, remains",
-  "votes": 7,
+  "votes": 8,
   "url": "https://huggingface.co/papers/2612.46997"
  },
  {
@@ -1315,7 +1315,7 @@
   "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D ",
-  "votes": 19,
+  "votes": 20,
   "url": "https://huggingface.co/papers/2612.47147"
  },
  {
@@ -1323,7 +1323,7 @@
   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Rec",
-  "votes": 13,
+  "votes": 14,
   "url": "https://huggingface.co/papers/2612.45943"
  },
  {
@@ -1331,24 +1331,24 @@
   "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Robot-use agents place a vision-language model (VLM) inside the control loop, where long chains of thought slow each step and reinforcement learning (RL) is exp",
-  "votes": 3,
+  "votes": 5,
   "url": "https://huggingface.co/papers/2612.46308"
  },
  {
   "source": "Hugging Face",
-  "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+  "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
   "date": "2026-12-28T00:00:00.000Z",
-  "summary": "Test-time scaling is a promising way to improve LLM-based coding agents. However, giving a coding agent more steps or branches does not always improve its repai",
-  "votes": 8,
-  "url": "https://huggingface.co/papers/2612.44936"
+  "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representat",
+  "votes": 3,
+  "url": "https://huggingface.co/papers/2612.45362"
  },
  {
   "source": "Hugging Face",
-  "title": "When Agents Can Rewrite Model Weights",
+  "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
   "date": "2026-12-28T00:00:00.000Z",
-  "summary": "Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult:",
-  "votes": 81,
-  "url": "https://huggingface.co/papers/2612.44245"
+  "summary": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor ma",
+  "votes": 2,
+  "url": "https://huggingface.co/papers/2612.45578"
  },
  {
   "source": "Hugging Face",
@@ -1400,29 +1400,20 @@
  },
  {
   "source": "Hacker News",
-  "title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority",
-  "date": "2026-12-30T15:42:51Z",
+  "title": "SpaceX used Anthropic AI to train Grok",
+  "date": "2026-12-30T18:09:34Z",
   "summary": "",
-  "votes": 10,
-  "comments": 1,
-  "url": "https://news.ycombinator.com/item?id=51120164"
+  "votes": 385,
+  "comments": 301,
+  "url": "https://news.ycombinator.com/item?id=51121955"
  },
  {
   "source": "Hacker News",
-  "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-  "date": "2026-12-30T04:39:27Z",
+  "title": "How LLMs work, an intuitive and visual guide",
+  "date": "2026-12-30T16:38:29Z",
   "summary": "",
-  "votes": 1044,
-  "comments": 457,
-  "url": "https://news.ycombinator.com/item?id=51114459"
- },
- {
-  "source": "Hacker News",
-  "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
-  "date": "2026-12-29T15:45:09Z",
-  "summary": "",
-  "votes": 573,
-  "comments": 145,
-  "url": "https://news.ycombinator.com/item?id=51105330"
+  "votes": 553,
+  "comments": 112,
+  "url": "https://news.ycombinator.com/item?id=51120884"
  }
 ]
