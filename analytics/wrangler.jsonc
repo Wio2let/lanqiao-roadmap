@@ -6,5 +6,12 @@
   "preview_urls": false,
   "observability": { "enabled": false },
   "vars": { "SITE_ORIGIN": "https://wio2let.github.io" },
-  "triggers": { "crons": ["21 3 * * *"] }
+  "triggers": { "crons": ["21 3 * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lanqiao-visits",
+      "database_id": "e051ca19-4a89-44e2-ac73-65ff26ae0da8"
+    }
+  ]
 }

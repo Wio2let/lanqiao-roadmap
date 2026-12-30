@@ -1,5 +1,5 @@
 // 服务地址在私有数据库和管理员认证均就绪后启用。
-const visitService=''
+const visitService='https://lanqiao-visitor-center.lanqiao-roadmap.workers.dev'
 ;(()=>{
  const key='lq-analytics-choice'
  const controls=document.getElementById('visitChoice')
