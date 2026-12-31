@@ -407,6 +407,48 @@
  },
  {
   "source": "IT之家",
+  "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+  "url": "https://www.ithome.com/1/050/668.htm",
+  "date": "2026-12-31T15:33:34+00:00",
+  "summary": "华为计算官微今日发文，宣布 Atlas 650E 深度适配 DeepInfer 算子库，完成 DeepSeek-V4.1-Flash 模型的部署与推理优化，在 128K 上下文实测中，单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。 ▲ Atlas 650E × DeepSeek-V4.…"
+ },
+ {
+  "source": "IT之家",
+  "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
+  "url": "https://www.ithome.com/1/050/665.htm",
+  "date": "2026-12-31T15:11:45+00:00",
+  "summary": "借助开源工具 nv-uefi-unlocker，GitHub 用户 ZuzeTt 于当地时间 12 月 31 日提交了首个 TU106 版 GTX 1650 的解锁报告。 他成功将这款原本只有 896 个 CUDA 核心的 GPU 恢复了完整的 TU106 配置，使其 CUDA 核心增至 2304 个，同时激活了“RT…"
+ },
+ {
+  "source": "IT之家",
+  "title": "眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印",
+  "url": "https://www.ithome.com/1/050/660.htm",
+  "date": "2026-12-31T14:22:51+00:00",
+  "summary": "近日有网友发帖称， 吉利银河 App 的充电页面右下角出现了“豆包 AI 生成”字样 ，引发网友对该应用使用 AI 生成设计素材的讨论。 IT之家注意到，相关截图至少在 12 月 29 日就已在社交平台流传。从IT之家读者提供的截图来看，该页面为家用充电桩控制界面，中央是一辆采用半透明设计、可透视底部电池组的白色汽车示…"
+ },
+ {
+  "source": "IT之家",
+  "title": "高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能",
+  "url": "https://www.ithome.com/1/050/652.htm",
+  "date": "2026-12-31T13:07:19+00:00",
+  "summary": "据央视财经今日报道，2026 年，AI 相关算力硬件产品成为我国外贸增长的新动能，集成电路、液冷散热设备、高速光模块、存储部件等产品出口表现亮眼，部分企业高端光模块出口同比增幅超过 100 倍。 在四川，AI 算力核心零部件企业聚焦集成电路研发与制造；在广东，用于算力服务器散热的液冷产品正加紧生产、发往海外；在湖北武汉…"
+ },
+ {
+  "source": "IT之家",
+  "title": "只改一个词结果就反转，AI 文本检测工具 Pangram 翻车",
+  "url": "https://www.ithome.com/1/050/651.htm",
+  "date": "2026-12-31T12:59:32+00:00",
+  "summary": "据 The Decoder 报道，一向被视为颇具可靠性的 AI 文本检测工具 Pangram 近日出现戏剧性误判：对同一篇贴文仅改动出现两次的一个词，就给出了截然相反的作者归属结论。 在 X 平台账号“alice”发起的一项实测中，这个关键变量词是“Claude”。Pangram 最初将原帖判定为 100% AI 生成…"
+ },
+ {
+  "source": "IT之家",
+  "title": "开发者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起涨价 100%，输入输出全部恢复标准价",
+  "url": "https://www.ithome.com/1/050/618.htm",
+  "date": "2026-12-31T11:39:34+00:00",
+  "summary": "谷歌 Gemini API 部分 Flash 模型的付费价格将于 2027 年 1 月 1 日正式翻倍。 根据谷歌 AI Studio 官方定价页面，此前享受阶段性优惠价格的 Gemini 3.8 Flash 和 Gemini 3.6 Flash，标准档输入价格将从每百万词元 0.75 美元涨至 1.50 美元，输出价…"
+ },
+ {
+  "source": "IT之家",
   "title": "2026 年最后一次？OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次",
   "url": "https://www.ithome.com/1/050/524.htm",
   "date": "2026-12-31T09:41:30+00:00",
@@ -504,46 +546,25 @@
   "summary": "12 月 22 日接受 Geekwire 采访时，微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）表示， Claude 和 ChatGPT 等 AI 原生办公工具均是“玩具”，Office 应用不会消失。 Geekwire 记者 Mary Jo Foley 在采访中指出，最近几个月 AI 原生办…"
  },
  {
-  "source": "IT之家",
-  "title": "要进厂打工还要进店当销售，消息称吉利汽车具身机器人 EvaBot 明年拟实现特定场景使用",
-  "url": "https://www.ithome.com/1/050/097.htm",
-  "date": "2026-12-31T01:27:32+00:00",
-  "summary": "今天（31 日）上午，财联社独家获悉，吉利汽车集团 12 月 30 日召开内部战略解析会，披露围绕超级 Eva 在具身智能领域的三种智能形态。其中，EvaCar 面向个人用户，是自主智能移动空间；EvaCab 面向城市交通运营方，把定制车辆、运营平台、补能、维保和调度连成体系； EvaBot 则是具身机器人，2027 …"
+  "source": "爱范儿",
+  "title": "AI 时代最靠谱的离线备份，藏在 100 年前的老胶片里",
+  "url": "https://www.ifanr.com/1706048",
+  "date": "2026-12-31T11:20:30+00:00",
+  "summary": "逃离数字，买回「麻烦」"
  },
  {
-  "source": "IT之家",
-  "title": "一芯一策针对散热：Frore 为博通 3000W AI XPU 开发定制 3D 冷板",
-  "url": "https://www.ithome.com/1/050/094.htm",
-  "date": "2026-12-31T01:19:33+00:00",
-  "summary": "散热创新企业 Frore Systems 当地时间 28 日宣布，其已与 Broadcom（博通）达成一项合作， 为基于博通 3.5D XDSiP 平台的 AI XPU 提供定制的 LiquidJet 超短回路 3D 冷板 。 博通与 Frore 合作设计了一款面向 3000W 超高功率芯片的 LiquidJet 冷板…"
+  "source": "爱范儿",
+  "title": "荷兰拒绝 AI 眼镜",
+  "url": "https://www.ifanr.com/1706014",
+  "date": "2026-12-31T11:10:08+00:00",
+  "summary": "一副好的智能眼镜，该让戴着它的人感到自在，也该让坐在他对面的人感到自在"
  },
  {
-  "source": "IT之家",
-  "title": "用 AI 给 AI 降温：英伟达“智能水枪”专利曝光，专治服务器局部发烧",
-  "url": "https://www.ithome.com/1/050/082.htm",
-  "date": "2026-12-31T00:21:13+00:00",
-  "summary": "科技媒体 Wccftech 昨日（12 月 30 日）发布博文，报道称英伟达（NVIDIA）获批一项新专利， 可以调动 AI 控制旋转喷嘴，精准“点杀”浸没式冷却的热点。 IT之家援引博文介绍，该专利编号为 US 12,849,534 B1，于 2023 年 10 月提交，于 12 月 29 日正式获得授权。 该专利主…"
- },
- {
-  "source": "IT之家",
-  "title": "微软资深程序员自曝“失业感”：写代码技能如今基本无用，全靠 AI 一句话生成",
-  "url": "https://www.ithome.com/1/050/078.htm",
-  "date": "2026-12-30T23:54:19+00:00",
-  "summary": "当地时间 29 日，微软首席开发者布道师伯克 · 霍兰德发表了一篇题为《我对软件彻底失去兴趣了》的博文。在他看来，有 Anthropic 的 Claude Opus 等工具代写代码，做什么软件都不过是一句提示词的事。 “我就不信有什么东西你能做出来，我开口让 AI 做却做不出来。我不需要你开发的工具。真要用到什么工具，…"
- },
- {
-  "source": "IT之家",
-  "title": "隔 12 天就“变笨”了：OpenAI GPT-6.3 Astra AI 被曝暗中“降智”",
-  "url": "https://www.ithome.com/1/050/077.htm",
-  "date": "2026-12-30T23:50:33+00:00",
-  "summary": "开发者 @marcthecreatorr 今天（12 月 31 日）在 X 平台发布推文，分享了一段对比视频， 展示了 2026 年 12 月 18 日和 12 月 30 日（相隔 12 天）完成同一任务时的两组输出，从而质疑 GPT-6.3 Astra 模型被“降智”。 该开发者于 12 月 18 日发布测试视频，对…"
- },
- {
-  "source": "IT之家",
-  "title": "Meta 首席 AI 官汪滔贬低人类言论引发争议，《纽约时报》否认“断章取义”",
-  "url": "https://www.ithome.com/1/050/076.htm",
-  "date": "2026-12-30T23:46:04+00:00",
-  "summary": "据《华尔街日报》报道，《纽约时报》12 月 29 日刊出 Meta 首席 AI 官汪滔（Alexandr Wang）今夏闭门活动的录音片段，其在谈话中称人类“太愚蠢”。汪滔随后在 X 上道歉，《纽约时报》则反驳了相关报道断章取义的说法。 据《纽约时报》报道，录音来自今年夏天在美国硅谷举办的一场面向创业者的闭门活动，时长…"
+  "source": "爱范儿",
+  "title": "实测 Codex 应用预览：不用 Mac，我在 iPhone Duo 上复刻了 iPod",
+  "url": "https://www.ifanr.com/1705974",
+  "date": "2026-12-31T11:05:04+00:00",
+  "summary": "用 iPhone，给 iPhone 写 App"
  },
  {
   "source": "爱范儿",
@@ -665,25 +686,18 @@
   "summary": "我们或许都需要重新寻找属于自己的「The Unscalable」（不可加速之物）"
  },
  {
-  "source": "爱范儿",
-  "title": "中国智能硬件出海，过去要说服消费者，现在还要说服 AI",
-  "url": "https://www.ifanr.com/1704530",
-  "date": "2026-12-25T06:03:30+00:00",
-  "summary": "中国的供应链让想法和产品之间的距离无限短，但产品到消费者之间的距离并未变短。"
+  "source": "36氪",
+  "title": "超图软件：2026年新签涉AI技术/产品订单1.7亿元",
+  "url": "https://36kr.com/newsflashes/4136113803404803",
+  "date": "2026-12-31T12:32:32+00:00",
+  "summary": "36氪获悉，超图软件公告，截至披露日，公司2026年新签涉AI技术/产品订单1.7亿元，同比增长47.5%，相关订单涉及公司自然资源、住建、水利、能源、机场等业务领域，涉及国内以及海外市场。"
  },
  {
-  "source": "爱范儿",
-  "title": "早报｜曝京东方获批量产iPad Air OLED/OpenAI揭秘Agent用中文求婚办婚礼/高盛：明年消费电子还要涨",
-  "url": "https://www.ifanr.com/1704501",
-  "date": "2026-12-25T00:38:11+00:00",
-  "summary": "· 曝 SpaceX 计划在 2027 年采购约 2500 亿美元英伟达芯片 · 《白色相簿 2 Visual Enhanced》上线 Steam，首次支持简繁中文 · 追觅确认参加 CES 2027，但不设独立展台"
- },
- {
-  "source": "爱范儿",
-  "title": "我不再养虾了，因为所有 AI 都越来越像龙虾了",
-  "url": "https://www.ifanr.com/1704413",
-  "date": "2026-12-24T11:00:22+00:00",
-  "summary": "龙虾的一生，AI 的一年"
+  "source": "36氪",
+  "title": "跨界股拿下2026年涨幅榜冠军，AI赛道股成交最活跃",
+  "url": "https://36kr.com/newsflashes/4136017143719683",
+  "date": "2026-12-31T10:54:12+00:00",
+  "summary": "截至12月31日收盘，40只个股年内涨幅翻倍，涨幅排在前五位的是九州一轨、田中精机、行云科技、中船特气、福赛科技。九州一轨年内累计上涨259.87%，夺得涨幅榜冠军。九州一轨原主业属于传统行业，公司股价大涨与跨界收购相关。2026年公司完成对晶禧半导体的收购后，在原有减振降噪、声纹监测及智慧运维等业务基础上，进一步拓展…"
  },
  {
   "source": "36氪",
@@ -810,20 +824,6 @@
   "url": "https://36kr.com/p/4133946246620680",
   "date": "2026-12-29T23:48:11+00:00",
   "summary": "今日热点导览 曝OpenAI拟卖自研芯片，预计广告收入将覆盖免费用户 字节跳动：员工不得出借工作账号，不得从事经营性求职辅导活动 米村拌饭再回应店员“罚站”：管理层已向店员致歉 复旦大学发明能吃的面条电池，每条可供电24小时 法国财政部遭到黑客攻击 TOP 3大新闻 黄仁勋无偿捐赠93.3万股英伟达股票，总市值近9亿元…"
- },
- {
-  "source": "36氪",
-  "title": "英国招聘机构警告AI正吞噬就业岗位，应届毕业生受冲击尤为严重",
-  "url": "https://36kr.com/newsflashes/4133256671356416",
-  "date": "2026-12-29T12:49:56+00:00",
-  "summary": "英国一家招聘机构的负责人表示，随着人工智能这一新兴技术持续对劳动力市场产生巨大影响，英国的就业岗位正在被AI“吞噬”。招聘公司Reed Specialist Recruitment Ltd.首席执行官James Reed表示，AI的“迅猛发展”以及工党政府提高雇主国民保险缴费的影响，是塑造2026年就业市场格局的两大因…"
- },
- {
-  "source": "36氪",
-  "title": "中国航天科工发布航天防务行业大模型",
-  "url": "https://36kr.com/newsflashes/4133290913851144",
-  "date": "2026-12-29T12:40:56+00:00",
-  "summary": "36氪获悉，据中国航天科工消息，12月29日，中国航天科工集团有限公司在京举行航天防务行业大模型发布会，智能赋能装备发展全场景、科研生产全流程、经营管理全过程加速升级。据介绍，此次发布的大模型为航天防务领域首个行业大模型，汇聚了专业通识与高质量业务数据，覆盖典型高价值场景，具备行业通识强、感知与决策性能先进等特征，可面…"
  },
  {
   "source": "量子位",
@@ -1247,10 +1247,18 @@
  },
  {
   "source": "Hugging Face",
+  "title": "Image Generation Is Not Pixel Reconstruction",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r",
+  "votes": 2,
+  "url": "https://huggingface.co/papers/2612.49053"
+ },
+ {
+  "source": "Hugging Face",
   "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "A transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its coordinate frame. This survey compares speech, ",
-  "votes": 2,
+  "votes": 4,
   "url": "https://huggingface.co/papers/2612.47699"
  },
  {
@@ -1266,7 +1274,7 @@
   "title": "ENCORE: Training-Free Few-Step Diffusion Sampling with Terminal Moment Correction",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Diffusion models achieve state-of-the-art quality in visual and audio generation, but sampling requires many evaluations of an expensive denoising network, and ",
-  "votes": 0,
+  "votes": 1,
   "url": "https://huggingface.co/papers/2612.47778"
  },
  {
@@ -1274,7 +1282,7 @@
   "title": "R-DiT: Recursive Diffusion Transformers",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibi",
-  "votes": 15,
+  "votes": 23,
   "url": "https://huggingface.co/papers/2612.48479"
  },
  {
@@ -1282,7 +1290,7 @@
   "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and",
-  "votes": 31,
+  "votes": 41,
   "url": "https://huggingface.co/papers/2612.48633"
  },
  {
@@ -1290,32 +1298,16 @@
   "title": "PAMPA: Photos And Multilingual Polygon Annotations",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text",
-  "votes": 6,
+  "votes": 7,
   "url": "https://huggingface.co/papers/2612.48898"
  },
  {
   "source": "Hugging Face",
-  "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce",
-  "votes": 24,
-  "url": "https://huggingface.co/papers/2612.48821"
- },
- {
-  "source": "Hugging Face",
-  "title": "CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Generating coherent long-form audio-visual narratives requires preserving character and scene identities while maintaining the continuity of motion and sound ac",
-  "votes": 7,
-  "url": "https://huggingface.co/papers/2612.48799"
- },
- {
-  "source": "Hugging Face",
-  "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Generating intermediate frames from keyframes can reduce the manual workload of hand-drawn animation, but it requires preserving clean lines during the transiti",
-  "votes": 18,
-  "url": "https://huggingface.co/papers/2612.47616"
+  "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
+  "date": "2026-12-29T00:00:00.000Z",
+  "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,",
+  "votes": 2,
+  "url": "https://huggingface.co/papers/2612.46643"
  },
  {
   "source": "Hugging Face",
@@ -1330,39 +1322,23 @@
   "title": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate",
-  "votes": 3,
+  "votes": 9,
   "url": "https://huggingface.co/papers/2612.46057"
  },
  {
   "source": "Hugging Face",
-  "title": "Soft-Matte Sky Purification for Low-Frequency Mottling in AI-Generated Images",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "AI-generated images can exhibit faint, non-periodic luminance blotches across large flat skies. Replacing the sky through a hard mask can leave adjacent sky pix",
+  "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
+  "date": "2026-12-28T00:00:00.000Z",
+  "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)",
   "votes": 0,
-  "url": "https://huggingface.co/papers/2612.46857"
- },
- {
-  "source": "Hugging Face",
-  "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-",
-  "votes": 95,
-  "url": "https://huggingface.co/papers/2612.47164"
- },
- {
-  "source": "Hugging Face",
-  "title": "StreamingR2V: Towards Long and Interactive Reference-to-Video Generation",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "Reference-to-video (R2V) generation renders user-specified subjects faithfully, but only within a short clip whose reference set is fixed before generation begi",
-  "votes": 9,
-  "url": "https://huggingface.co/papers/2612.46912"
+  "url": "https://huggingface.co/papers/2612.44631"
  },
  {
   "source": "Hugging Face",
   "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "Agents that learn in context, including AI scientists, are often evaluated offline, where each candidate reads a fixed history collected by someone else and is ",
-  "votes": 0,
+  "votes": 3,
   "url": "https://huggingface.co/papers/2612.45616"
  },
  {
@@ -1370,7 +1346,7 @@
   "title": "Paidex: Dense Interaction Caption is All You Need",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "What limits the scalability of dexterous manipulation pretraining from egocentric human demonstrations? A single task description can span many hand movements, ",
-  "votes": 5,
+  "votes": 6,
   "url": "https://huggingface.co/papers/2612.44304"
  },
  {
@@ -1386,15 +1362,23 @@
   "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
   "date": "2026-12-26T00:00:00.000Z",
   "summary": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboratio",
-  "votes": 1,
+  "votes": 4,
   "url": "https://huggingface.co/papers/2611.02440"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+  "date": "2026-12-24T00:00:00.000Z",
+  "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed f",
+  "votes": 4,
+  "url": "https://huggingface.co/papers/2612.41457"
  },
  {
   "source": "Hugging Face",
   "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
   "date": "2026-12-23T00:00:00.000Z",
   "summary": "Training corpora drawn from the same sources can supply different supervision. Extracting a table as prose may retain its values but lose their units. Keeping a",
-  "votes": 6,
+  "votes": 8,
   "url": "https://huggingface.co/papers/2612.39124"
  },
  {
@@ -1402,43 +1386,86 @@
   "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
   "date": "2026-12-22T00:00:00.000Z",
   "summary": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but it",
-  "votes": 0,
+  "votes": 1,
   "url": "https://huggingface.co/papers/2612.36549"
  },
  {
+  "source": "Hugging Face",
+  "title": "RoboVIF: Do Robots Follow What They Are Shown?",
+  "date": "2026-12-21T00:00:00.000Z",
+  "summary": "A demonstration can communicate both what to do and how to do it, including spatial and procedural details that are cumbersome to express in words. We formally ",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.35352"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+  "date": "2026-12-17T00:00:00.000Z",
+  "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.29415"
+ },
+ {
   "source": "Hacker News",
-  "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
-  "date": "2026-12-31T09:16:33Z",
+  "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
+  "date": "2026-12-31T16:22:24Z",
   "summary": "",
-  "votes": 62,
-  "comments": 15,
-  "url": "https://news.ycombinator.com/item?id=51130327"
+  "votes": 48,
+  "comments": 5,
+  "url": "https://news.ycombinator.com/item?id=51134890"
+ },
+ {
+  "source": "Hacker News",
+  "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
+  "date": "2026-12-31T15:09:24Z",
+  "summary": "",
+  "votes": 143,
+  "comments": 148,
+  "url": "https://news.ycombinator.com/item?id=51133791"
+ },
+ {
+  "source": "Hacker News",
+  "title": "ChatGPT Desktop uploads local code with training and analytics off",
+  "date": "2026-12-31T15:01:25Z",
+  "summary": "",
+  "votes": 788,
+  "comments": 301,
+  "url": "https://news.ycombinator.com/item?id=51133672"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Unrequested \"safety\" changes by Claude",
+  "date": "2026-12-31T13:49:01Z",
+  "summary": "",
+  "votes": 68,
+  "comments": 16,
+  "url": "https://news.ycombinator.com/item?id=51132673"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Kimi 3.2 Flash (332B)",
+  "date": "2026-12-31T13:13:51Z",
+  "summary": "",
+  "votes": 110,
+  "comments": 52,
+  "url": "https://news.ycombinator.com/item?id=51132311"
  },
  {
   "source": "Hacker News",
   "title": "Claude Sift Beacon Evidence",
   "date": "2026-12-31T08:50:46Z",
   "summary": "",
-  "votes": 203,
-  "comments": 76,
+  "votes": 1185,
+  "comments": 407,
   "url": "https://news.ycombinator.com/item?id=51130170"
  },
  {
   "source": "Hacker News",
-  "title": "California outlaws free AI tools that won't tag your pictures",
-  "date": "2026-12-31T08:00:01Z",
+  "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
+  "date": "2026-12-29T13:33:18Z",
   "summary": "",
-  "votes": 92,
-  "comments": 28,
-  "url": "https://news.ycombinator.com/item?id=51129875"
- },
- {
-  "source": "Hacker News",
-  "title": "How LLMs work, an intuitive and visual guide",
-  "date": "2026-12-30T16:38:29Z",
-  "summary": "",
-  "votes": 1030,
-  "comments": 221,
-  "url": "https://news.ycombinator.com/item?id=51120884"
+  "votes": 66,
+  "comments": 38,
+  "url": "https://news.ycombinator.com/item?id=51103500"
  }
 ]
