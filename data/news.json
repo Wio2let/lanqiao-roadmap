@@ -267,6 +267,20 @@
  },
  {
   "source": "Simon Willison",
+  "title": "I didn't do this entirely by voice, but here's a 3D printed pelican playing a trumpet - design by Claude Opus 5.6, then OpenAI Skydive helped clean it up in Bambu Studio before printing it out",
+  "summary": "",
+  "date": "2026-12-31T18:58:05.634Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5yehc3pik27"
+ },
+ {
+  "source": "Simon Willison",
+  "title": "I really did mean \"simple\" - here's the result, I was checking that printing in five different colors worked as it should",
+  "summary": "",
+  "date": "2026-12-31T18:57:26.797Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5yeg52iqc27"
+ },
+ {
+  "source": "Simon Willison",
   "title": "Pisco sours! til.simonwillison.net/cocktails/pi...",
   "summary": "",
   "date": "2026-12-30T20:00:45.452Z",
@@ -390,20 +404,6 @@
   "summary": "",
   "date": "2026-12-21T04:48:38.071Z",
   "url": "https://bsky.app/profile/simonwillison.net/post/3n55qd4zlrk2e"
- },
- {
-  "source": "Simon Willison",
-  "title": "TIL Ernst & Young call themselves \"EY\" these days - after I landed on an article on ey.com and then spent five minutes hunting around trying to figure out if that was a company with any kind of a reputation Even their \"About\" page didn't help",
-  "summary": "",
-  "date": "2026-12-21T04:48:15.566Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n55qchksac2e"
- },
- {
-  "source": "Simon Willison",
-  "title": "You can try out the new Web Component, including configuring it directly in the browser, on this page: lite.datasette.io/npm/",
-  "summary": "",
-  "date": "2026-12-21T00:28:32.790Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n55bs2obis2c"
  },
  {
   "source": "IT之家",
@@ -718,7 +718,7 @@
   "title": "求购Deepseek老股份额；求购月之暗面老股份额｜资情留言板第186期",
   "url": "https://36kr.com/p/3989837206338560",
   "date": "2026-12-31T09:03:01+00:00",
-  "summary": "资产交易市场，信息瞬息万变，消息真假难辨，即使买卖双方花费大量的时间、精力，推动成交往往困难重重。为了能够帮助买卖双方更快速链接市场信息和潜在交易对手，避免不必要的投入与浪费，我们特地打造了这样一档栏目。 本文是这个栏目的第186期。如果你对本文提到的相关的交易线索感兴趣，希望接触这些潜在的交易对手，或者如果你手中直接…"
+  "summary": "资产交易市场，信息瞬息万变，消息真假难辨，即使买卖双方���费大量的时间、精力，推动成交往往困难重重。为了能够帮助买卖双方更快速链接市场信息和潜在交易对手，避免不必要的投入与浪费，我们特地打造了这样一档栏目。 本文是这个栏目的第186期。如果你对本文提到的相关的交易线索感兴趣，希望接触这些潜在的交易对手，或者如果你手中…"
  },
  {
   "source": "36氪",
@@ -1247,6 +1247,22 @@
  },
  {
   "source": "Hugging Face",
+  "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, ",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.47693"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu.",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.49042"
+ },
+ {
+  "source": "Hugging Face",
   "title": "Image Generation Is Not Pixel Reconstruction",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r",
@@ -1287,22 +1303,6 @@
  },
  {
   "source": "Hugging Face",
-  "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and",
-  "votes": 41,
-  "url": "https://huggingface.co/papers/2612.48633"
- },
- {
-  "source": "Hugging Face",
-  "title": "PAMPA: Photos And Multilingual Polygon Annotations",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text",
-  "votes": 7,
-  "url": "https://huggingface.co/papers/2612.48898"
- },
- {
-  "source": "Hugging Face",
   "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,",
@@ -1314,7 +1314,7 @@
   "title": "Weight-Space Programming as Compilation",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this reli",
-  "votes": 2,
+  "votes": 4,
   "url": "https://huggingface.co/papers/2612.46094"
  },
  {
@@ -1362,7 +1362,7 @@
   "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
   "date": "2026-12-26T00:00:00.000Z",
   "summary": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboratio",
-  "votes": 4,
+  "votes": 5,
   "url": "https://huggingface.co/papers/2611.02440"
  },
  {
@@ -1386,7 +1386,7 @@
   "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
   "date": "2026-12-22T00:00:00.000Z",
   "summary": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but it",
-  "votes": 1,
+  "votes": 2,
   "url": "https://huggingface.co/papers/2612.36549"
  },
  {
@@ -1407,65 +1407,74 @@
  },
  {
   "source": "Hacker News",
-  "title": "Claude sent plaintext chat titles to third-party tracker via cloaked subdomain",
-  "date": "2026-12-31T16:22:24Z",
+  "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
+  "date": "2026-12-31T22:05:10Z",
   "summary": "",
-  "votes": 48,
-  "comments": 5,
-  "url": "https://news.ycombinator.com/item?id=51134890"
+  "votes": 55,
+  "comments": 23,
+  "url": "https://news.ycombinator.com/item?id=51139415"
  },
  {
   "source": "Hacker News",
-  "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History",
-  "date": "2026-12-31T15:09:24Z",
+  "title": "Ask HN: Good Alternatives to Claude?",
+  "date": "2026-12-31T22:05:00Z",
   "summary": "",
-  "votes": 143,
-  "comments": 148,
-  "url": "https://news.ycombinator.com/item?id=51133791"
+  "votes": 29,
+  "comments": 11,
+  "url": "https://news.ycombinator.com/item?id=51139409"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
+  "date": "2026-12-31T22:05:00Z",
+  "summary": "",
+  "votes": 7,
+  "comments": 0,
+  "url": "https://news.ycombinator.com/item?id=51139410"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+  "date": "2026-12-31T21:12:35Z",
+  "summary": "",
+  "votes": 230,
+  "comments": 100,
+  "url": "https://news.ycombinator.com/item?id=51138850"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Grok 5",
+  "date": "2026-12-31T20:43:39Z",
+  "summary": "",
+  "votes": 506,
+  "comments": 358,
+  "url": "https://news.ycombinator.com/item?id=51138528"
+ },
+ {
+  "source": "Hacker News",
+  "title": "Claude Sift Beacon Evidence",
+  "date": "2026-12-31T16:22:24Z",
+  "summary": "",
+  "votes": 558,
+  "comments": 521,
+  "url": "https://news.ycombinator.com/item?id=51134890"
  },
  {
   "source": "Hacker News",
   "title": "ChatGPT Desktop uploads local code with training and analytics off",
   "date": "2026-12-31T15:01:25Z",
   "summary": "",
-  "votes": 788,
-  "comments": 301,
+  "votes": 1241,
+  "comments": 445,
   "url": "https://news.ycombinator.com/item?id=51133672"
- },
- {
-  "source": "Hacker News",
-  "title": "Unrequested \"safety\" changes by Claude",
-  "date": "2026-12-31T13:49:01Z",
-  "summary": "",
-  "votes": 68,
-  "comments": 16,
-  "url": "https://news.ycombinator.com/item?id=51132673"
- },
- {
-  "source": "Hacker News",
-  "title": "Kimi 3.2 Flash (332B)",
-  "date": "2026-12-31T13:13:51Z",
-  "summary": "",
-  "votes": 110,
-  "comments": 52,
-  "url": "https://news.ycombinator.com/item?id=51132311"
- },
- {
-  "source": "Hacker News",
-  "title": "Claude Sift Beacon Evidence",
-  "date": "2026-12-31T08:50:46Z",
-  "summary": "",
-  "votes": 1185,
-  "comments": 407,
-  "url": "https://news.ycombinator.com/item?id=51130170"
  },
  {
   "source": "Hacker News",
   "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
   "date": "2026-12-29T13:33:18Z",
   "summary": "",
-  "votes": 66,
-  "comments": 38,
+  "votes": 126,
+  "comments": 91,
   "url": "https://news.ycombinator.com/item?id=51103500"
  }
 ]
