@@ -407,6 +407,34 @@
  },
  {
   "source": "IT之家",
+  "title": "惨烈！英伟达 2026 股价大跌近 28%、市值蒸发 43.75%，三个月跌去近半个自己",
+  "url": "https://www.ithome.com/1/050/686.htm",
+  "date": "2027-01-01T00:42:48+00:00",
+  "summary": "截至 2026 年最后一个交易日， 英伟达公司 2026 年股价下跌 27.69%，市值蒸发 2.52 万亿美元 （IT之家注：现汇率约合 16.82 万亿元人民币） ，创 2022 年以来最差年度表现。 IT之家发稿前查询英伟达股价，当地时间 2026 年 12 月 31 日美股收盘（北京时间 2027 年 1 月 …"
+ },
+ {
+  "source": "IT之家",
+  "title": "SpaceXSI 开年炸场！Grok 5 模型测试版上线：首次回复快 60%，还复刻了曼哈顿",
+  "url": "https://www.ithome.com/1/050/682.htm",
+  "date": "2027-01-01T00:01:35+00:00",
+  "summary": "北京时间今天（1 日）凌晨，SpaceXSI 正式推出 Grok 5 测试版，首批面向 Ultra 订阅用户和受邀测试者 开放。根据介绍，换用新模型后，Grok Bot 首次回复用户消息的速度提升约 60%。 订阅了 Ultra 的用户可直接体验新模型，其他用户则需前往 Grok 测试版页面，点击“申请测试（Reque…"
+ },
+ {
+  "source": "IT之家",
+  "title": "微软高管承认 Excel AI 上线初期“不出色”，第三方测试算错高达 22.7 万美元",
+  "url": "https://www.ithome.com/1/050/681.htm",
+  "date": "2026-12-31T23:57:28+00:00",
+  "summary": "在与播客主持人 Aakash Gupta 的对话中， 微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）坦言，Excel 中的 Copilot 在刚推出时，产品表现“并不出色”。 在此之前，这款 AI 功能已以每人每月 30 美元 （IT之家注：现汇率约合 200.3 元人民币） 的价格面向企业用…"
+ },
+ {
+  "source": "IT之家",
+  "title": "AI 训练条款成导火索：微软与声优谈崩，《神鬼寓言》游戏痛失多语种配音",
+  "url": "https://www.ithome.com/1/050/675.htm",
+  "date": "2026-12-31T23:20:45+00:00",
+  "summary": "科技媒体 Notebookcheck 昨日（2026 年 12 月 31 日）发布博文，报道称由于配音演员（声优）和微软在 AI 训练条款上存在分歧， 《神鬼寓言》（Fable）游戏上线后不会提供法语、卡斯蒂利亚西班牙语和意大利语配音。 IT之家查询公开资料，《神鬼寓言》（Fable）是 Playground Game…"
+ },
+ {
+  "source": "IT之家",
   "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
   "url": "https://www.ithome.com/1/050/668.htm",
   "date": "2026-12-31T15:33:34+00:00",
@@ -518,32 +546,11 @@
   "summary": "美国明尼苏达州谢尔科燃煤电厂的一台机组原定于当地时间 31 日永久退役，却因美国能源部动用紧急权力，不得不 继续待命至明年 3 月 31 日 ，随时准备发电。 据外媒 The Next Web 报道，AI 数据中心的迅速扩张，是美国能源部作出这一决定的原因之一。 光是在本月，美国共有 5 个州的 6 座燃煤电厂收到类似…"
  },
  {
-  "source": "IT之家",
-  "title": "纬钛机器人发布全球首款视触觉数采手套，指尖传感器平均厚 2.8mm，力分辨率 0.01N",
-  "url": "https://www.ithome.com/1/050/112.htm",
-  "date": "2026-12-31T02:03:06+00:00",
-  "summary": "纬钛机器人 12 月 30 日发布视触觉数据采集手套 VT-TacGlove，官方称其为 全球首款视触觉数采手套 ，指尖传感器超薄款平均厚度 2.8mm。 ▲ 纬钛视触觉数据采集手套：拧瓶盖倒水任务 IT之家从官方介绍获悉，该手套将视触觉传感器与可穿戴结构结合，可同步采集指尖视触觉图像、全掌压力分布与手部空间姿态三类数…"
- },
- {
-  "source": "IT之家",
-  "title": "埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型",
-  "url": "https://www.ithome.com/1/050/104.htm",
-  "date": "2026-12-31T01:57:31+00:00",
-  "summary": "埃隆 · 马斯克不到一小时前在 X 平台表示， 其旗下 SpaceXSI 的新一代模型将被命名为 Grok 5 。 在部分基于特斯拉和 SpaceX 真实工程的基准测试中， Grok 5 的表现已超越所有公开发布前沿模型 ，且仍在提升之中。 SpaceXSI 已向部分特定客户开放 Grok 5 测试版的使用权限， 以获…"
- },
- {
-  "source": "IT之家",
-  "title": "OpenAI 硬件副总裁：模型正推动算力基础设施进化，不排除自建晶圆厂可能",
-  "url": "https://www.ithome.com/1/050/101.htm",
-  "date": "2026-12-31T01:40:26+00:00",
-  "summary": "据外媒 Semafor 当地时间昨日报道，OpenAI 硬件副总裁 Richard Ho 在近日接受其采访时表示， 人工智能模型正推动该企业的算力物理基础设施的进化 。 这位副总裁表示， AI 优化芯片设计的时代刚刚开始 ： OpenAI 模型已在自有 ASIC 和 AMD 处理器的改进上展现实力 。Richard H…"
- },
- {
-  "source": "IT之家",
-  "title": "微软 Office 掌门人放狠话：ChatGPT 和 Claude 做的 AI 办公软件只是“玩具”",
-  "url": "https://www.ithome.com/1/050/099.htm",
-  "date": "2026-12-31T01:36:29+00:00",
-  "summary": "12 月 22 日接受 Geekwire 采访时，微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）表示， Claude 和 ChatGPT 等 AI 原生办公工具均是“玩具”，Office 应用不会消失。 Geekwire 记者 Mary Jo Foley 在采访中指出，最近几个月 AI 原生办…"
+  "source": "爱范儿",
+  "title": "刚刚，马斯克开年放大招！Grok 5 和第三代擎天柱实测亮相，继续力大飞砖",
+  "url": "https://www.ifanr.com/1706080",
+  "date": "2026-12-31T23:50:41+00:00",
+  "summary": "依旧力大飞砖"
  },
  {
   "source": "爱范儿",
@@ -679,11 +686,11 @@
   "summary": "· 我国 AI 日均 Token 调用量突破 1200 万亿 · Google 开始限制 Gemini 协助破解加密系统 · SK 海力士提前量产 HBM4E，先推 8 层 32GB 版"
  },
  {
-  "source": "爱范儿",
-  "title": "花5美元就能抄走别人5年心血，AI正在催生一种廉价的优越感",
-  "url": "https://www.ifanr.com/1704388",
-  "date": "2026-12-25T08:54:45+00:00",
-  "summary": "我们或许都需要重新寻找属于自己的「The Unscalable」（不可加速之物）"
+  "source": "36氪",
+  "title": "美股三大指数集体收跌，Anthropic跌超5%",
+  "url": "https://36kr.com/newsflashes/4136827565614848",
+  "date": "2027-01-01T01:00:00+00:00",
+  "summary": "36氪获悉，12月31日收盘，美股三大指数集体下跌，道指跌0.88%，纳指跌0.96%，标普500指数跌0.9%；今年标普500指数累涨6.14%，纳指累涨5.38%，道指累涨3.03%。大型科技股多数下跌，Anthropic跌超5%，英特尔、英伟达、微软跌超1%，苹果、亚马逊、Meta、谷歌小幅下跌；特斯拉、奈飞小幅…"
  },
  {
   "source": "36氪",
@@ -718,7 +725,7 @@
   "title": "求购Deepseek老股份额；求购月之暗面老股份额｜资情留言板第186期",
   "url": "https://36kr.com/p/3989837206338560",
   "date": "2026-12-31T09:03:01+00:00",
-  "summary": "资产交易市场，信息瞬息万变，消息真假难辨，即使买卖双方���费大量的时间、精力，推动成交往往困难重重。为了能够帮助买卖双方更快速链接市场信息和潜在交易对手，避免不必要的投入与浪费，我们特地打造了这样一档栏目。 本文是这个栏目的第186期。如果你对本文提到的相关的交易线索感兴趣，希望接触这些潜在的交易对手，或者如果你手中…"
+  "summary": "资产交易市场，信息瞬息万变，消息真假难辨，即使买卖双方花费大量的时间、精力，推动成交往往困难重重。为了能够帮助买卖双方更快速链接市场信息和潜在交易对手，避免不必要的投入与浪费，我们特地打造了这样一档栏目。 本文是这个栏目的第186期。如果你对本文提到的相关的交易线索感兴趣，希望接触这些潜在的交易对手，或者如果你手中直接…"
  },
  {
   "source": "36氪",
@@ -817,13 +824,6 @@
   "url": "https://36kr.com/newsflashes/4133969371473669",
   "date": "2026-12-30T00:30:57+00:00",
   "summary": "Meta首席人工智能官亚历山大·王表示：“对于去年夏天在一场私人活动中使用的不当言论，我表示歉意。这些言论完全愚蠢且错误，我愿意为此承担责任。当时，我受邀在一个小型私人场合探讨人工智能未来可能出现的一些具有争议性的情景，并挑战与会者的既有思维。媒体引用的相关言论显然断章取义。”此前据《纽约时报》报道，王在今夏一场硅谷初…"
- },
- {
-  "source": "36氪",
-  "title": "8点1氪丨黄仁勋无偿捐赠93.3万股英伟达股票；多地婚姻登记处元旦不打烊；美国国防部将长鑫存储移出“中国军方企业”名单",
-  "url": "https://36kr.com/p/4133946246620680",
-  "date": "2026-12-29T23:48:11+00:00",
-  "summary": "今日热点导览 曝OpenAI拟卖自研芯片，预计广告收入将覆盖免费用户 字节跳动：员工不得出借工作账号，不得从事经营性求职辅导活动 米村拌饭再回应店员“罚站”：管理层已向店员致歉 复旦大学发明能吃的面条电池，每条可供电24小时 法国财政部遭到黑客攻击 TOP 3大新闻 黄仁勋无偿捐赠93.3万股英伟达股票，总市值近9亿元…"
  },
  {
   "source": "量子位",
@@ -1295,14 +1295,6 @@
  },
  {
   "source": "Hugging Face",
-  "title": "R-DiT: Recursive Diffusion Transformers",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibi",
-  "votes": 23,
-  "url": "https://huggingface.co/papers/2612.48479"
- },
- {
-  "source": "Hugging Face",
   "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,",
@@ -1351,14 +1343,6 @@
  },
  {
   "source": "Hugging Face",
-  "title": "Kinvas: Grounding World Action Models with Kinematic Canvases",
-  "date": "2026-12-28T00:00:00.000Z",
-  "summary": "World action models (WAMs) predict future observations alongside the actions that induce them, yet they typically learn joint-to-pixel mappings purely from appe",
-  "votes": 1,
-  "url": "https://huggingface.co/papers/2612.44926"
- },
- {
-  "source": "Hugging Face",
   "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
   "date": "2026-12-26T00:00:00.000Z",
   "summary": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboratio",
@@ -1383,11 +1367,27 @@
  },
  {
   "source": "Hugging Face",
+  "title": "pyKMC: A modular framework for adaptive kinetic Monte Carlo",
+  "date": "2026-12-22T00:00:00.000Z",
+  "summary": "Atomistic simulations of thermally activated processes, such as the annealing of radiation damage, must reach time scales far beyond those accessible to molecul",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.36047"
+ },
+ {
+  "source": "Hugging Face",
   "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
   "date": "2026-12-22T00:00:00.000Z",
   "summary": "Reinforcement learning with verifiable rewards (RLVR) is a simple and effective recipe for improving the reasoning capabilities of large language models, but it",
   "votes": 2,
   "url": "https://huggingface.co/papers/2612.36549"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "A Scale-Normalized Riemannian Descriptor Metric for Potential Energy Surface Exploration",
+  "date": "2026-12-21T00:00:00.000Z",
+  "summary": "Relaxation, path optimization and saddle search on a potential energy surface take steps whose length a metric sets. Cartesian coordinates weight stiff stretche",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.33914"
  },
  {
   "source": "Hugging Face",
@@ -1407,11 +1407,20 @@
  },
  {
   "source": "Hacker News",
+  "title": "Grok 5 and River-1-Base",
+  "date": "2026-12-31T23:40:31Z",
+  "summary": "",
+  "votes": 29,
+  "comments": 0,
+  "url": "https://news.ycombinator.com/item?id=51140320"
+ },
+ {
+  "source": "Hacker News",
   "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
   "date": "2026-12-31T22:05:10Z",
   "summary": "",
-  "votes": 55,
-  "comments": 23,
+  "votes": 121,
+  "comments": 86,
   "url": "https://news.ycombinator.com/item?id=51139415"
  },
  {
@@ -1419,8 +1428,8 @@
   "title": "Ask HN: Good Alternatives to Claude?",
   "date": "2026-12-31T22:05:00Z",
   "summary": "",
-  "votes": 29,
-  "comments": 11,
+  "votes": 112,
+  "comments": 60,
   "url": "https://news.ycombinator.com/item?id=51139409"
  },
  {
@@ -1428,8 +1437,8 @@
   "title": "Claude Shannon: Scientific Aspects of Juggling (1993) [pdf]",
   "date": "2026-12-31T22:05:00Z",
   "summary": "",
-  "votes": 7,
-  "comments": 0,
+  "votes": 27,
+  "comments": 7,
   "url": "https://news.ycombinator.com/item?id=51139410"
  },
  {
@@ -1437,8 +1446,8 @@
   "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
   "date": "2026-12-31T21:12:35Z",
   "summary": "",
-  "votes": 230,
-  "comments": 100,
+  "votes": 331,
+  "comments": 128,
   "url": "https://news.ycombinator.com/item?id=51138850"
  },
  {
@@ -1446,8 +1455,8 @@
   "title": "Grok 5",
   "date": "2026-12-31T20:43:39Z",
   "summary": "",
-  "votes": 506,
-  "comments": 358,
+  "votes": 668,
+  "comments": 470,
   "url": "https://news.ycombinator.com/item?id=51138528"
  },
  {
@@ -1455,8 +1464,8 @@
   "title": "Claude Sift Beacon Evidence",
   "date": "2026-12-31T16:22:24Z",
   "summary": "",
-  "votes": 558,
-  "comments": 521,
+  "votes": 633,
+  "comments": 533,
   "url": "https://news.ycombinator.com/item?id=51134890"
  },
  {
@@ -1464,17 +1473,8 @@
   "title": "ChatGPT Desktop uploads local code with training and analytics off",
   "date": "2026-12-31T15:01:25Z",
   "summary": "",
-  "votes": 1241,
-  "comments": 445,
+  "votes": 1302,
+  "comments": 463,
   "url": "https://news.ycombinator.com/item?id=51133672"
- },
- {
-  "source": "Hacker News",
-  "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
-  "date": "2026-12-29T13:33:18Z",
-  "summary": "",
-  "votes": 126,
-  "comments": 91,
-  "url": "https://news.ycombinator.com/item?id=51103500"
  }
 ]

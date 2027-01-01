@@ -1,0 +1,1502 @@
+{
+ "上海虹桥-北京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1044",
+     "17:24",
+     "23:12",
+     348,
+     553.0
+    ],
+    [
+     "G14",
+     "09:20",
+     "13:28",
+     248,
+     692.0
+    ],
+    [
+     "G1002",
+     "06:21",
+     "12:06",
+     345,
+     576.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-beijingnan/gaotie/"
+  }
+ ],
+ "北京南-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1001",
+     "06:15",
+     "11:57",
+     342,
+     498.0
+    ],
+    [
+     "G3",
+     "09:20",
+     "13:28",
+     248,
+     692.0
+    ],
+    [
+     "G4125",
+     "04:50",
+     "10:46",
+     356,
+     576.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingnan-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-杭州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1615",
+     "11:25",
+     "12:19",
+     54,
+     65.0
+    ],
+    [
+     "G9393",
+     "06:02",
+     "06:47",
+     45,
+     78.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-hangzhoudong/gaotie/"
+  }
+ ],
+ "杭州东-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1616",
+     "18:29",
+     "19:21",
+     52,
+     65.0
+    ],
+    [
+     "G256",
+     "12:32",
+     "13:17",
+     45,
+     87.0
+    ],
+    [
+     "G900",
+     "06:08",
+     "06:57",
+     49,
+     83.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hangzhoudong-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-南京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G7570",
+     "19:51",
+     "21:23",
+     92,
+     122.0
+    ],
+    [
+     "G512",
+     "11:04",
+     "12:02",
+     58,
+     170.0
+    ],
+    [
+     "G1450",
+     "06:08",
+     "07:38",
+     90,
+     141.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-nanjingnan/gaotie/"
+  }
+ ],
+ "南京南-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G7569",
+     "08:43",
+     "10:35",
+     112,
+     122.0
+    ],
+    [
+     "G511",
+     "15:20",
+     "16:19",
+     59,
+     170.0
+    ],
+    [
+     "G3059",
+     "06:11",
+     "07:28",
+     77,
+     136.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/nanjingnan-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "广州南-深圳北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G9657",
+     "00:12",
+     "00:41",
+     29,
+     74.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/guangzhounan-shenzhenbei/gaotie/"
+  }
+ ],
+ "深圳北-广州南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1162",
+     "06:33",
+     "07:02",
+     29,
+     74.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shenzhenbei-guangzhounan/gaotie/"
+  }
+ ],
+ "苏州-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1529",
+     "21:53",
+     "22:26",
+     33,
+     41.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/suzhou-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "北京南-天津": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G9065",
+     "00:15",
+     "00:45",
+     30,
+     54.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingnan-tianjin/gaotie/"
+  }
+ ],
+ "天津-北京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G9064",
+     "00:26",
+     "00:56",
+     30,
+     54.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/tianjin-beijingnan/gaotie/"
+  }
+ ],
+ "成都东-重庆北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "D8",
+     "13:01",
+     "15:42",
+     161,
+     85.0
+    ],
+    [
+     "G1979",
+     "08:30",
+     "09:48",
+     78,
+     158.0
+    ],
+    [
+     "G1441",
+     "06:33",
+     "09:23",
+     170,
+     234.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/chengdudong-chongqingbei/gaotie/"
+  }
+ ],
+ "重庆北-成都东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "D7",
+     "05:25",
+     "07:54",
+     149,
+     85.0
+    ],
+    [
+     "G9502",
+     "01:11",
+     "02:27",
+     76,
+     166.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/chongqingbei-chengdudong/gaotie/"
+  }
+ ],
+ "杭州东-南京南": [
+  {
+   "date": "2027-01-02",
+   "checked": "2027-01-01T09:21:33+08:00",
+   "trains": [
+    [
+     "G236",
+     "22:25",
+     "23:32",
+     67,
+     92.0
+    ],
+    [
+     "G218",
+     "17:34",
+     "18:34",
+     60,
+     141.0
+    ],
+    [
+     "G900",
+     "06:08",
+     "08:12",
+     124,
+     268.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hangzhoudong-nanjingnan/gaotie/"
+  },
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1732",
+     "18:37",
+     "20:01",
+     84,
+     106.0
+    ],
+    [
+     "G218",
+     "17:34",
+     "18:34",
+     60,
+     141.0
+    ],
+    [
+     "G900",
+     "06:08",
+     "08:12",
+     124,
+     268.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hangzhoudong-nanjingnan/gaotie/"
+  }
+ ],
+ "南京南-杭州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G7627",
+     "08:56",
+     "10:24",
+     88,
+     120.0
+    ],
+    [
+     "G545",
+     "12:48",
+     "13:49",
+     61,
+     141.0
+    ],
+    [
+     "G3059",
+     "06:11",
+     "08:32",
+     141,
+     214.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/nanjingnan-hangzhoudong/gaotie/"
+  }
+ ],
+ "北京西-西安北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G73",
+     "07:00",
+     "11:21",
+     261,
+     587.0
+    ],
+    [
+     "G365",
+     "09:55",
+     "14:04",
+     249,
+     618.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingxi-xianbei/gaotie/"
+  }
+ ],
+ "西安北-北京西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G370",
+     "19:00",
+     "23:18",
+     258,
+     525.0
+    ],
+    [
+     "G42",
+     "08:09",
+     "12:18",
+     249,
+     587.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/xianbei-beijingxi/gaotie/"
+  }
+ ],
+ "武汉-广州南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G881",
+     "15:02",
+     "19:44",
+     282,
+     461.0
+    ],
+    [
+     "G97",
+     "13:59",
+     "17:18",
+     199,
+     553.0
+    ],
+    [
+     "G1161",
+     "07:17",
+     "11:41",
+     264,
+     470.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/wuhan-guangzhounan/gaotie/"
+  }
+ ],
+ "广州南-武汉": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G882",
+     "06:50",
+     "11:03",
+     253,
+     461.0
+    ],
+    [
+     "G430",
+     "09:45",
+     "13:02",
+     197,
+     553.0
+    ],
+    [
+     "G1554",
+     "06:17",
+     "10:52",
+     275,
+     498.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/guangzhounan-wuhan/gaotie/"
+  }
+ ],
+ "南京南-北京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G550",
+     "16:06",
+     "19:36",
+     210,
+     444.0
+    ],
+    [
+     "G574",
+     "07:54",
+     "11:16",
+     202,
+     532.0
+    ],
+    [
+     "G4126",
+     "00:51",
+     "04:31",
+     220,
+     463.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/nanjingnan-beijingnan/gaotie/"
+  }
+ ],
+ "北京南-南京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1001",
+     "06:15",
+     "10:37",
+     262,
+     400.0
+    ],
+    [
+     "G503",
+     "07:40",
+     "11:01",
+     201,
+     503.0
+    ],
+    [
+     "G4125",
+     "04:50",
+     "08:46",
+     236,
+     463.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingnan-nanjingnan/gaotie/"
+  }
+ ],
+ "南京南-合肥南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G385",
+     "10:39",
+     "11:28",
+     49,
+     68.0
+    ],
+    [
+     "G711",
+     "08:11",
+     "08:59",
+     48,
+     69.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/nanjingnan-hefeinan/gaotie/"
+  }
+ ],
+ "合肥南-南京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G7516",
+     "08:08",
+     "09:00",
+     52,
+     68.0
+    ],
+    [
+     "G1554",
+     "12:41",
+     "13:32",
+     51,
+     68.0
+    ],
+    [
+     "G7578",
+     "06:56",
+     "07:48",
+     52,
+     69.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hefeinan-nanjingnan/gaotie/"
+  }
+ ],
+ "上海虹桥-武汉": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1458",
+     "16:17",
+     "20:29",
+     252,
+     345.0
+    ],
+    [
+     "G384",
+     "09:28",
+     "13:10",
+     222,
+     352.0
+    ],
+    [
+     "G1478",
+     "07:06",
+     "11:22",
+     256,
+     371.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-wuhan/gaotie/"
+  }
+ ],
+ "武汉-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1460",
+     "09:11",
+     "13:43",
+     272,
+     345.0
+    ],
+    [
+     "G684",
+     "08:31",
+     "12:08",
+     217,
+     376.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/wuhan-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "北京南-济南西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G1001",
+     "06:15",
+     "07:53",
+     98,
+     168.0
+    ],
+    [
+     "G503",
+     "07:40",
+     "09:02",
+     82,
+     211.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingnan-jinanxi/gaotie/"
+  }
+ ],
+ "济南西-北京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G4602",
+     "03:15",
+     "04:39",
+     84,
+     168.0
+    ],
+    [
+     "G572",
+     "12:40",
+     "14:02",
+     82,
+     223.0
+    ],
+    [
+     "G4126",
+     "02:58",
+     "04:31",
+     93,
+     194.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/jinanxi-beijingnan/gaotie/"
+  }
+ ],
+ "北京西-郑州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G897",
+     "21:01",
+     "23:45",
+     164,
+     315.0
+    ],
+    [
+     "G339",
+     "09:05",
+     "11:16",
+     131,
+     371.0
+    ],
+    [
+     "G329",
+     "06:55",
+     "09:16",
+     141,
+     352.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingxi-zhengzhoudong/gaotie/"
+  }
+ ],
+ "郑州东-北京西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G2",
+     "11:07",
+     "13:35",
+     148,
+     297.0
+    ],
+    [
+     "G42",
+     "10:07",
+     "12:18",
+     131,
+     352.0
+    ],
+    [
+     "G80",
+     "07:25",
+     "09:37",
+     132,
+     334.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/zhengzhoudong-beijingxi/gaotie/"
+  }
+ ],
+ "武汉-郑州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G2",
+     "09:21",
+     "11:04",
+     103,
+     234.0
+    ],
+    [
+     "G340",
+     "07:40",
+     "09:13",
+     93,
+     293.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/wuhan-zhengzhoudong/gaotie/"
+  }
+ ],
+ "郑州东-武汉": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:02:06+08:00",
+   "trains": [
+    [
+     "G415",
+     "10:15",
+     "11:58",
+     103,
+     244.0
+    ],
+    [
+     "G67",
+     "14:22",
+     "15:55",
+     93,
+     293.0
+    ],
+    [
+     "G423",
+     "08:03",
+     "10:00",
+     117,
+     264.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/zhengzhoudong-wuhan/gaotie/"
+  }
+ ],
+ "上海虹桥-广州南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1541",
+     "10:18",
+     "18:56",
+     518,
+     901.0
+    ],
+    [
+     "G55",
+     "16:00",
+     "22:27",
+     387,
+     930.0
+    ],
+    [
+     "G245",
+     "08:00",
+     "14:39",
+     399,
+     949.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-guangzhounan/gaotie/"
+  }
+ ],
+ "广州南-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1542",
+     "13:19",
+     "21:47",
+     508,
+     888.0
+    ],
+    [
+     "G56",
+     "08:27",
+     "15:03",
+     396,
+     949.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/guangzhounan-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-深圳北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G269",
+     "15:00",
+     "21:36",
+     396,
+     862.0
+    ],
+    [
+     "G384",
+     "09:28",
+     "17:30",
+     482,
+     976.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-shenzhenbei/gaotie/"
+  }
+ ],
+ "深圳北-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G270",
+     "07:43",
+     "14:17",
+     394,
+     862.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shenzhenbei-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "北京西-广州南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G301",
+     "08:00",
+     "15:37",
+     457,
+     1033.0
+    ],
+    [
+     "G97",
+     "10:00",
+     "17:18",
+     438,
+     1033.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingxi-guangzhounan/gaotie/"
+  }
+ ],
+ "广州南-北京西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G302",
+     "08:37",
+     "16:27",
+     470,
+     1033.0
+    ],
+    [
+     "G98",
+     "12:13",
+     "19:30",
+     437,
+     1033.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/guangzhounan-beijingxi/gaotie/"
+  }
+ ],
+ "北京西-深圳北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G97",
+     "10:00",
+     "17:51",
+     471,
+     1107.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingxi-shenzhenbei/gaotie/"
+  }
+ ],
+ "深圳北-北京西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G302",
+     "07:55",
+     "16:27",
+     512,
+     1107.5
+    ],
+    [
+     "G98",
+     "11:41",
+     "19:30",
+     469,
+     1107.5
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shenzhenbei-beijingxi/gaotie/"
+  }
+ ],
+ "上海虹桥-合肥南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1462",
+     "15:23",
+     "17:54",
+     151,
+     209.0
+    ],
+    [
+     "G682",
+     "07:48",
+     "09:46",
+     118,
+     210.0
+    ],
+    [
+     "G710",
+     "06:58",
+     "08:59",
+     121,
+     222.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-hefeinan/gaotie/"
+  }
+ ],
+ "合肥南-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1488",
+     "21:10",
+     "23:43",
+     153,
+     208.0
+    ],
+    [
+     "G684",
+     "10:13",
+     "12:08",
+     115,
+     231.0
+    ],
+    [
+     "G7578",
+     "06:56",
+     "09:28",
+     152,
+     210.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hefeinan-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-郑州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1494",
+     "12:26",
+     "17:57",
+     331,
+     437.0
+    ],
+    [
+     "G652",
+     "15:14",
+     "18:53",
+     219,
+     525.0
+    ],
+    [
+     "G1450",
+     "06:08",
+     "10:51",
+     283,
+     471.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-zhengzhoudong/gaotie/"
+  }
+ ],
+ "郑州东-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1420",
+     "08:23",
+     "13:22",
+     299,
+     452.0
+    ],
+    [
+     "G642",
+     "08:41",
+     "12:19",
+     218,
+     497.0
+    ],
+    [
+     "G4654",
+     "04:04",
+     "08:19",
+     255,
+     461.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/zhengzhoudong-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-济南西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1054",
+     "06:25",
+     "12:04",
+     339,
+     400.0
+    ],
+    [
+     "G522",
+     "15:10",
+     "18:07",
+     177,
+     478.0
+    ],
+    [
+     "G1002",
+     "06:21",
+     "10:32",
+     251,
+     416.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-jinanxi/gaotie/"
+  }
+ ],
+ "济南西-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1001",
+     "07:55",
+     "11:57",
+     242,
+     360.0
+    ],
+    [
+     "G511",
+     "13:21",
+     "16:19",
+     178,
+     500.0
+    ],
+    [
+     "G2661",
+     "06:26",
+     "11:10",
+     284,
+     453.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/jinanxi-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "上海虹桥-西安北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1418",
+     "15:42",
+     "23:10",
+     448,
+     679.0
+    ],
+    [
+     "G652",
+     "15:14",
+     "20:51",
+     337,
+     779.0
+    ],
+    [
+     "G1450",
+     "06:08",
+     "13:21",
+     433,
+     712.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-xianbei/gaotie/"
+  }
+ ],
+ "西安北-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1420",
+     "06:06",
+     "13:22",
+     436,
+     679.0
+    ],
+    [
+     "G654",
+     "09:07",
+     "14:49",
+     342,
+     779.0
+    ],
+    [
+     "G4654",
+     "02:06",
+     "08:19",
+     373,
+     688.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/xianbei-shanghaihongqiao/gaotie/"
+  }
+ ],
+ "北京南-杭州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G557",
+     "19:04",
+     "23:29",
+     265,
+     578.0
+    ],
+    [
+     "G545",
+     "09:24",
+     "13:49",
+     265,
+     673.0
+    ],
+    [
+     "G1071",
+     "07:09",
+     "12:58",
+     349,
+     601.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingnan-hangzhoudong/gaotie/"
+  }
+ ],
+ "杭州东-北京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1072",
+     "06:50",
+     "12:43",
+     353,
+     590.0
+    ],
+    [
+     "G32",
+     "09:33",
+     "13:58",
+     265,
+     630.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hangzhoudong-beijingnan/gaotie/"
+  }
+ ],
+ "南京南-武汉": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1459",
+     "17:57",
+     "20:29",
+     152,
+     204.0
+    ],
+    [
+     "G385",
+     "10:39",
+     "13:10",
+     151,
+     206.0
+    ],
+    [
+     "G1479",
+     "08:27",
+     "11:22",
+     175,
+     230.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/nanjingnan-wuhan/gaotie/"
+  }
+ ],
+ "武汉-南京南": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G1460",
+     "09:11",
+     "11:58",
+     167,
+     204.0
+    ],
+    [
+     "G386",
+     "17:33",
+     "20:05",
+     152,
+     206.0
+    ],
+    [
+     "G684",
+     "08:31",
+     "11:05",
+     154,
+     214.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/wuhan-nanjingnan/gaotie/"
+  }
+ ],
+ "北京西-武汉": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G315",
+     "17:00",
+     "21:03",
+     243,
+     561.0
+    ],
+    [
+     "G339",
+     "09:05",
+     "12:53",
+     228,
+     623.0
+    ],
+    [
+     "G307",
+     "07:05",
+     "11:13",
+     248,
+     592.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/beijingxi-wuhan/gaotie/"
+  }
+ ],
+ "武汉-北京西": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G2",
+     "09:21",
+     "13:35",
+     254,
+     498.0
+    ],
+    [
+     "G344",
+     "08:36",
+     "12:24",
+     228,
+     623.0
+    ],
+    [
+     "G340",
+     "07:40",
+     "11:35",
+     235,
+     623.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/wuhan-beijingxi/gaotie/"
+  }
+ ],
+ "杭州东-深圳北": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G269",
+     "15:48",
+     "21:36",
+     348,
+     775.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/hangzhoudong-shenzhenbei/gaotie/"
+  }
+ ],
+ "深圳北-杭州东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G270",
+     "07:43",
+     "13:29",
+     346,
+     775.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shenzhenbei-hangzhoudong/gaotie/"
+  }
+ ],
+ "上海虹桥-成都东": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G706",
+     "11:08",
+     "20:13",
+     545,
+     957.0
+    ],
+    [
+     "G1446",
+     "07:18",
+     "18:26",
+     668,
+     1040.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/shanghaihongqiao-chengdudong/gaotie/"
+  }
+ ],
+ "成都东-上海虹桥": [
+  {
+   "date": "2027-01-01",
+   "checked": "2026-12-31T22:11:52+08:00",
+   "trains": [
+    [
+     "G705",
+     "10:23",
+     "19:44",
+     561,
+     957.0
+    ],
+    [
+     "G1441",
+     "06:33",
+     "20:05",
+     812,
+     1274.0
+    ]
+   ],
+   "url": "https://trains.ctrip.com/TrainBooking/chengdudong-shanghaihongqiao/gaotie/"
+  }
+ ]
+}
