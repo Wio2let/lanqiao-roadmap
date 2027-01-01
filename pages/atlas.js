@@ -1,5 +1,6 @@
-import {createView} from './atlas-view.js?v=4'
-import {placeSearch} from './place-search.js?v=1'
+import {createView} from './atlas-view.js?v=34'
+import {planner} from './journey.js'
+import {placeSearch} from './place-search.js?v=34'
 import {companyNews,connections} from './companies.js'
 import {cities,landmarkFor} from './places.js'
 import {journal,photograph,backup,restore} from './journal.js?v=2'
@@ -20,7 +21,7 @@ const coords=p=>p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'°'
 const currentYear=new Date().getFullYear()
 
 export async function openAtlas(root){
- for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=4']){
+ for(const file of ['runtime/atlas/leaflet.css','pages/atlas.css?v=34','pages/journey.css?v=34']){
   if(document.querySelector('link[href="'+file+'"]'))continue
   const link=document.createElement('link')
   link.rel='stylesheet'
@@ -29,7 +30,7 @@ export async function openAtlas(root){
  }
  root.innerHTML=`<div class="atlas">
   <div class="atTop"><h1>星迹地图</h1><div class="atTray">
-   <button id="techMode" aria-pressed="true">科技世界</button><button id="myMode" aria-pressed="false">我的足迹</button>
+   <button id="techMode" aria-pressed="true">科技世界</button><button id="myMode" aria-pressed="false">我的足迹</button><button id="planMode" aria-pressed="false">出行规划</button>
   </div><button id="addPlace" class="primary">＋ 记录足迹</button></div>
   <div class="atStage">
    <div class="atSky">
@@ -62,6 +63,7 @@ export async function openAtlas(root){
      <button aria-label="搜索">${icon('search',19)}</button>
     </form>
     <div id="atResults" aria-live="polite"></div>
+    <div id="tripPanel" hidden></div>
     <div id="atTech">
      <select id="atLayer" aria-label="科技图层"><option>全球机构</option><option>新闻热力</option><option>产业链</option><option>时间机器</option><option>心愿地图</option></select>
      <small id="atSize">正在加载机构名录…</small>
@@ -103,6 +105,7 @@ export async function openAtlas(root){
  let photoIndex=0,toastTimer,cardIndex=0
  const editor=el('.atEditor'),form=editor.querySelector('form'),fields=form.elements
  const view=createView(el,choose,locate,message,eventScope.signal)
+ let planning=false
  const alive=()=>!eventScope.signal.aborted
  const filters=new Set()
  const wishes=new Set(preference('atlas-wishes')||[])
@@ -133,9 +136,15 @@ export async function openAtlas(root){
   delete root.atlasCleanup
  }
  function locate(lon,lat){
+  if(planning)return trip.add({name:'地图选点',lon,lat,picked:true})
   choose({name:nearest(lon,lat)||'选定位置',lon,lat,picked:true})
  }
  function choose(point){
+  if(planning){
+   cancelSearch()
+   trip.add(point,true)
+   return
+  }
   selected=point
   cancelSearch()
   render()
@@ -364,6 +373,7 @@ export async function openAtlas(root){
   credit.hidden=false
  }
  function render(){
+  if(planning)return
   el('#atTech').hidden=personal
   el('#atTrips').hidden=!personal
   const yearSelect=el('#tripYear')
@@ -483,8 +493,31 @@ export async function openAtlas(root){
   }catch{message('导入失败，请检查星迹 ZIP 备份格式和大小')}
  }
  el('#addPlace').onclick=()=>edit({...selected,id:null,notes:'',photo:null,date:null,album:[]})
- el('#techMode').onclick=()=>{stopPlay();personal=false;updateLayer(true)}
- el('#myMode').onclick=()=>{stopPlay();personal=true;choose(journeys.at(-1)||selected)}
+ const trip=planner(el('#tripPanel'),view,()=>selected,()=>{
+  const saved=records.slice().reverse()
+  for(const city of directory)for(const entry of city.entries||[])if(wishes.has(entry.key))saved.push(site(entry))
+  return saved
+ },()=>directory,message,eventScope.signal)
+ function planningMode(open){
+  stopPlay()
+  cancelSearch()
+  if(planning===open)return
+  planning=open
+  el('.atlas').classList.toggle('isPlanning',open)
+  el('#tripPanel').hidden=!open
+  el('#planMode').setAttribute('aria-pressed',open)
+  el('#addPlace').hidden=open
+  el('aside').scrollTop=0
+  view.planning(open)
+  if(open){
+   el('#techMode').setAttribute('aria-pressed',false)
+   el('#myMode').setAttribute('aria-pressed',false)
+   trip.enter()
+  }else trip.leave()
+ }
+ el('#planMode').onclick=()=>planningMode(true)
+ el('#techMode').onclick=()=>{planningMode(false);personal=false;updateLayer(true)}
+ el('#myMode').onclick=()=>{planningMode(false);personal=true;choose(journeys.at(-1)||selected)}
  el('#here').onclick=()=>{
   if(!navigator.geolocation)return message('此设备无法定位，可点选地图。')
   navigator.geolocation.getCurrentPosition(position=>{
@@ -626,7 +659,7 @@ export async function openAtlas(root){
  el('#atMetro').onchange=e=>setMetro(e.target.checked,true)
  setMetro(preference('atlas-metro')===true,false)
  appearance()
- el('#atTour').onclick=()=>play(false)
+ el('#atTour').onclick=()=>{if(!planning)play(false)}
  el('#atPlay').onclick=()=>play(true)
  el('#tripYear').onchange=el('#atTrips input').onchange=event=>{
   stopPlay()

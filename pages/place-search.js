@@ -1,4 +1,4 @@
-import {searchMetro} from './metro.js'
+import {searchMetro} from './metro.js?v=34'
 import {findPlaces} from './places.js'
 import {loadCatalog,searchDirectory} from './catalog.js?v=3'
 import {townLabel} from './explore.js?v=3'

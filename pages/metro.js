@@ -2,9 +2,9 @@ import '../runtime/atlas/fflate.js'
 
 // 同一份 OSM 快照供地图与站名检索共用；只在打开图层时读取轨道几何。
 const cache=new Map()
-async function loadPart(part){
+export async function loadPart(part){
  if(!cache.has(part)){
-  const task=fetch('data/metro-'+part+'.gz?v=20261230').then(async response=>{
+  const task=fetch('data/metro-'+part+'.gz?v=20261231').then(async response=>{
    if(!response.ok)throw Error('地铁数据不可用')
    const bytes=new Uint8Array(await response.arrayBuffer())
    return JSON.parse(new TextDecoder().decode(bytes[0]===31?fflate.gunzipSync(bytes):bytes))
@@ -18,17 +18,17 @@ async function loadPart(part){
 }
 
 const palette=['#007b78','#bd3069','#3965ba','#ca6310','#6650b0','#158132']
-function color(line){
+export function color(line){
  return line[2]?'#'+line[2]:palette[line[5]%palette.length]
 }
-function lineName(line){
+export function lineName(line){
  const [network,ref,,name]=line
  if(!network)return name||ref
  if(!ref)return network
  return network+' '+(/^\d+$/.test(ref)&&/地铁|轨道交通/.test(network)?ref+'号线':ref)
 }
 const compact=text=>text.toLowerCase().normalize('NFKC').replace(/[\s'’·\-]/g,'')
-function stationPoint(row,lines){
+export function stationPoint(row,lines){
  const [x,y,name,alias,ids]=row
  const routes=ids.map(i=>lines[i])
  const networks=[...new Set(routes.map(line=>line[0]).filter(Boolean))]
@@ -81,12 +81,87 @@ async function trackIndex(){
  return {tracks,date}
 }
 let indexed
+function shortLine(line){
+ const ref=line[1]||line[3].split(/[：:→]/)[0]
+ return /^\d+$/.test(ref)&&/地铁|轨道交通/.test(line[0])?ref+'号线':ref.slice(0,26)
+}
+
+// 在线路可见部分间隔放置编号，先给每条线路留一个位置。
+function badges(map,group,visible,lines,highlight,focused){
+ const size=map.getSize(),reserved=[],options=[]
+ for(const [id,paths] of visible){
+  if(focused!==null&&focused!==id)continue
+  const text=shortLine(lines[id])
+  if(!text)continue
+  const seats=[]
+  for(const path of paths){
+   for(let i=1;i<path.length;i++){
+    const a=map.latLngToContainerPoint(path[i-1]),b=map.latLngToContainerPoint(path[i])
+    const count=Math.max(1,Math.ceil(a.distanceTo(b)/85))
+    for(let j=0;j<count;j++){
+     const pos=a.add(b.subtract(a).multiplyBy((j+.5)/count))
+     if(pos.x<34||pos.y<70||pos.x>size.x-44||pos.y>size.y-42)continue
+     if(!seats.length||seats.at(-1).distanceTo(pos)>65)seats.push(pos)
+    }
+   }
+  }
+  if(seats.length)options.push({id,text,seats})
+ }
+ for(let pass=0;pass<5;pass++)for(const {id,text,seats} of options){
+  const width=Math.min(152,20+text.length*11)
+  const pos=seats.find(p=>reserved.every(q=>q.id===id?p.distanceTo(q.pos)>225:
+   Math.abs(p.x-q.pos.x)>(width+q.width)/2+6||Math.abs(p.y-q.pos.y)>32))
+  if(!pos)continue
+  reserved.push({pos,id,width})
+  const badge=document.createElement('span')
+  badge.textContent=text
+  const hex=color(lines[id])
+  badge.style.background=hex
+  const [red,green,blue]=hex.slice(1).match(/../g).map(v=>parseInt(v,16))
+  badge.style.color=red*.299+green*.587+blue*.114>155?'#0b1930':'#fff'
+  L.marker(map.containerPointToLatLng(pos),{
+   icon:L.divIcon({html:badge,className:'lineBadge',iconSize:[width,24]}),
+   title:lineName(lines[id]),zIndexOffset:200,riseOnHover:true
+  }).on('click',()=>highlight(id)).addTo(group)
+ }
+ return reserved
+}
+
 export function transitLayer(map,choose,status){
  const pane=map.createPane('atlasTransit')
  pane.style.zIndex='430'
  const renderer=L.canvas({pane:'atlasTransit',padding:.1})
  const group=L.layerGroup()
- let enabled=false,data,active
+ let enabled=false,data,active,focused=null
+ const detail=document.createElement('div')
+ detail.className='lineInfo'
+ detail.hidden=true
+ status.after(detail)
+ function highlight(id){
+  focused=focused===id?null:id
+  detail.hidden=focused===null
+  detail.replaceChildren()
+  if(focused!==null){
+   const title=document.createElement('strong')
+   title.textContent=lineName(data.lines[id])
+   const clear=document.createElement('button')
+   clear.textContent='显示全部'
+   clear.onclick=()=>highlight(id)
+   detail.append(title,clear)
+   const patterns=data.patterns.filter(p=>p[0]===id).sort((a,b)=>b.length-a.length)
+   const list=document.createElement('p')
+   if(patterns.length){
+    const direction=document.createElement('select')
+    direction.setAttribute('aria-label','线路方向')
+    patterns.forEach((path,i)=>direction.add(new Option(data.stations[path[1]][2]+' → '+data.stations[path.at(-1)][2],i)))
+    direction.onchange=()=>list.textContent=patterns[direction.value].slice(1).map(s=>data.stations[s][2]).join(' → ')
+    direction.onchange()
+    detail.append(direction)
+   }else list.textContent='未收录有序停站信息'
+   detail.append(list)
+  }
+  draw()
+ }
  function draw(){
   group.clearLayers()
   if(!enabled||!data)return
@@ -110,23 +185,24 @@ export function transitLayer(map,choose,status){
    for(const [id,paths] of visible){
     const line=lines[id]
     const rail=L.polyline(paths,{renderer,pane:'atlasTransit',color:outline?'#fff':color(line),
-     weight:outline?weight+2:weight,opacity:outline ? .87 : .96,interactive:!outline,bubblingMouseEvents:false})
+     weight:(outline?weight+2:weight)+(focused===id?2:0),opacity:focused!==null&&focused!==id ? .15 : (outline ? .87 : .96),interactive:!outline,bubblingMouseEvents:false})
     if(!outline){
      const label=document.createElement('span')
      label.textContent=lineName(line)
      rail.bindTooltip(label,{sticky:true})
-     rail.on('click',()=>{status.textContent=lineName(line)})
+     rail.on('click',()=>highlight(id))
     }
     rail.addTo(group)
    }
   }
   const names=new Set([...visible.keys()].map(i=>lineName(lines[i])))
   status.textContent=names.size?'地铁 · '+names.size+' 条线路':'此区域暂无收录线路'
+  const labels=badges(map,group,visible,lines,highlight,focused).map(b=>({...b.pos,width:b.width}))
   if(z<11)return
-  const labels=[]
   for(const row of stations){
    const [x,y,name,,ids]=row
    if(x<west||x>east||y<south||y>north)continue
+   if(focused!==null&&!ids.includes(focused))continue
    const interchange=ids.length>1
    if(z<12&&!interchange)continue
    const point=stationPoint(row,lines)
@@ -153,6 +229,8 @@ export function transitLayer(map,choose,status){
   enabled=show
   status.hidden=!enabled
   if(!enabled){
+   focused=null
+   detail.hidden=true
    group.clearLayers()
    group.remove()
    renderer.remove()

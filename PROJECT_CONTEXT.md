@@ -24,6 +24,9 @@
 
 ## 本地验证和发布
 
+- 星迹出行 V3.4 使用 pages/journey.js、journey-engine.js、journey-data.js、itinerary-map.js 和 journey.css。地图直接取点，起终点固定，最多 10 个途经点。地铁有序站点由 scripts/metro.py 从 OSM 关系生成。按需开启 OSRM 驾车查询才发送选点坐标。里程、耗时与总费用均为规划估算。运行 node tests/journey.cjs 和 node tests/metro.cjs。
+- data/train-quotes.json 为携程公开站对页面的带日期展示价。news.yml 调用 scripts/trains.py 轮询一组，历史在 news-snapshot 分支，每个方向最多留 30 个日期。data/airports.json 为 OurAirports 2026-12-31 定期服务的大中型机场快照，航班时刻与促销样本附来源，无法判断实时班期或余票。更改出行相关脚本时核对 atlas.js、place-search.js、atlas-view.js 和 journey-data.js 的模块版本。
+
 - 地图搜索在 pages/place-search.js，保留企业与城市名录，按用户提交查询 Photon、维基百科地理条目及 Open-Meteo。pages/metro.js 按需加载站点，开启二维地铁图层时才解压轨道几何。数据来自 2026-12-30 的 OpenStreetMap route=subway 关系，ODbL 1.0，原始 Overpass 查询与生成步骤见 scripts/metro.py。更新时一起替换 data/metro-stations.gz、data/metro-tracks.gz，更新 metro.js 的快照版本和页面署名日期。node tests/metro.cjs 检查中外站点、开关和菜单布局。
 
 - 访客中心入口 #visitors，pages/visitors.js 复用星迹地球。components/visits.js 的 visitService 为空时关闭采集。客户端在同意后统计可见时长，每次设备定位授权只作用于当前页面。服务端为 analytics/worker.mjs，D1 绑定 DB，schema.sql 建表。读取须通过 OWNER_DIGEST 验证，正式密钥和部署用摘要文件存放在仓库外，禁止发布。登录不持久化，五分钟无操作锁定。快照、访客记录和密钥不得写入 Git 或测试日志。使用 Playwright Core 和 Miniflare 运行 node tests/visitors.cjs，测试使用独立临时数据库及模拟定位。

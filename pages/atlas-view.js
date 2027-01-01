@@ -1,5 +1,6 @@
 import {makeEarth} from './earth.js?v=2'
-import {transitLayer} from './metro.js'
+import {transitLayer} from './metro.js?v=34'
+import {itineraryMap} from './itinerary-map.js'
 import '../runtime/atlas/leaflet.js'
 
 const latlng=point=>[point.lat,point.lon]
@@ -9,6 +10,7 @@ export function createView(el,choose,locate,message,signal){
  let map,layer,tiles,wait,transition,visible=false,crossing=false,mouse,theme='真实地球',returnZoom=2.8
  let points=[],route=[],chosen,heat=new Map(),links=[]
  let updateTransit,showMetro=false
+ let planning=false,journey,tap
  const earth=makeEarth(canvas,choose,locate,enter)
  const control=el('#viewMode')
  function setMode(flat){
@@ -22,6 +24,7 @@ export function createView(el,choose,locate,message,signal){
   if(!map||!visible)return
   // 只绘制当前视野附近的点，分组数字表示地理位置数。
   layer.clearLayers()
+  if(planning)return
   let previous
   let line
   for(const point of route){
@@ -106,14 +109,22 @@ export function createView(el,choose,locate,message,signal){
   earth.stop()
   street.hidden=false
   canvas.hidden=false
+  if(planning)street.classList.add('shown')
   if(!map){
    map=L.map(street,{zoomControl:false,worldCopyJump:true,scrollWheelZoom:false,minZoom:0,maxZoom:19,zoomSnap:.25,zoomAnimation:false})
    layer=L.layerGroup().addTo(map)
    updateTransit=transitLayer(map,choose,el('#metroStatus'))
-   map.on('click',e=>locate(e.latlng.wrap().lng,e.latlng.lat))
+   journey=itineraryMap(map)
+   map.on('click',e=>{
+    const position=e.latlng.wrap()
+    if(!planning)return locate(position.lng,position.lat)
+    clearTimeout(tap)
+    tap=setTimeout(()=>locate(position.lng,position.lat),270)
+   })
+   map.on('dblclick',()=>clearTimeout(tap))
    map.on('moveend',drawMap)
    map.on('zoomend',()=>{
-    if(!crossing&&visible&&map.getZoom()<=returnZoom)leave(mouse)
+    if(!planning&&!crossing&&visible&&map.getZoom()<=returnZoom)leave(mouse)
    })
   }
   crossing=true
@@ -168,7 +179,7 @@ export function createView(el,choose,locate,message,signal){
   if(!visible)return earth.magnify(factor)
   mouse=anchor||map.getSize().divideBy(2)
   const next=map.getZoom()+Math.log2(factor)*1.6
-  if(next<=returnZoom)leave(mouse)
+  if(!planning&&next<=returnZoom)leave(mouse)
   else map.setZoomAround(mouse,Math.min(19,next),{animate:false})
  }
  street.addEventListener('wheel',event=>{
@@ -190,11 +201,26 @@ export function createView(el,choose,locate,message,signal){
  signal.addEventListener('abort',()=>{
   clearTimeout(wait)
   clearTimeout(transition)
+  clearTimeout(tap)
+  journey?.clear()
   earth.destroy()
   map?.remove()
  })
  earth.ready.catch(()=>{if(!signal.aborted)enter(chosen)})
  return {
+  planning(enabled){
+   planning=enabled
+   clearTimeout(tap)
+   control.hidden=enabled
+   journey?.clear()
+   if(enabled&&!visible)enter(chosen,null,null,true,11)
+   map?.invalidateSize({pan:false})
+   drawMap()
+  },
+  paintTrip(points,legs,fit,range){journey?.paint(points,legs,fit,range)},
+  reachable(stops,add){journey?.reachable(stops,add)},
+  playTrip(legs,done){journey?.play(legs,done)},
+  stopTrip(){journey?.stop()},
   focus(point){
    if(visible)map.flyTo(latlng(point),Math.max(map.getZoom(),point.entry?.qid?15:8),{animate:!quietGlass(),duration:.6})
    else earth.focus(point)
@@ -245,6 +271,6 @@ export function createView(el,choose,locate,message,signal){
    if(visible)map.setView(latlng(point),level)
    else enter(point,null,null,true,level)
   },
-  back(){if(visible)leave();else earth.resume(chosen,null,null,1)}
+  back(){if(planning)return; if(visible)leave();else earth.resume(chosen,null,null,1)}
  }
 }
