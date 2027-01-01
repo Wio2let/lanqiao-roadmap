@@ -267,6 +267,13 @@
  },
  {
   "source": "Simon Willison",
+  "title": "I have found the true purpose for 3D printers: printing accessories for your New Year's Eve #lemonpigs",
+  "summary": "",
+  "date": "2027-01-01T05:29:07.630Z",
+  "url": "https://bsky.app/profile/simonwillison.net/post/3n5zhpo46w22y"
+ },
+ {
+  "source": "Simon Willison",
   "title": "I didn't do this entirely by voice, but here's a 3D printed pelican playing a trumpet - design by Claude Opus 5.6, then OpenAI Skydive helped clean it up in Bambu Studio before printing it out",
   "summary": "",
   "date": "2026-12-31T18:58:05.634Z",
@@ -399,11 +406,102 @@
   "url": "https://bsky.app/profile/simonwillison.net/post/3n57q5663m22m"
  },
  {
-  "source": "Simon Willison",
-  "title": "... and apparently they rebranded in 2013, so my knowledge of the Big Four brand identities is 13 years out of date",
-  "summary": "",
-  "date": "2026-12-21T04:48:38.071Z",
-  "url": "https://bsky.app/profile/simonwillison.net/post/3n55qd4zlrk2e"
+  "source": "IT之家",
+  "title": "（更新：已陆续恢复使用）新年第一天扫地机器人批量“罢工”，科沃斯回应称正在处理",
+  "url": "https://www.ithome.com/1/050/811.htm",
+  "date": "2027-01-01T11:24:59+00:00",
+  "summary": "20:27 更新： IT之家网友反馈，科沃斯扫地机器人已陆续恢复使用。官方公告显示：“App 离线相关问题处理：将地宝放置于网络信号良好区域，将地宝关机后再次开机，等待 2 分钟后再进行使用。” IT之家 1 月 1 日消息，今天（1 月 1 日），有多位网友在社交平台发文称，科沃斯扫地机器人长时间离线，无法正常工作。…"
+ },
+ {
+  "source": "IT之家",
+  "title": "中国移动拟采购 1.1 万张阿里平头哥加速卡，自筹资金加码 AI 服务器",
+  "url": "https://www.ithome.com/1/050/796.htm",
+  "date": "2027-01-01T09:36:56+00:00",
+  "summary": "中国移动 2026 年 12 月 30 日发布 2027 年至 2028 年人工智能服务器（类 CUDA 生态）集中采购项目资格预审公告， 拟采购 1,375 台搭载平头哥 PPU 1.5 加速卡的人工智能服务器，对应加速卡总规模达 1.1 万张 。 此次中国移动单独针对平头哥芯片开展集中采购，每台服务器均配置 8 张…"
+ },
+ {
+  "source": "IT之家",
+  "title": "4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场，性能超 10 倍算力训练的 AI",
+  "url": "https://www.ithome.com/1/050/790.htm",
+  "date": "2027-01-01T09:10:45+00:00",
+  "summary": "美国 AI 公司 River AI 昨日（2026 年 12 月 31 日）发布博文，宣布推出 River-1-Base 基座模型，并已开放权重， 由 4 人团队在约 60 天内完成端到端构建，性能可以超过 2 到 10 倍算力训练的基座模型。 背景方面，IT之家查询公开资料，该公司由 xAI 联合创始人 Igor B…"
+ },
+ {
+  "source": "IT之家",
+  "title": "OpenAI Tibo 回应“偷传用户数据”质疑：传了但没用，已修复 Bug，内容马上删",
+  "url": "https://www.ithome.com/1/050/788.htm",
+  "date": "2027-01-01T09:04:14+00:00",
+  "summary": "在调侃 Claude Desktop 为“间谍软件”后， OpenAI 公司就被爆出偷传本地代码行为 。 对此，OpenAI 平台部门负责人 Thibault Sottiaux（Tibo）今日在 X 平台发帖回应称，自己刚刚和团队一起过了一遍代码，发现在 2026 年 6 月的一次更新中， Codex 应用中引入了一个…"
+ },
+ {
+  "source": "IT之家",
+  "title": "大水冲了龙王庙：安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了",
+  "url": "https://www.ithome.com/1/050/784.htm",
+  "date": "2027-01-01T08:24:14+00:00",
+  "summary": "安全公司 StepSecurity 今天（1 月 1 日）发布博文， 披露开源安全工具厂商 ProjectDiscovery 的多个 GitHub 仓库出现 CI 密钥泄露事件。 IT之家注：CI 是“持续集成”（Continuous Integration）的简称，指开发者每次提交代码后，系统自动完成构建、测试等检查…"
+ },
+ {
+  "source": "IT之家",
+  "title": "美国白宫要打造“世界最安全 SI 模型”，OpenAI、Anthropic 等头部科技公司已聘请独立监管机构",
+  "url": "https://www.ithome.com/1/050/780.htm",
+  "date": "2027-01-01T08:18:33+00:00",
+  "summary": "据 Semafor 当地时间周四援引美国国家情报总监 Jay Clayton（杰伊 · 克莱顿）的消息报道， OpenAI、Anthropic、Meta 及其他美国主要科技公司已聘请独立机构 ，对其 AI 安全性进行监测，这是今年早些时候科技公司与白宫签署的非约束性协议的一部分。 作为白宫超级智能（Super Inte…"
+ },
+ {
+  "source": "IT之家",
+  "title": "AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元同比增 258.5%",
+  "url": "https://www.ithome.com/1/050/773.htm",
+  "date": "2027-01-01T07:16:07+00:00",
+  "summary": "韩国产业通商部 1 月 1 日发布《2026 年 12 月及年度进出口动向》，2026 年 12 月半导体出口额达 744.5 亿美元 （IT之家注：现汇率约合 4,970.51 亿元人民币） ，同比增长 258.5%， 单一品目单月首次突破 700 亿美元 （现汇率约合 4,673.41 亿元人民币） ，并刷新月度历…"
+ },
+ {
+  "source": "IT之家",
+  "title": "国内首个全 AI 跨年晚会：安徽卫视主持人、演员、观众都是 AI，由爱奇艺打造",
+  "url": "https://www.ithome.com/1/050/766.htm",
+  "date": "2027-01-01T06:37:05+00:00",
+  "summary": "2026 年 12 月 31 日晚，各大平台的跨年晚会受到广泛关注。 据极目新闻今日报道， 安徽卫视跨年晚会全程使用 AI 。在晚会开始前，就已经注明“本节目由 AI 生成制作，画面为节目艺术呈现”，而这场 AI 跨年晚会实际上也是由 爱奇艺制作 ，名为《纳逗 Pro 2026-2027 爱奇艺跨年晚会》，晚会同步在爱…"
+ },
+ {
+  "source": "IT之家",
+  "title": "开特斯拉飞跃前车：Grok 5 造出旧金山赛道游戏、1609 公里任你飙，马斯克直呼“要成爆款”",
+  "url": "https://www.ithome.com/1/050/764.htm",
+  "date": "2027-01-01T06:32:41+00:00",
+  "summary": "全球首富埃隆 · 马斯克旗下 SpaceXSI 公司昨日（2026 年 12 月 31 日）以测试版，发布 Grok 5 模型。 在官方演示中， 团队制作了一款浏览器竞速游戏 ，把整座旧金山做成了赛道，马斯克随后评论称： “这是一款很有潜力成为爆款游戏的作品”。 根据官方博文介绍，Grok 5 构建了整座旧金山，路线沿…"
+ },
+ {
+  "source": "IT之家",
+  "title": "拒绝“偷师”标签：马斯克回应“ Grok 蒸馏 Claude”，转发 AI 实测数据自证",
+  "url": "https://www.ithome.com/1/050/761.htm",
+  "date": "2027-01-01T06:02:44+00:00",
+  "summary": "围绕 SpaceXSI 旗下 Grok 模型是否“蒸馏”Anthropic 的 Claude，马斯克在 X 平台转发了一份第三方模型能力对比分析， 认同 Grok 5 并非由 Claude 蒸馏而来，并配文“完全正确”（Exactly）。 半导体与人工智能研究机构 SemiAnalysis 创始人迪伦 · 帕特尔（Dy…"
+ },
+ {
+  "source": "IT之家",
+  "title": "刚调侃完对手“间谍软件”，OpenAI 就被曝偷传本地代码",
+  "url": "https://www.ithome.com/1/050/743.htm",
+  "date": "2027-01-01T05:19:47+00:00",
+  "summary": "在调侃 Claude Desktop 为“间谍软件”后， OpenAI 公司就被爆出偷传本地代码行为。 网络安全公司 Mooth 昨日（2026 年 12 月 31 日）发布博文，在测试 macOS 版 ChatGPT Desktop 应用之后，发现存在隐私控制失效的问题。 用户即便关闭了模型训练权限和本地分析功能，应…"
+ },
+ {
+  "source": "IT之家",
+  "title": "两年半才发现：Anthropic 承认长期错误向合作方共享聊天标题、位置等用户信息",
+  "url": "https://www.ithome.com/1/050/742.htm",
+  "date": "2027-01-01T05:17:07+00:00",
+  "summary": "Anthropic 今日表示，该企业近期发现错误地向欺诈防控服务提供商 Sift 共享了一系列本无必要提供的用户信息，包括聊天标题、网页地址、位置。 此类错误行为最早可追溯到 2024 年 6 月 ，距今约两年半。 Anthropic 表示其正为所有用户修复这一问题。用户需将 Claude 移动端应用程序更新至 1.2…"
+ },
+ {
+  "source": "IT之家",
+  "title": "“最像人的机械手”：特斯拉第三代“擎天柱”机器人秀拧螺栓绝活，灵巧手部动作刷屏",
+  "url": "https://www.ithome.com/1/050/738.htm",
+  "date": "2027-01-01T04:57:46+00:00",
+  "summary": "全球首富埃隆 · 马斯克（Elon Musk）旗下特斯拉公司于美国当地时间 2026 年 12 月 31 日发布视频，首次展示了第三代擎天柱（Optimus Gen 3）的首段实机演示视频， 其拧螺栓的手部动作引发刷屏热议，被网友称为“最像人类的机械手”。 在 2 月 39 秒的视频中，特斯拉演示了包括 1v1 踢足球…"
+ },
+ {
+  "source": "IT之家",
+  "title": "天钡 AI 迷你主机 NEX S 上市预售：192GB 内存 + 2TB 存储，39999 元",
+  "url": "https://www.ithome.com/1/050/732.htm",
+  "date": "2027-01-01T04:15:45+00:00",
+  "summary": "天钡 (AOOSTAR) 现已启动 AI 迷你主机 NEX S 的预售。其基于非 \"PRO\" 的 AMD 锐龙 AI Max+ 495 处理器，配备 192GB LPDDR5X-8533 内存、2TB PCIe Gen4 存储，预售价 39,999 元。 NEX S 三维 195×150×85 (mm)， 体积约 2.…"
  },
  {
   "source": "IT之家",
@@ -446,104 +544,6 @@
   "url": "https://www.ithome.com/1/050/686.htm",
   "date": "2027-01-01T00:42:48+00:00",
   "summary": "截至 2026 年最后一个交易日， 英伟达公司 2026 年股价下跌 27.69%，市值蒸发 2.52 万亿美元 （IT之家注：现汇率约合 16.82 万亿元人民币） ，创 2022 年以来最差年度表现。 IT之家发稿前查询英伟达股价，当地时间 2026 年 12 月 31 日美股收盘（北京时间 2027 年 1 月 …"
- },
- {
-  "source": "IT之家",
-  "title": "SpaceXSI 开年炸场！Grok 5 模型测试版上线：首次回复快 60%，还复刻了曼哈顿",
-  "url": "https://www.ithome.com/1/050/682.htm",
-  "date": "2027-01-01T00:01:35+00:00",
-  "summary": "北京时间今天（1 日）凌晨，SpaceXSI 正式推出 Grok 5 测试版，首批面向 Ultra 订阅用户和受邀测试者 开放。根据介绍，换用新模型后，Grok Bot 首次回复用户消息的速度提升约 60%。 订阅了 Ultra 的用户可直接体验新模型，其他用户则需前往 Grok 测试版页面，点击“申请测试（Reque…"
- },
- {
-  "source": "IT之家",
-  "title": "微软高管承认 Excel AI 上线初期“不出色”，第三方测试算错高达 22.7 万美元",
-  "url": "https://www.ithome.com/1/050/681.htm",
-  "date": "2026-12-31T23:57:28+00:00",
-  "summary": "在与播客主持人 Aakash Gupta 的对话中， 微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）坦言，Excel 中的 Copilot 在刚推出时，产品表现“并不出色”。 在此之前，这款 AI 功能已以每人每月 30 美元 （IT之家注：现汇率约合 200.3 元人民币） 的价格面向企业用…"
- },
- {
-  "source": "IT之家",
-  "title": "AI 训练条款成导火索：微软与声优谈崩，《神鬼寓言》游戏痛失多语种配音",
-  "url": "https://www.ithome.com/1/050/675.htm",
-  "date": "2026-12-31T23:20:45+00:00",
-  "summary": "科技媒体 Notebookcheck 昨日（2026 年 12 月 31 日）发布博文，报道称由于配音演员（声优）和微软在 AI 训练条款上存在分歧， 《神鬼寓言》（Fable）游戏上线后不会提供法语、卡斯蒂利亚西班牙语和意大利语配音。 IT之家查询公开资料，《神鬼寓言》（Fable）是 Playground Game…"
- },
- {
-  "source": "IT之家",
-  "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
-  "url": "https://www.ithome.com/1/050/668.htm",
-  "date": "2026-12-31T15:33:34+00:00",
-  "summary": "华为计算官微今日发文，宣布 Atlas 650E 深度适配 DeepInfer 算子库，完成 DeepSeek-V4.1-Flash 模型的部署与推理优化，在 128K 上下文实测中，单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。 ▲ Atlas 650E × DeepSeek-V4.…"
- },
- {
-  "source": "IT之家",
-  "title": "英伟达 GTX 1650 显卡上演“开核”奇迹：成功解锁 RT 与 Tensor 核心，2304 核追平 RTX 2070",
-  "url": "https://www.ithome.com/1/050/665.htm",
-  "date": "2026-12-31T15:11:45+00:00",
-  "summary": "借助开源工具 nv-uefi-unlocker，GitHub 用户 ZuzeTt 于当地时间 12 月 31 日提交了首个 TU106 版 GTX 1650 的解锁报告。 他成功将这款原本只有 896 个 CUDA 核心的 GPU 恢复了完整的 TU106 配置，使其 CUDA 核心增至 2304 个，同时激活了“RT…"
- },
- {
-  "source": "IT之家",
-  "title": "眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印",
-  "url": "https://www.ithome.com/1/050/660.htm",
-  "date": "2026-12-31T14:22:51+00:00",
-  "summary": "近日有网友发帖称， 吉利银河 App 的充电页面右下角出现了“豆包 AI 生成”字样 ，引发网友对该应用使用 AI 生成设计素材的讨论。 IT之家注意到，相关截图至少在 12 月 29 日就已在社交平台流传。从IT之家读者提供的截图来看，该页面为家用充电桩控制界面，中央是一辆采用半透明设计、可透视底部电池组的白色汽车示…"
- },
- {
-  "source": "IT之家",
-  "title": "高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能",
-  "url": "https://www.ithome.com/1/050/652.htm",
-  "date": "2026-12-31T13:07:19+00:00",
-  "summary": "据央视财经今日报道，2026 年，AI 相关算力硬件产品成为我国外贸增长的新动能，集成电路、液冷散热设备、高速光模块、存储部件等产品出口表现亮眼，部分企业高端光模块出口同比增幅超过 100 倍。 在四川，AI 算力核心零部件企业聚焦集成电路研发与制造；在广东，用于算力服务器散热的液冷产品正加紧生产、发往海外；在湖北武汉…"
- },
- {
-  "source": "IT之家",
-  "title": "只改一个词结果就反转，AI 文本检测工具 Pangram 翻车",
-  "url": "https://www.ithome.com/1/050/651.htm",
-  "date": "2026-12-31T12:59:32+00:00",
-  "summary": "据 The Decoder 报道，一向被视为颇具可靠性的 AI 文本检测工具 Pangram 近日出现戏剧性误判：对同一篇贴文仅改动出现两次的一个词，就给出了截然相反的作者归属结论。 在 X 平台账号“alice”发起的一项实测中，这个关键变量词是“Claude”。Pangram 最初将原帖判定为 100% AI 生成…"
- },
- {
-  "source": "IT之家",
-  "title": "开发者注意：谷歌 Gemini 3.8 Flash、3.6 Flash API 明日起涨价 100%，输入输出全部恢复标准价",
-  "url": "https://www.ithome.com/1/050/618.htm",
-  "date": "2026-12-31T11:39:34+00:00",
-  "summary": "谷歌 Gemini API 部分 Flash 模型的付费价格将于 2027 年 1 月 1 日正式翻倍。 根据谷歌 AI Studio 官方定价页面，此前享受阶段性优惠价格的 Gemini 3.8 Flash 和 Gemini 3.6 Flash，标准档输入价格将从每百万词元 0.75 美元涨至 1.50 美元，输出价…"
- },
- {
-  "source": "IT之家",
-  "title": "2026 年最后一次？OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次",
-  "url": "https://www.ithome.com/1/050/524.htm",
-  "date": "2026-12-31T09:41:30+00:00",
-  "summary": "在 Claude 负责人因“间谍软件”风波发文致歉后，OpenAI 平台部门负责人 Thibault Sottiaux（Tibo）直接逐句照抄，就 Codex 用量限额反复重置一事道歉，但字里行间都在炫耀。 他表示，OpenAI 本月产品发布节奏过密，以及缺乏透明度。据介绍，OpenAI 在 12 月几周内接连上线 G…"
- },
- {
-  "source": "IT之家",
-  "title": "机器人送外卖上楼，骑手都发愁的 9000 户超大型小区打通配送“最后一百米”",
-  "url": "https://www.ithome.com/1/050/465.htm",
-  "date": "2026-12-31T09:05:04+00:00",
-  "summary": "面对占地广、楼栋分散的大型社区，快递、外卖如何更快送到居民家门口？据央视新闻今日报道，在四川成都， 一批配送机器人开始接手社区配送的“最后一百米” ，让末端配送更高效。 在成都市温江区的一个小区里，多台智能配送机器人正穿梭于楼栋之间。依靠自主导航、智能避障，以及与电梯、门禁系统联动，机器人可自主完成从小区入口到居民家门…"
- },
- {
-  "source": "IT之家",
-  "title": "“我爸刷 AI 短剧刷魔怔了”：父亲把亲女儿当“心机女”、把女婿当“抢房贼”",
-  "url": "https://www.ithome.com/1/050/412.htm",
-  "date": "2026-12-31T08:40:58+00:00",
-  "summary": "广州日报本月报道，AI 短剧正越来越多地占据部分老年人的日常生活。有人每天观看四五个小时，有人刷到凌晨一两点。 还有人把剧中的婆媳矛盾、家产争夺和“逆袭”情节带入现实，与家人产生隔阂。 案例一：68 岁阿姨每天花四五个小时刷短剧 68 岁的徐姨几年前从北方来到南方，帮忙照看孙辈。随着孙辈长大，电视被占用，她转向手机，看…"
- },
- {
-  "source": "IT之家",
-  "title": "《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道",
-  "url": "https://www.ithome.com/1/050/405.htm",
-  "date": "2026-12-31T08:38:14+00:00",
-  "summary": "英国《金融时报》今日发文称，2027 年全球市场将迎来一大批搭载 AI 技术的新设备，各大厂商希望借此让虚拟助手走出智能手机，融入人们日常生活的更多场景。 AI 硬件有望成为明年 1 月在美国拉斯维加斯举行的 CES 国际消费电子展的一大看点。备受期待的苹果智能眼镜和 OpenAI 首款消费电子设备预计也将在明年陆续亮…"
- },
- {
-  "source": "IT之家",
-  "title": "Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度",
-  "url": "https://www.ithome.com/1/050/401.htm",
-  "date": "2026-12-31T08:23:21+00:00",
-  "summary": "Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部…"
  },
  {
   "source": "爱范儿",
@@ -1247,10 +1247,74 @@
  },
  {
   "source": "Hugging Face",
+  "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+  "date": "2026-12-31T00:00:00.000Z",
+  "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training met",
+  "votes": 18,
+  "url": "https://huggingface.co/papers/2612.51119"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era",
+  "date": "2026-12-31T00:00:00.000Z",
+  "summary": "Deep neural networks have dominated medical image segmentation for a decade, yet their segmentation knowledge is implicit in millions of parameters, making each",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.50249"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+  "date": "2026-12-31T00:00:00.000Z",
+  "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to ",
+  "votes": 24,
+  "url": "https://huggingface.co/papers/2612.51192"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serb",
+  "votes": 0,
+  "url": "https://huggingface.co/papers/2612.49429"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "HiBlock: Learning Hierarchical Block-Size Policy for Cross-Domain Generalisation in Diffusion Large Language Models",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Recent advances in diffusion large language models (dLLMs) enable efficient block-based generation in single-domain settings, where blocks have fixed sizes and ",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.47860"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Large vision-language models (LVLMs) exhibit strong reasoning capabilities, yet the visual and textual evidence supporting the generated responses remains diffi",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2609.37656"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM",
+  "votes": 10,
+  "url": "https://huggingface.co/papers/2612.47935"
+ },
+ {
+  "source": "Hugging Face",
+  "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+  "date": "2026-12-30T00:00:00.000Z",
+  "summary": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors i",
+  "votes": 7,
+  "url": "https://huggingface.co/papers/2612.49296"
+ },
+ {
+  "source": "Hugging Face",
   "title": "Compiling Omni-Modality via Unified Programmatic Representation",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. ",
-  "votes": 1,
+  "votes": 6,
   "url": "https://huggingface.co/papers/2612.48314"
  },
  {
@@ -1258,7 +1322,7 @@
   "title": "Force-guided flow matching unlocks transition-state kinetics for heterogeneous catalyst discovery",
   "date": "2026-12-30T00:00:00.000Z",
   "summary": "Heterogeneous catalyst discovery depends on activation barriers across thermodynamically exposed facets and competing active sites, yet computational kinetics r",
-  "votes": 1,
+  "votes": 5,
   "url": "https://huggingface.co/papers/2612.48191"
  },
  {
@@ -1279,26 +1343,18 @@
  },
  {
   "source": "Hugging Face",
-  "title": "Image Generation Is Not Pixel Reconstruction",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel r",
-  "votes": 2,
-  "url": "https://huggingface.co/papers/2612.49053"
- },
- {
-  "source": "Hugging Face",
-  "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
-  "date": "2026-12-30T00:00:00.000Z",
-  "summary": "A transcript records what was said but may not identify the speaker. A robot action can be ambiguous without its coordinate frame. This survey compares speech, ",
-  "votes": 4,
-  "url": "https://huggingface.co/papers/2612.47699"
+  "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+  "date": "2026-12-29T00:00:00.000Z",
+  "summary": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal",
+  "votes": 1,
+  "url": "https://huggingface.co/papers/2612.47348"
  },
  {
   "source": "Hugging Face",
   "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
   "date": "2026-12-29T00:00:00.000Z",
   "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-worl",
-  "votes": 4,
+  "votes": 16,
   "url": "https://huggingface.co/papers/2612.44359"
  },
  {
@@ -1311,30 +1367,6 @@
  },
  {
   "source": "Hugging Face",
-  "title": "VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "Generating freely explorable dynamic worlds from text requires long-term spatiotemporal consistency. Video world models directly synthesize visual observations,",
-  "votes": 2,
-  "url": "https://huggingface.co/papers/2612.46643"
- },
- {
-  "source": "Hugging Face",
-  "title": "Weight-Space Programming as Compilation",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this reli",
-  "votes": 4,
-  "url": "https://huggingface.co/papers/2612.46094"
- },
- {
-  "source": "Hugging Face",
-  "title": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding",
-  "date": "2026-12-29T00:00:00.000Z",
-  "summary": "Omni-modal understanding requires jointly modeling modality-specific information and cross-modal relationships. While existing models typically rely on separate",
-  "votes": 9,
-  "url": "https://huggingface.co/papers/2612.46057"
- },
- {
-  "source": "Hugging Face",
   "title": "Analysing foreign information manipulation and interference (FIMI) and disinformation with MISP",
   "date": "2026-12-28T00:00:00.000Z",
   "summary": "This paper shows how analysts can use MISP, an open-source threat intelligence platform, to investigate foreign information manipulation and interference (FIMI)",
@@ -1343,35 +1375,11 @@
  },
  {
   "source": "Hugging Face",
-  "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
-  "date": "2026-12-26T00:00:00.000Z",
-  "summary": "Development teams need reproducible tasks from their own repositories and workflows to evaluate coding agents. While conversational developer-agent collaboratio",
-  "votes": 5,
-  "url": "https://huggingface.co/papers/2611.02440"
- },
- {
-  "source": "Hugging Face",
   "title": "In Search of Lost Consistency in Dataset Distillation",
   "date": "2026-12-24T00:00:00.000Z",
   "summary": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would ",
-  "votes": 1,
+  "votes": 2,
   "url": "https://huggingface.co/papers/2612.43762"
- },
- {
-  "source": "Hugging Face",
-  "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
-  "date": "2026-12-24T00:00:00.000Z",
-  "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed f",
-  "votes": 4,
-  "url": "https://huggingface.co/papers/2612.41457"
- },
- {
-  "source": "Hugging Face",
-  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
-  "date": "2026-12-23T00:00:00.000Z",
-  "summary": "Training corpora drawn from the same sources can supply different supervision. Extracting a table as prose may retain its values but lose their units. Keeping a",
-  "votes": 8,
-  "url": "https://huggingface.co/papers/2612.39124"
  },
  {
   "source": "Hugging Face",
@@ -1391,14 +1399,6 @@
  },
  {
   "source": "Hugging Face",
-  "title": "RoboVIF: Do Robots Follow What They Are Shown?",
-  "date": "2026-12-21T00:00:00.000Z",
-  "summary": "A demonstration can communicate both what to do and how to do it, including spatial and procedural details that are cumbersome to express in words. We formally ",
-  "votes": 1,
-  "url": "https://huggingface.co/papers/2612.35352"
- },
- {
-  "source": "Hugging Face",
   "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
   "date": "2026-12-17T00:00:00.000Z",
   "summary": "Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows w",
@@ -1407,65 +1407,29 @@
  },
  {
   "source": "Hacker News",
-  "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
-  "date": "2027-01-01T01:24:45Z",
+  "title": "Tell HN: You can't ever change your Anthropic email",
+  "date": "2027-01-01T12:02:37Z",
   "summary": "",
-  "votes": 14,
-  "comments": 0,
-  "url": "https://news.ycombinator.com/item?id=51141363"
+  "votes": 11,
+  "comments": 1,
+  "url": "https://news.ycombinator.com/item?id=51145835"
  },
  {
   "source": "Hacker News",
-  "title": "Open Game Master – Self Hosted D&D Server with AI DM",
-  "date": "2027-01-01T01:22:38Z",
+  "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+  "date": "2027-01-01T07:21:10Z",
   "summary": "",
-  "votes": 25,
-  "comments": 17,
-  "url": "https://news.ycombinator.com/item?id=51141341"
+  "votes": 520,
+  "comments": 129,
+  "url": "https://news.ycombinator.com/item?id=51143884"
  },
  {
   "source": "Hacker News",
-  "title": "AI isn't out of control. Its CEOs are",
-  "date": "2027-01-01T01:20:18Z",
-  "summary": "",
-  "votes": 133,
-  "comments": 27,
-  "url": "https://news.ycombinator.com/item?id=51141318"
- },
- {
-  "source": "Hacker News",
-  "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
-  "date": "2026-12-31T23:58:38Z",
-  "summary": "",
-  "votes": 100,
-  "comments": 117,
-  "url": "https://news.ycombinator.com/item?id=51140488"
- },
- {
-  "source": "Hacker News",
-  "title": "Grok 5 and River-1-Base",
-  "date": "2026-12-31T23:40:31Z",
-  "summary": "",
-  "votes": 107,
-  "comments": 29,
-  "url": "https://news.ycombinator.com/item?id=51140320"
- },
- {
-  "source": "Hacker News",
-  "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
-  "date": "2026-12-31T22:05:10Z",
-  "summary": "",
-  "votes": 147,
-  "comments": 113,
-  "url": "https://news.ycombinator.com/item?id=51139415"
- },
- {
-  "source": "Hacker News",
-  "title": "Ask HN: Good Alternatives to Claude?",
+  "title": "Ask HN: Good alternatives to Claude?",
   "date": "2026-12-31T22:05:00Z",
   "summary": "",
-  "votes": 186,
-  "comments": 136,
+  "votes": 407,
+  "comments": 257,
   "url": "https://news.ycombinator.com/item?id=51139409"
  },
  {
@@ -1473,26 +1437,17 @@
   "title": "Grok 5",
   "date": "2026-12-31T20:43:39Z",
   "summary": "",
-  "votes": 790,
-  "comments": 564,
+  "votes": 1053,
+  "comments": 731,
   "url": "https://news.ycombinator.com/item?id=51138528"
  },
  {
   "source": "Hacker News",
-  "title": "Claude Sift Beacon Evidence",
-  "date": "2026-12-31T16:22:24Z",
+  "title": "Show HN: Uncraq – Put Humpty Dumpty back together with AI in the browser",
+  "date": "2026-12-29T00:28:19Z",
   "summary": "",
-  "votes": 725,
-  "comments": 546,
-  "url": "https://news.ycombinator.com/item?id=51134890"
- },
- {
-  "source": "Hacker News",
-  "title": "ChatGPT Desktop uploads local code with training and analytics off",
-  "date": "2026-12-31T15:01:25Z",
-  "summary": "",
-  "votes": 1350,
-  "comments": 475,
-  "url": "https://news.ycombinator.com/item?id=51133672"
+  "votes": 26,
+  "comments": 3,
+  "url": "https://news.ycombinator.com/item?id=51096951"
  }
 ]
